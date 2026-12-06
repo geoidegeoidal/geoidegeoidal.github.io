@@ -1,0 +1,56 @@
+[
+  {
+    "when": "Ago 2026 — presente",
+    "start": 2026.5833,
+    "end": null,
+    "org": "Ministerio de las Culturas, las Artes y el Patrimonio",
+    "role": "Especialista en geoinformación · Consultor SIG y datos territoriales",
+    "summary": "Liderazgo técnico en datos espaciales para educación y formación en artes y cultura. Consolidación de registros de ACCIONA, Cecrea y PNDAE en una base geoespacial validada, documentada e integrada a visualizadores y repositorios institucionales.",
+    "badge": "Consultoría"
+  },
+  {
+    "when": "Ene 2024 — presente",
+    "start": 2024.0,
+    "end": null,
+    "org": "Ministerio del Medio Ambiente",
+    "role": "Profesional · Departamento de Información Ambiental",
+    "summary": "Indicadores ambientales, procesos ETL y dashboards en Python y SQL. Fortalecimiento del SINIA, IDE-MMA y gestión del RETC.",
+    "badge": "Actual"
+  },
+  {
+    "when": "Jun 2022 — Dic 2023",
+    "start": 2022.4167,
+    "end": 2024.0,
+    "org": "SERVEL",
+    "role": "Analista Senior SIG",
+    "summary": "Formé parte del equipo que desarrolló el primer padrón electoral georreferenciado. El trabajo de acercamiento redujo un 50% la distancia lineal a los locales y dejó a la mitad de los electores a menos de 2 km. Mi contribución incluyó consultas PostgreSQL/PostGIS, validación de datos y asignación espacial de circunscripciones.",
+    "badge": null
+  },
+  {
+    "when": "Jul 2021 — Jun 2022",
+    "start": 2021.5,
+    "end": 2022.5,
+    "org": "NATCAP",
+    "role": "Geógrafo · Ordenamiento territorial",
+    "summary": "Evaluación de capital natural y análisis espacial para zonificación ambiental y planificación territorial.",
+    "badge": null
+  },
+  {
+    "when": "Ene 2021 — Jun 2022",
+    "start": 2021.0,
+    "end": 2022.5,
+    "org": "CSW",
+    "role": "Analista SIG · Evaluación ambiental",
+    "summary": "Gestión de bases de datos espaciales e informes técnicos para proyectos del Sistema de Evaluación de Impacto Ambiental.",
+    "badge": null
+  },
+  {
+    "when": "Feb 2018 — May 2020",
+    "start": 2018.0833,
+    "end": 2020.4167,
+    "org": "EYE3",
+    "role": "Analista de Datos Espaciales",
+    "summary": "Soluciones geoespaciales para minería (BHP y Codelco), formación del equipo de análisis espacial y automatización de reportes territoriales 24/7.",
+    "badge": null
+  }
+]

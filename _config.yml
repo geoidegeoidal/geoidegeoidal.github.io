@@ -25,6 +25,7 @@ exclude:
   - assets/images/conmapas-social/infidelidad-santiago.jpg
 
   - openspec
+  - odd
 
   - PRODUCT.md
 

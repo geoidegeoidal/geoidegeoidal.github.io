@@ -6,16 +6,18 @@
 
 **Sitio en vivo → [julloa.space](https://julloa.space/)**
 
-![Portada del sitio: titular «Geografía para leer el mundo» junto al globo interactivo con Chile destacado](readme-assets/portada.webp)
+![Portada del sitio: titular «Otra proyección, otra lectura» junto al globo ortográfico con Chile destacado](readme-assets/portada.jpg)
 
 | Ruta | Contenido |
 | --- | --- |
-| [`/`](https://julloa.space/) | Perfil, proyectos, cursos, ConMapas, trayectoria, herramientas y contacto |
+| [`/`](https://julloa.space/) | Película de proyecciones, perfil, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
 | [`/maps.html`](https://julloa.space/maps.html) | Archivo ConMapas: cartografía editorial de autor |
 | [`/code.html`](https://julloa.space/code.html) | Catálogo de código: aplicaciones, plugins y experimentos |
 | [`/blog.html`](https://julloa.space/blog.html) | Bitácora con artículos técnicos |
+| [`/terminal.html`](https://julloa.space/terminal.html) | El portafolio leído desde una terminal |
+| [`/privacidad.html`](https://julloa.space/privacidad.html) | Política de Privacidad |
 
-![Archivo ConMapas: titular «Otra forma de leer el territorio» y piezas de la serie](readme-assets/mapas.webp)
+![Archivo ConMapas: titular «Otra forma de leer el territorio» y piezas de la serie](readme-assets/mapas.jpg)
 
 ## Desarrollo local
 
@@ -32,14 +34,12 @@ En Windows, `jekyll serve --detach` no funciona porque Ruby Windows no implement
 
 ## Verificación
 
-Comprobación rápida, sin dependencias más allá de Python estándar y Node:
+Desde la raíz del repositorio:
 
 ```sh
 bundle exec jekyll build
 python tests/check_site.py _site
 node tests/seo_check.cjs
-node --check assets/js/site.js
-node --check assets/js/motion.js
 ```
 
 `check_site.py` comprueba rutas locales, imágenes, anclas, metadatos, un H1 por página, textos alternativos y XML. Para verificar una instalación en subdirectorio:
@@ -49,77 +49,79 @@ bundle exec jekyll build --baseurl /portfolio
 python tests/check_site.py _site --baseurl /portfolio
 ```
 
-Suite de navegador (dependencias exclusivas de desarrollo, con el sitio servido):
+Suite completa (dependencias exclusivas de desarrollo). `run_all.cjs` sirve `_site` en un puerto libre y ejecuta todas las pruebas contra él:
 
 ```sh
 cd tests
 npm install
 npx playwright install chromium
-npm test
-npm run test:motion
+cd ..
+bundle exec jekyll build
+node tests/run_all.cjs
 ```
+
+`node tests/run_all.cjs atlas_home` ejecuta solo las suites cuyo nombre contiene ese texto. Desde `tests/` también existen `npm test`, `npm run test:home`, `npm run test:pages` y `npm run test:terminal`.
 
 | Prueba | Cubre |
 | --- | --- |
-| `browser_check.cjs` (`npm test`) | Errores JavaScript, respuestas fallidas y axe A/AA en seis rutas × cuatro anchos |
-| `motion_check.cjs` (`npm run test:motion`) | Globo, pausa, persistencia, arrastre, geolocalización, movimiento reducido y fallbacks sin JS/datos |
-| `art_direction_check.cjs` | Aro cromático, pausa fuera de pantalla y en segundo plano, foco inmediato, movimiento reducido, sin JS, zoom 200% y cuatro anchos |
-| `arcade_logic.cjs` | Transición, victoria, daño, derrota y pausa del arcade de tres etapas |
-| `map_selector_check.cjs` | Selector de cinco mapas, selección ante fallo y reintento |
-| `research_layout_check.cjs` | Contención de la nota de investigación en seis anchos |
-| `responsive_reading_check.cjs` | Contención de contenido interno de 320 a 1920 px |
+| `check_site.py` | Enlaces, recursos y anclas locales, metadatos, un H1 por página, textos alternativos y XML |
 | `seo_check.cjs` | JSON-LD, entidades enlazadas y noindex del 404 |
-| `propuesta_check.cjs` | `propuesta.html`, página archivada de comparación |
-| `monograph_check.cjs` | Edición monográfica archivada (SKIP mientras permanezca archivada) |
+| `atlas_home_check.cjs` | Portada: película de proyecciones y sus cuatro escenas, lectura de coordenadas, secciones generadas desde `_data`, carrusel, formulario (envío correcto y fallido), pausa de movimiento, geolocalización concedida y denegada, mapa mundial, juego oculto, movimiento reducido, sin JavaScript, seis anchos y axe A/AA |
+| `atlas_pages_check.cjs` | Mapas, código, bitácora, artículos, privacidad y 404: estructura, navegación, anclas, imágenes, barra de lectura, seis anchos, movimiento reducido, sin JavaScript y axe A/AA |
+| `arcade_logic.cjs` | Transición, victoria, daño, derrota y pausa del arcade de tres etapas |
+| `expedition_check.cjs` | Terminal: sistema de archivos, comandos, autocompletado, historial, errores, sin JS, axe y entrada desde la portada |
+| `terminal_polish_check.cjs` | Guía contextual, edición de línea, recuperación y zoom 200% de la terminal |
+| `terminal_personality_check.cjs` | Bienvenida y respuestas de la terminal sin esperas |
+| `terminal_projects_check.cjs` | Las diez fichas de proyecto de la terminal |
+| `propuesta_check.cjs` | `propuesta.html`, página archivada de comparación (usa Microsoft Edge) |
 
 `TEST_SITE_URL` cambia el servidor de las pruebas y `BROWSER_CHANNEL` elige un navegador instalado (por ejemplo `msedge`). Las solicitudes de Formspree se interceptan durante las pruebas y no llegan al servicio real.
 
-Prueba manual complementaria: menú móvil y Escape, visor con Enter y Escape y retorno del foco, fichas técnicas, contacto desde las cuatro páginas, validación del formulario, conexión fallida, vista sin JavaScript y movimiento reducido. **No enviar mensajes reales al probar: simular las respuestas del endpoint de Formspree.**
+Las pruebas automáticas no sustituyen la revisión en un teléfono físico ni con un lector de pantalla. **No enviar mensajes reales al formulario salvo autorización expresa del propietario.**
 
 ## Estructura
 
 | Archivo | Rol |
 | --- | --- |
-| `index.html` | Perfil, proyectos, cursos, ConMapas, trayectoria, herramientas y formulario |
-| `maps.html` | Archivo ConMapas: galería, créditos y metodologías |
-| `code.html` | Catálogo de proyectos y experimentos, con alcance y documentación |
+| `index.html` | Portada: película de proyecciones, perfil, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
+| `maps.html` | Archivo ConMapas: láminas con método, fuente y créditos |
+| `code.html` | Catálogo de proyectos y experimentos, con alcance, límites y documentación |
 | `blog.html`, `_posts/` | Bitácora y artículos Markdown con `layout: post` |
+| `privacidad.html` | Política de Privacidad |
+| `terminal.html` | Lectura alternativa del portafolio en una terminal |
 | `_data/projects.json` | Catálogo curado; `featured` controla la selección de portada |
 | `_data/technologies.json` | Niveles declarados y uso demostrado por herramienta |
+| `_data/trajectory.json` | Trayectoria profesional, fuente única de la portada y de la terminal |
 | `_config.yml` | Nombre, descripción, correo, redes y URL pública |
-| `_layouts/`, `_includes/` | Navegación, pie, metadatos y datos estructurados |
-| `assets/css/style.css` | Tokens y estilos compartidos, incluida la adaptación móvil |
-| `assets/css/motion.css` | Entradas por scroll, progreso de lectura y estilos del globo |
-| `assets/js/site.js` | Mejoras progresivas de menú, visor nativo y formulario |
-| `assets/js/motion.js` | Globo Canvas, pausa global y movimiento reducido |
-| `assets/data/atlas.json` | Costas de Natural Earth para el globo (fuente en `assets/data/README.md`) |
+| `_layouts/atlas.html` | Navegación, pie, metadatos y datos estructurados de todas las páginas salvo la terminal |
+| `assets/css/atlas.css` | Tokens, película, secciones, páginas interiores y movimiento |
+| `assets/js/atlas-film.js` | Película de proyecciones de la portada y «Ubicarme en el globo» |
+| `assets/js/atlas-site.js` | Entradas, navegación por secciones, carrusel, formulario y pausa de movimiento |
+| `assets/js/atlas-dotmap.js` | Mapa mundial de puntos del pie |
+| `assets/data/atlas.json`, `detail.json` | Natural Earth 1:110m y detalle 1:10m de Sudamérica (fuente en `assets/data/README.md`) |
+| `propuesta.html`, `assets/js/site.js`, `assets/js/motion.js` | Página archivada de comparación con el diseño anterior y sus scripts |
 
 ## Diseño
 
-Dirección vigente: **atlas editorial**. DM Sans local para títulos y cuerpo (licencia OFL en `assets/fonts/OFL.txt`). Sin dependencias JavaScript de producción ni peticiones de fuentes a terceros.
-
-Paleta ConMapas (interpretación de la obra, no una marca oficial extraída):
+Dirección vigente: **atlas oscuro**. DM Sans para títulos y cuerpo y JetBrains Mono para datos y rótulos, ambas locales (licencias OFL en `assets/fonts/`). Sin dependencias JavaScript de producción ni peticiones a terceros al cargar.
 
 | Función | Hex |
 | --- | --- |
-| Papel — base de lectura | `#F3F0E7` |
-| Carbón — texto | `#121B20` |
-| Turquesa — contacto | `#06766F` |
-| Amarillo — acciones | `#D6DE59` |
-| Violeta — acentos editoriales | `#783D9B` |
-| Naranja — destaque puntual | `#E88D42` |
+| Fondo | `#0E1012` |
+| Panel | `#15171B` |
+| Líneas | `#333943` |
+| Texto secundario | `#8B96AA` |
+| Texto | `#BBC2CE` |
+| Títulos | `#FFFFFF` |
+| Acento único | `#007AFC` |
 
-Las cartografías originales conservan sus colores: el sitio no las recolorea.
-
-La dirección artística combina un globo turquesa/violeta, un aro cromático de giro lento, fondos arena/lila/salvia y detalles de impresión desplazada en el retrato. Las entradas de proyectos y herramientas reutilizan el control global de movimiento; el foco de teclado muestra el contenido inmediatamente. Cursos conserva su superficie amarilla plana. La revisión de las 30 Laws of UX está en [tests/UX_ART_REVIEW.md](tests/UX_ART_REVIEW.md).
-
-Desde la raíz, con el sitio servido en el puerto 4176: `node tests/art_direction_check.cjs`. Admite `TEST_SITE_URL`, `BROWSER_CHANNEL` (Edge por defecto) y `VISUAL_OUTPUT` para guardar capturas en un directorio existente.
+Las cartografías originales conservan sus colores: el sitio no las recolorea. Todo lo que se dibuja es dato real: los puntos y costas son de Natural Earth, las ciudades están en sus coordenadas y las barras de trayectoria salen de las fechas de cada cargo.
 
 ## Movimiento cartográfico
 
-La portada incluye un globo ortográfico Canvas con costas reales de Natural Earth, Chile destacado, rotación automática continua (unos 84 segundos por vuelta), arrastre horizontal con ratón o tacto y controles de teclado. `atlas.svg` mantiene la escena sin JavaScript o si falla la carga de datos.
+La portada abre con una película en Canvas 2D guiada por el scroll: los 2.972 puntos de `atlas.json` se leen como tabla, mapa plate carrée, globo ortográfico (arrastrable con el ratón) y Chile con el norte a la izquierda. La leyenda indica proyección, centro, fuente y la coordenada bajo el cursor. La escena final usa `detail.json` y, si no carga, continúa con `atlas.json`. Sin JavaScript se muestra `atlas.svg` y todo el contenido queda visible.
 
-`motion.css` y `motion.js` añaden entradas de títulos y secciones y lectura progresiva. El botón global permite pausar el movimiento y conserva la preferencia entre páginas. Se respeta `prefers-reduced-motion`. El globo limita resolución y frecuencia y deja de dibujar fuera de pantalla o con la pestaña en segundo plano.
+Cada tipo de elemento tiene su entrada: las líneas se dibujan, los mapas se despliegan y las cifras suben desde su base. El pie de todas las páginas incluye un mapa mundial de puntos que responde al cursor. «Pausar movimiento» conserva la preferencia en el navegador y equivale a `prefers-reduced-motion`, que también se respeta.
 
 ## Decisiones y límites
 
