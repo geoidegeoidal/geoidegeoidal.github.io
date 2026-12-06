@@ -1,8 +1,10 @@
 {
   "private": true,
   "scripts": {
-    "test": "node browser_check.cjs",
-    "test:motion": "node motion_check.cjs"
+    "test": "node run_all.cjs",
+    "test:home": "node run_all.cjs atlas_home",
+    "test:pages": "node run_all.cjs atlas_pages",
+    "test:terminal": "node run_all.cjs expedition terminal"
   },
   "devDependencies": {
     "playwright": "1.62.1",
