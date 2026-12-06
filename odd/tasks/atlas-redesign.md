@@ -46,3 +46,4 @@ Route evidence: one understood change already designed and verified in the proto
 - L11 (2026-12-06): The expedition suite caught that the terminal invitation had lost the owner's sentence "Si tú tampoco ves las cosas como todo el mundo…". Restored, then the rest of the classic home copy was compared and the omitted pieces restored.
 - L12 (2026-12-06): Risk: none of items 1-5. Item 6 no longer applies: the changed pages are covered by the two atlas suites.
 - L13 (2026-12-06): Cannot be verified from this environment: a physical phone, a screen reader, and delivery of a real Formspree message.
+- L14 (2026-12-06): Engram mirror saved (topic `odd/atlas-redesign/tasks`, observation 3289) once the project was auto-detected; L7 is resolved.
