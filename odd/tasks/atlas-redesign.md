@@ -48,3 +48,4 @@ Route evidence: one understood change already designed and verified in the proto
 - L13 (2026-12-06): Cannot be verified from this environment: a physical phone, a screen reader, and delivery of a real Formspree message.
 - L14 (2026-12-06): Engram mirror saved (topic `odd/atlas-redesign/tasks`, observation 3289) once the project was auto-detected; L7 is resolved.
 - L15 (2026-12-06): Merged origin/main (ea88405): LUZ·RM article and `article` field in projects. Kept the new pages, ported the «Cómo lo construí» link to home and code, removed the reintroduced browser_check.cjs, added the article to atlas_pages_check and made wide article tables scroll. `node tests/run_all.cjs`: 10/10.
+- L16 (2026-12-06, owner): "fusiona el PR". PR #10 merged as 4680770; Pages run 47700480022 success; six browser suites pass against https://julloa.space. Feature closed.
