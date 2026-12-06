@@ -73,7 +73,6 @@ node tests/run_all.cjs
 | `terminal_polish_check.cjs` | Guía contextual, edición de línea, recuperación y zoom 200% de la terminal |
 | `terminal_personality_check.cjs` | Bienvenida y respuestas de la terminal sin esperas |
 | `terminal_projects_check.cjs` | Las diez fichas de proyecto de la terminal |
-| `propuesta_check.cjs` | `propuesta.html`, página archivada de comparación (usa Microsoft Edge) |
 
 `TEST_SITE_URL` cambia el servidor de las pruebas y `BROWSER_CHANNEL` elige un navegador instalado (por ejemplo `msedge`). Las solicitudes de Formspree se interceptan durante las pruebas y no llegan al servicio real.
 
@@ -99,7 +98,6 @@ Las pruebas automáticas no sustituyen la revisión en un teléfono físico ni c
 | `assets/js/atlas-site.js` | Entradas, navegación por secciones, carrusel, formulario y pausa de movimiento |
 | `assets/js/atlas-dotmap.js` | Mapa mundial de puntos del pie |
 | `assets/data/atlas.json`, `detail.json` | Natural Earth 1:110m y detalle 1:10m de Sudamérica (fuente en `assets/data/README.md`) |
-| `propuesta.html`, `assets/js/site.js`, `assets/js/motion.js` | Página archivada de comparación con el diseño anterior y sus scripts |
 
 ## Diseño
 

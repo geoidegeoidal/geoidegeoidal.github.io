@@ -25,8 +25,7 @@ const suites = [
   ['node', ['tests/expedition_check.cjs']],
   ['node', ['tests/terminal_polish_check.cjs']],
   ['node', ['tests/terminal_personality_check.cjs']],
-  ['node', ['tests/terminal_projects_check.cjs']],
-  ['node', ['tests/propuesta_check.cjs']]
+  ['node', ['tests/terminal_projects_check.cjs']]
 ];
 const only = process.argv.slice(2);
 
