@@ -1,3 +1,15 @@
+## 2026-12-06 · Diseño atlas (rama feat/atlas-redesign)
+
+- Portada, mapas, código, bitácora, artículos, 404 y privacidad usan el layout `atlas` y `assets/css/atlas.css`. Terminal, propuesta.html y explorar.html conservan su layout anterior; `default.html` y sus estilos siguen existiendo para ellos.
+- La portada abre con una película de proyecciones en canvas 2D (`atlas-film.js`): los puntos de `atlas.json` se leen como tabla, plate carrée, globo ortográfico y Chile. La escena final usa `assets/data/detail.json` (Natural Earth 1:10m simplificado) y degrada a `atlas.json` si no carga.
+- Solo contenido real. Proyectos y herramientas salen de `_data`; la trayectoria de la portada sale de `_data/trajectory.json` (inicio y término en años decimales para dibujar las barras). `_includes/trajectory.html` sigue siendo la fuente de la terminal: al cambiar un cargo hay que actualizar ambos.
+- Cifras de cursos confirmadas por el propietario el 2026-12-06: +120 personas y 6 cohortes. Sustituyen las del 2026-09-22 en la portada. propuesta.html conserva las anteriores. Países y satisfacción no fueron actualizados.
+- Conservar los ids `bio`, `proyectos`, `cursos`, `conmapas`, `experiencia`, `tech`, `contacto`, `storytelling-11s`, los de maps.html (`san-cristobal`, `memoria-territorial`, `conmapas-cotidiano`, `conmapas-ferias`, `conmapas-micheladas`, `conmapas-ipec`) y `investigacion` en blog.html: otros archivos y enlaces antiguos apuntan a ellos.
+- No reutilizar el nombre de clase `prog` para la barra de lectura: es el bloque del programa de cursos. La barra es `.readbar`.
+- Movimiento: cada tipo de elemento tiene su entrada (líneas que se dibujan, láminas que se despliegan, cifras que suben). «Pausar movimiento» guarda `portfolio-motion` en localStorage y equivale a prefers-reduced-motion. Sin JS el contenido es visible y el carrusel vuelve a ser un desplazamiento nativo.
+- privacidad.html describe lo que el sitio hace: sin cookies ni analítica, formulario vía Formspree, IP registrada por GitHub Pages y la preferencia de movimiento en localStorage. Si se agrega analítica, geolocalización u otro almacenamiento, actualizar esa página en el mismo cambio. La Ley 21.719 rige desde el 2027-10-15 (Ley 21.855).
+- Validación: `bundle exec jekyll build`, `python tests/check_site.py _site` y `node tests/seo_check.cjs` pasan (11 páginas). Las suites de navegador anteriores (browser_check, motion_check, art_direction_check, monograph_check, map_selector_check, research_layout_check, responsive_reading_check) describen el marcado clásico y no se han adaptado.
+
 ## 2026-10-11 · Proyectos legibles en consola
 
 - _data/projects.json conserva campos clásicos; problem/contribution son paráfrasis editoriales del contenido existente para la consola, sin métricas ni responsabilidades inventadas. Nuevos proyectos deben incluir ambos y conservar note/status/demo/repo reales.

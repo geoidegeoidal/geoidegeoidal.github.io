@@ -14,6 +14,7 @@
 | [`/maps.html`](https://julloa.space/maps.html) | Archivo ConMapas: cartografía editorial de autor |
 | [`/code.html`](https://julloa.space/code.html) | Catálogo de código: aplicaciones, plugins y experimentos |
 | [`/blog.html`](https://julloa.space/blog.html) | Bitácora con artículos técnicos |
+| [`/privacidad.html`](https://julloa.space/privacidad.html) | Política de Privacidad |
 
 ![Archivo ConMapas: titular «Otra forma de leer el territorio» y piezas de la serie](readme-assets/mapas.webp)
 
