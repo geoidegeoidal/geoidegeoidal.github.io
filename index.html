@@ -7,6 +7,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
 <section class="film" id="top" aria-label="Presentación">
   <div class="stage">
     <canvas id="map" aria-hidden="true"></canvas>
+    <noscript><img class="nojs-globe" src="{{ '/assets/images/atlas.svg' | relative_url }}" width="700" height="700" alt="Globo terrestre centrado en América del Sur"></noscript>
 
     <header class="bar mono">
       <a href="#">JU — Jorge Ulloa Roa</a>
@@ -47,6 +48,10 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
       </section>
     </div>
 
+    <div class="locate mono" hidden>
+      <button type="button" id="locate">Ubicarme en el globo</button>
+      <span id="locate-status" role="status" aria-live="polite">Solo con tu permiso · no se guarda</span>
+    </div>
     <dl class="legend mono" aria-hidden="true">
       <dt>Proyección</dt><dd id="lg-proj">Ninguna · tabla</dd>
       <dt>Centro</dt><dd id="lg-cen">—</dd>
@@ -59,7 +64,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
 <div class="page">
   <aside class="term w" aria-label="Terminal">
     <p class="mono prompt" aria-hidden="true">~/jorge $</p>
-    <p class="q">¿Y si nos conocemos de otra forma? Recorre mi trabajo desde una terminal, con comandos y pistas para empezar.</p>
+    <div class="q"><h2>¿Y si nos conocemos de otra forma?</h2><p>Si tú tampoco ves las cosas como todo el mundo, te invito a conocer mi trabajo desde una terminal. Explora proyectos, trayectoria y formación a tu ritmo, con comandos y pistas para empezar.</p></div>
     <a class="mono cta" href="{{ '/terminal.html' | relative_url }}">Abrir la terminal <i aria-hidden="true">›_</i></a>
   </aside>
 
@@ -92,12 +97,31 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
       <h2 class="rv" data-r><span class="l"><span>Herramientas para consultar,</span></span><span class="l"><span>procesar y comunicar.</span></span></h2>
       <p class="sd" data-r>{{ site.data.projects | size }} proyectos propios y dos contribuciones institucionales.</p>
     </header>
-    <ol class="plist">{% for p in site.data.projects %}{% assign n = forloop.index | prepend: '0' | slice: -2, 2 %}{% assign i = forloop.index0 %}{% if i > 6 %}{% assign i = 6 %}{% endif %}
+    {% assign featured = site.data.projects | where: 'featured', true %}{% assign others = site.data.projects | where: 'featured', false %}
+    <div class="feats">{% for p in featured %}{% assign n = forloop.index | prepend: '0' | slice: -2, 2 %}{% assign stack = p.stack | split: ' · ' %}
+      <article class="proj feat" data-r>
+        <div class="side mono"><span class="n">{{ n }}</span><span>{{ p.category | escape }}</span><span class="stt"><i class="sy {% if p.demo %}full{% else %}open{% endif %}" aria-hidden="true"></i>{{ p.status | escape }}</span></div>
+        <div class="main">
+          {% if p.image %}<figure class="shot"><a href="{{ p.demo | default: p.repo }}" target="_blank" rel="noopener noreferrer" aria-label="Abrir {{ p.name | escape }}"><img src="{{ p.image | relative_url }}" alt="{{ p.alt | escape }}" width="1360" height="810" loading="lazy" decoding="async"></a><figcaption class="mono">Captura publicada en el repositorio del proyecto.</figcaption></figure>{% endif %}
+          <h3>{{ p.name | escape }}</h3>
+          <p class="sum">{{ p.summary | escape }}</p>
+          <p class="mono what">Qué permite hacer</p>
+          <p class="det">{{ p.detail | escape }}</p>
+          {% if p.note and p.note != '' %}<p class="note"><span class="mono">Límite</span><span>{{ p.note | escape }}</span></p>{% endif %}
+        </div>
+        <div class="tech">
+          <ul class="mono">{% for t in stack %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+          <div class="lk">{% if p.demo %}<a class="go mono" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">Abrir aplicación <i aria-hidden="true">↗</i></a>{% endif %}<a class="go mono" href="{{ '/code.html' | relative_url }}#{{ p.id }}">Ver proyecto <i aria-hidden="true">→</i></a></div>
+        </div>
+      </article>{% endfor %}
+    </div>
+    <p class="mono lab moreh" data-r>Más proyectos</p>
+    <ol class="plist">{% for p in others %}{% assign n = forloop.index | plus: featured.size | prepend: '0' | slice: -2, 2 %}{% assign i = forloop.index0 %}{% if i > 6 %}{% assign i = 6 %}{% endif %}
         <li data-r style="--i:{{ i }}"><a href="{{ p.demo | default: p.repo }}" target="_blank" rel="noopener noreferrer"><span class="n">{{ n }}</span><span class="t"><strong>{{ p.name | escape }}</strong><span class="c mono">{{ p.category | escape }}</span></span><span class="d">{{ p.summary | escape }}</span><span class="go mono">{% if p.demo %}Abrir{% else %}Repositorio{% endif %} <i aria-hidden="true">↗</i></span></a></li>{% endfor %}
     </ol>
     <p class="more" data-r><a class="go mono" href="{{ '/code.html' | relative_url }}">Ver el laboratorio de código, con detalle y límites de cada proyecto <i aria-hidden="true">→</i></a></p>
     <div class="inst">
-      <p class="mono lab" data-r>Trabajo institucional</p>
+      <p class="mono lab" data-r>Trabajo institucional<span class="labd">Mi contribución al análisis y la publicación de información ambiental.</span></p>
       <a href="https://iema.mma.gob.cl/" target="_blank" rel="noopener noreferrer" data-r><h3>IEMA 2024</h3><p>Responsable del análisis territorial y de las visualizaciones cartográficas interactivas en Foursquare Studio para el Informe del Estado del Medio Ambiente 2024.</p><span class="go mono">Explorar el informe <i aria-hidden="true">↗</i></span></a>
       <a href="https://ide.mma.gob.cl/" target="_blank" rel="noopener noreferrer" data-r style="--i:1"><h3>IDE-MMA</h3><p>Lideré la modernización de la infraestructura de datos espaciales del Ministerio del Medio Ambiente hacia un ecosistema abierto e interoperable.</p><span class="go mono">Visitar IDE-MMA <i aria-hidden="true">↗</i></span></a>
     </div>
@@ -107,7 +131,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
     <header class="sh">
       <p class="mono idx" data-r>03 — Trayectoria</p>
       <h2 class="rv" data-r><span class="l"><span>Del análisis espacial</span></span><span class="l"><span>a la información pública.</span></span></h2>
-      
+      <p class="sd" data-r>Los equipos y organizaciones donde he aplicado este trabajo, desde el análisis espacial hasta la gestión de información pública. <a class="go mono" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener noreferrer">Ver perfil en LinkedIn <i aria-hidden="true">↗</i></a></p>
     </header>
     {% assign year = site.time | date: '%Y' | plus: 0 %}{% assign month0 = site.time | date: '%m' | minus: 1 %}{% assign now = month0 | divided_by: 12.0 | plus: year %}{% assign ax0 = 2018 %}{% assign span = year | plus: 1 | minus: ax0 %}
     <div class="axis mono" aria-hidden="true"><div class="yrs">{% for y in (ax0..year) %}{% assign even = y | modulo: 2 %}{% if even == 0 %}<span style="left:{{ y | minus: ax0 | times: 100.0 | divided_by: span | round: 2 }}%">{{ y }}</span>{% endif %}{% endfor %}</div></div>
@@ -145,11 +169,12 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
       </ol>
     </div>
     <dl class="stats">
-      <div data-r><dd class="rv" data-r><span class="l"><span>+120</span></span></dd><dt class="mono">Personas capacitadas</dt></div>
-      <div data-r style="--i:1"><dd class="rv" data-r><span class="l"><span>6</span></span></dd><dt class="mono">Cohortes en total</dt></div>
-      <div data-r style="--i:2"><dd class="rv" data-r><span class="l"><span>10+</span></span></dd><dt class="mono">Países representados</dt></div>
-      <div data-r style="--i:3"><dd class="rv" data-r><span class="l"><span>4,9<small>/5</small></span></span></dd><dt class="mono">Satisfacción de alumnos</dt></div>
+      <div data-r><dt class="mono">Personas capacitadas</dt><dd class="rv" data-r><span class="l"><span>+120</span></span></dd></div>
+      <div data-r style="--i:1"><dt class="mono">Cohortes en total</dt><dd class="rv" data-r><span class="l"><span>6</span></span></dd></div>
+      <div data-r style="--i:2"><dt class="mono">Países representados</dt><dd class="rv" data-r><span class="l"><span>10+</span></span></dd></div>
+      <div data-r style="--i:3"><dt class="mono">Satisfacción de alumnos</dt><dd class="rv" data-r><span class="l"><span>4,9<small>/5</small></span></span></dd></div>
     </dl>
+    <p class="adapt" data-r><span>También puedo adaptar estos contenidos para equipos, instituciones y comunidades profesionales.</span><a class="go mono" href="#contacto">Conversemos sobre una formación <i aria-hidden="true">→</i></a></p>
   </section>
 
   <section class="s" id="conmapas"><div class="w">
@@ -157,6 +182,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
       <p class="mono idx" data-r>05 — ConMapas</p>
       <h2 class="rv" data-r><span class="l"><span>Otra forma de leer</span></span><span class="l"><span>el territorio.</span></span></h2>
       <p class="sd" data-r>Fundé ConMapas para explorar formas de representar el territorio y acercar la geografía a nuevas audiencias. La comunidad reúne cerca de 19,5 mil seguidores en Instagram (septiembre de 2026) y lleva más de 5 años compartiendo cartografía.</p>
+      <p class="sd" data-r style="--i:1">Del relieve y la memoria de Santiago a una pregunta cotidiana: ¿a cuántos minutos caminando queda una feria? En la galería reúno cartografías originales y una selección de ConMapas.</p>
     </header></div>
     <div class="strip" tabindex="0" aria-label="Cartografías de ConMapas. Usa las flechas izquierda y derecha para recorrerlas">
         <figure class="sheet cl" data-r data-k="Relieve" style="--ar:1.000;--i:0">
@@ -192,7 +218,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
         <p>La jornada del 11 de septiembre, leída desde el territorio. Once entradas reúnen mis mapas y relatos en un recorrido de memoria por Valparaíso, Santiago y los días que siguieron.</p>
         <span class="go mono">Recorrer el especial <i aria-hidden="true">↗</i></span>
       </a>
-      <p class="cml" data-r><a class="go mono" href="{{ '/maps.html' | relative_url }}">Ver mapas y metodología <i aria-hidden="true">→</i></a><a class="go mono" href="https://instagram.com/conmapas" target="_blank" rel="noopener noreferrer">Conocer la comunidad <i aria-hidden="true">↗</i></a></p>
+      <p class="cml" data-r><a class="go mono" href="{{ '/code.html' | relative_url }}#storytelling-11s">Cómo está construido el especial <i aria-hidden="true">→</i></a><a class="go mono" href="{{ '/maps.html' | relative_url }}">Ver mapas y metodología <i aria-hidden="true">→</i></a><a class="go mono" href="https://instagram.com/conmapas" target="_blank" rel="noopener noreferrer">Conocer la comunidad <i aria-hidden="true">↗</i></a></p>
     </div>
   </section>
 
@@ -211,12 +237,13 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
           </ul>
         </section>{% endfor %}
     </div>
-    <p class="tnote" data-r>Los niveles son declarados, no una certificación.</p>
+    <p class="tnote" data-r>Los niveles son declarados, no una certificación. Las herramientas con uso demostrado se identifican por su aplicación, sin asignarles un nivel no declarado. <a class="go mono" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener noreferrer">Perfil profesional <i aria-hidden="true">↗</i></a></p>
   </section>
 
   <section class="s w" id="contacto">
     <p class="mono idx" data-r>07 — Contacto</p>
     <h2 class="ask rv" data-r><span class="l"><span>¿Datos por explorar,</span></span><span class="l"><span>un mapa por construir</span></span><span class="l"><span>o un equipo por formar?</span></span></h2>
+    <p class="tell" data-r>Cuéntame qué estás trabajando.</p>
     <div class="reach">
       <div class="direct" data-r>
         <p class="mono lab">Directo</p>

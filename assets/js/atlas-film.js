@@ -86,15 +86,30 @@
   canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top];
     if(drag){dragLon=drag.lon-(e.clientX-drag.x)/o.R/RAD;dragLat=Math.max(-55,Math.min(55,drag.lat+(e.clientY-drag.y)/o.R/RAD))}});
   canvas.addEventListener('pointerleave',()=>{mouse=null});
-  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&Math.abs(cur-2)<.08){drag={x:e.clientX,y:e.clientY,lon:dragLon,lat:dragLat};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging')}});
+  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&Math.abs(cur-2)<.08){seek=null;drag={x:e.clientX,y:e.clientY,lon:dragLon,lat:dragLat};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging')}});
   const end=()=>{drag=null;canvas.classList.remove('dragging')}; canvas.addEventListener('pointerup',end); canvas.addEventListener('pointercancel',end);
 
+  // "Ubicarme en el globo": only on request, used in the browser, never stored or sent
+  const loc=document.querySelector('.locate'), locBtn=document.getElementById('locate'), locStatus=document.getElementById('locate-status');
+  const geoOK=!!(loc&&'geolocation' in navigator&&isSecureContext);
+  let me=null, seek=null;
+  if(geoOK)locBtn.addEventListener('click',()=>{
+    locBtn.disabled=true; locBtn.setAttribute('aria-busy','true'); locStatus.textContent='Solicitando tu ubicación…';
+    const done=m=>{locStatus.textContent=m;locBtn.disabled=false;locBtn.removeAttribute('aria-busy')};
+    navigator.geolocation.getCurrentPosition(({coords})=>{
+      me=pack(coords.longitude,coords.latitude);
+      seek={lon:((coords.longitude-L.g1.l0+540)%360)-180,lat:Math.max(-80,Math.min(80,coords.latitude))-L.g1.p0};
+      if(reduce){dragLon=seek.lon;dragLat=seek.lat;seek=null}
+      locBtn.textContent='Actualizar mi ubicación'; canvas.dataset.located='true'; done('Ubicación marcada · no se guarda');
+    },err=>done(err.code===err.PERMISSION_DENIED?'Permiso no concedido · puedes seguir explorando':'No pudimos obtener tu ubicación · inténtalo otra vez'),
+    {enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  });
   const PROJ=['Ninguna · tabla','Plate carrée','Ortográfica','Ortográfica · norte a la izquierda'];
   const setScene=s=>{ if(s===scene)return; scene=s;
     sections.forEach(e=>e.classList.toggle('on',+e.dataset.s===s));
     btns.forEach((x,i)=>{x.toggleAttribute('aria-current',i===s);if(i===s)x.setAttribute('aria-current','step');x.parentElement.classList.toggle('cur',i===s)});
     lgProj.textContent=wide||s<3?PROJ[s]:'Ortográfica';
-    canvas.classList.toggle('drag',s===2);document.getElementById('lg-src').textContent='Natural Earth 1:'+(s===3&&chileHi?'10m':'110m');document.getElementById('lg-hint').hidden=document.getElementById('lg-hint-k').hidden=s!==2;
+    canvas.classList.toggle('drag',s===2);if(loc)loc.hidden=!(geoOK&&s===2);document.getElementById('lg-src').textContent='Natural Earth 1:'+(s===3&&chileHi?'10m':'110m');document.getElementById('lg-hint').hidden=document.getElementById('lg-hint-k').hidden=s!==2;
   };
 
   const t0=performance.now(); let last=t0, i0=0;
@@ -105,7 +120,8 @@
     const w=k=>Math.max(0,1-Math.abs(cur-k));
     if(!i0)i0=now; const intro=reduce||target>.04?1:Math.min(1,(now-i0)/1600), shown=Math.round(intro*N);
     setScene(Math.round(cur)); rule.style.transform='scaleX('+(cur/3)+')';
-    if(w(2)<.5&&!drag){dragLon*=.9;dragLat*=.9}
+    if(w(2)<.5&&!drag){dragLon*=.9;dragLat*=.9;seek=null}
+    if(seek&&!drag){dragLon=lerp(dragLon,seek.lon,1-Math.exp(-dt*3));dragLat=lerp(dragLat,seek.lat,1-Math.exp(-dt*3));if(Math.abs(dragLon-seek.lon)+Math.abs(dragLat-seek.lat)<.05)seek=null}
     const idle=Math.sin(time*.12)*7*w(2);
     const G1={l0:L.g1.l0+idle+dragLon,p0:L.g1.p0+dragLat,R:L.g1.R,ox:L.g1.ox,oy:L.g1.oy,g:0};
     if(seg===0){b=0;setOrtho(G1)}
@@ -145,6 +161,8 @@
       if(i===HOME){hx=x;hy=y;continue}
       ctx.globalAlpha=a; ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
     }
+    // the visitor's own position, when they asked for it
+    if(me&&b>0){proj(me);if(!(b===1&&HID)){const ma=b*(HID?back:1);ctx.globalAlpha=ma;ctx.fillStyle=C.white;ctx.fillRect(X-2.5,Y-2.5,5,5);ctx.strokeStyle=C.white;ctx.lineWidth=1;ctx.strokeRect(X-6.5,Y-6.5,13,13);if(wide)label('Tú',X+16,Y,C.white,ma)}}
     // the one row we follow: fila 0307, the dot nearest to Santiago
     const homeA=1-zoom;
     if(homeA>.01){
