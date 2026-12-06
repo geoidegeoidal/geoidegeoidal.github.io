@@ -5,6 +5,7 @@
 - Solo contenido real. Proyectos y herramientas salen de `_data`; la trayectoria sale de `_data/trajectory.json` (inicio y término en años decimales para dibujar las barras, `badge` opcional). `_includes/trajectory.html` la recorre para la terminal con el mismo marcado de antes: es la única fuente; no volver a escribir cargos en HTML.
 - Cifras de cursos confirmadas por el propietario el 2026-12-06: +120 personas y 6 cohortes. Sustituyen las del 2026-09-22 en la portada y en propuesta.html. Países y satisfacción no fueron actualizados.
 - Conservar los ids `bio`, `proyectos`, `cursos`, `conmapas`, `experiencia`, `tech`, `contacto`, `storytelling-11s`, los de maps.html (`san-cristobal`, `memoria-territorial`, `conmapas-cotidiano`, `conmapas-ferias`, `conmapas-micheladas`, `conmapas-ipec`) y `investigacion` en blog.html: otros archivos y enlaces antiguos apuntan a ellos.
+- `article` en `_data/projects.json` muestra «Cómo lo construí» en la portada (proyectos destacados) y en Código. Cada artículo nuevo se añade a `routes` en `tests/atlas_pages_check.cjs`.
 - No reutilizar el nombre de clase `prog` para la barra de lectura: es el bloque del programa de cursos. La barra es `.readbar`.
 - Movimiento: cada tipo de elemento tiene su entrada (líneas que se dibujan, láminas que se despliegan, cifras que suben). «Pausar movimiento» guarda `portfolio-motion` en localStorage y equivale a prefers-reduced-motion. Sin JS el contenido es visible y el carrusel vuelve a ser un desplazamiento nativo.
 - privacidad.html describe lo que el sitio hace: sin cookies ni analítica, formulario vía Formspree, IP registrada por GitHub Pages y la preferencia de movimiento en localStorage. Si se agrega analítica, geolocalización u otro almacenamiento, actualizar esa página en el mismo cambio. La Ley 21.719 rige desde el 2027-10-15 (Ley 21.855).
@@ -12,6 +13,11 @@
 - Textos del propietario: al rediseñar se omitieron por error la invitación a la terminal, la formación a medida, el segundo párrafo de ConMapas, la nota de herramientas y otros. Están restaurados. Antes de dar por terminada una página, comparar su texto con la versión anterior y justificar cada omisión.
 - Accesibilidad: el texto en espera de la frase de perfil usa `#7b8598` (no el gris de líneas) para cumplir contraste; los enlaces dentro de párrafos llevan subrayado real; en `dl`, `dt` va antes que `dd` y el orden visual se resuelve con CSS.
 - Validación: `bundle exec jekyll build` y `node tests/run_all.cjs` (sirve `_site` y ejecuta las diez suites). `atlas_home_check.cjs` y `atlas_pages_check.cjs` sustituyen a browser_check, motion_check, art_direction_check, monograph_check, map_selector_check, research_layout_check y responsive_reading_check, que describían el marcado eliminado. Las suites leen `_data` para contar proyectos, herramientas y cargos: no fijar esos números a mano. El ejecutor lanza cada suite de forma asíncrona; un `spawnSync` bloquearía también el servidor que sirve el sitio. Las láminas del carrusel fuera de pantalla se revelan al llegar a ellas, por eso la comprobación de entradas las excluye hasta recorrerlo.
+## 2026-10-13 · Caso LUZ·RM y enlace editorial
+
+- _data/projects.json puede incluir article, ruta interna opcional al caso técnico; portada y Código usan relative_url. La terminal continúa leyendo los campos comunes de ficha, sin duplicar contenido.
+- LUZ·RM tiene artículo en /bitacora/luz-rm-cortes-energia-territorio/. No equiparar disparo cada cinco minutos con datos nuevos garantizados ni abrir WhatsApp con aviso registrado. Borrador local, consentimiento para WhatsApp/Meta y envío/confirmación con Enel; sin afiliación.
+- Los posts pueden tener permalink sin fecha en la URL; SEO debe comprobar BlogPosting también para /bitacora/. Añadir nuevos artículos a la cobertura existente de navegador/SEO, sin cambiar el layout editorial.
 
 ## 2026-10-11 · Proyectos legibles en consola
 

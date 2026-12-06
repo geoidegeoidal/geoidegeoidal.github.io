@@ -111,7 +111,7 @@ description: Jorge Ulloa Roa. Geógrafo, analista espacial y formador en desarro
         </div>
         <div class="tech">
           <ul class="mono">{% for t in stack %}<li>{{ t | escape }}</li>{% endfor %}</ul>
-          <div class="lk">{% if p.demo %}<a class="go mono" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">Abrir aplicación <i aria-hidden="true">↗</i></a>{% endif %}<a class="go mono" href="{{ '/code.html' | relative_url }}#{{ p.id }}">Ver proyecto <i aria-hidden="true">→</i></a></div>
+          <div class="lk">{% if p.demo %}<a class="go mono" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">Abrir aplicación <i aria-hidden="true">↗</i></a>{% endif %}<a class="go mono" href="{{ '/code.html' | relative_url }}#{{ p.id }}">Ver proyecto <i aria-hidden="true">→</i></a>{% if p.article %}<a class="go mono" href="{{ p.article | relative_url }}" aria-label="Leer cómo construí {{ p.name | escape }}">Cómo lo construí <i aria-hidden="true">→</i></a>{% endif %}</div>
         </div>
       </article>{% endfor %}
     </div>

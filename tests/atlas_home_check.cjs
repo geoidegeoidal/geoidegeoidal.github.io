@@ -51,6 +51,7 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     assert.equal(await page.locator('.plist li').count(), projects.length - featured.length, 'other projects');
     for (const p of featured) assert((await page.locator('.feats').innerText()).includes(p.detail), 'detail of ' + p.id);
     assert(await page.locator('.shot img').evaluate(i => i.complete && i.naturalWidth > 0), 'project capture loaded');
+    for (const p of featured.filter(p => p.article)) assert.equal(await page.locator('.feats a[href$="' + p.article + '"]').count(), 1, 'article link of ' + p.id);
     assert.equal(await page.locator('.jobs li').count(), jobs.length, 'trajectory rows');
     assert.equal(await page.locator('.jobs .track i.now').count(), jobs.filter(j => !j.end).length, 'current roles');
     assert(await page.locator('.jobs .track i').evaluateAll(a => a.every(i => i.getBoundingClientRect().width > 2)), 'timeline bars have width');

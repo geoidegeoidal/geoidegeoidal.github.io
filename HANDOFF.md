@@ -5,6 +5,15 @@
 ## 2026-12-06 · Diseño atlas listo para revisar en rama
 
 **Objetivo:** llevar al sitio el rediseño «De la tabla al territorio» con el mismo cuidado en cada página. **Hecho:** rama feat/atlas-redesign; layout atlas; portada con película de proyecciones y siete secciones desde `_data`; mapas, código, bitácora, artículos y 404 rediseñados; Política de Privacidad nueva; formulario de contacto conservado; carrusel de ConMapas con flechas, marcas y arrastre; mapa mundial de puntos en el pie; juego oculto conservado en la coordenada del pie. **Decisiones:** contenido solo real; URLs y anclas anteriores conservadas; terminal, propuesta y explorar sin cambios; cifras de cursos +120 y 6 cohortes por indicación del propietario. **Verificación:** build, check_site.py (11 páginas) y seo_check pasan; revisión visual a 1440 px y ancho sin desborde a 375 px en ocho páginas. **Bloqueos:** ninguno. **Siguiente:** revisión del propietario; adaptar o retirar las suites de navegador del diseño clásico; decidir push y PR. No probado en teléfono físico, lector de pantalla ni envío real del formulario. Se retiraron de la portada «Ubicarme en el globo», las imágenes de proyectos y el bloque «Qué permite hacer».
+## 2026-10-13 · LUZ·RM actualizado y artículo técnico
+
+**Objetivo:** actualizar el portafolio con las mejoras de LUZ·RM y explicar beneficios, abordaje y tecnologías; preparar dos piezas para LinkedIn.
+**Completado:** ficha común de portada/catálogo/terminal actualizada con PDF, disparador cada cinco minutos y preparación de aviso con consentimiento. Artículo en /bitacora/luz-rm-cortes-energia-territorio/, enlazado desde portada y Código y listado automáticamente en Blog/feed/sitemap. Dos JPG 1080×1350 con capturas reales y texto/alternativas para LinkedIn en el workspace LUZ·RM (output/linkedin).
+**Decisiones:** reutilizar el layout de post y la fuente _data/projects.json. article es un enlace interno opcional con relative_url. Conservar URLs de demos github.io, independencia respecto de Enel, límites del snapshot y diferencia entre programación, publicación de datos y recepción del aviso. No cambiar diseños ni niveles profesionales.
+**Verificación:** Jekyll, check_site (11 páginas), SEO/JSON-LD, browser_check (7 rutas×4 anchos, sin errores ni violaciones axe), terminal_projects_check (diez fichas, 320–1440px y 200%). Inspección de artículo en escritorio/390px y de ambas piezas sin recortes a 1080×1350.
+**Bloqueantes:** ninguno. LinkedIn queda preparado para publicación por el propietario; no se enviaron formularios ni avisos reales.
+**Publicación:** implementación `dafc3f1` en main; Pages `38488765532` completado con éxito. Artículo y ficha de Código verificados en producción; enlace Cómo lo construí abre la ruta correcta. Captura pública en output/linkedin/articulo-publicado.jpg del workspace LUZ·RM.
+**Siguiente:** sin implementación pendiente; entregar piezas/copy al propietario. Rama codex/luz-rm-project-story. No se probó en hardware móvil ni lector de pantalla real.
 
 ## 2026-10-11 · Cierre: proyectos de consola publicados
 

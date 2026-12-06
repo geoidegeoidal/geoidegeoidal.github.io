@@ -4,7 +4,8 @@ const { assert, base, launch, watch, noOverflow, scrollThrough, axe, ink } = req
 const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '../_data/projects.json'), 'utf8'));
 const posts = fs.readdirSync(path.join(__dirname, '../_posts')).filter(f => f.endsWith('.md'));
 const FERIA = '/conmapas/gis/2026/09/22/la-feria-queda-a-quince-minutos.html', TUTORIAL = '/python/gis/2025/01/02/mi-primer-analisis.html';
-const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/404.html', FERIA, TUTORIAL];
+const LUZ = '/bitacora/luz-rm-cortes-energia-territorio/';
+const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/404.html', FERIA, TUTORIAL, LUZ];
 
 (async () => {
   const browser = await launch();
@@ -50,6 +51,7 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
       assert((await page.locator('[id="' + p.id + '"]').innerText()).includes(p.detail), 'detail of ' + p.id);
       assert.equal(await page.locator('[id="' + p.id + '"] a[href="' + p.repo + '"]').count(), 1, 'repo of ' + p.id);
     }
+    for (const p of projects.filter(p => p.article)) assert.equal(await page.locator('[id="' + p.id + '"] a[href$="' + p.article + '"]').count(), 1, 'article link of ' + p.id);
     assert.equal(await page.locator('.toc a').count(), projects.length + 1);
     assert(await page.locator('.toc a').evaluateAll(a => a.every(l => document.getElementById(decodeURIComponent(l.hash.slice(1))))), 'index targets exist');
     assert.equal(await page.locator('#experimentos ~ .proj').count(), 3, 'experiments');
@@ -59,13 +61,17 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
     await page.goto(base + '/blog.html', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.posts li').count(), posts.length + 1, 'posts plus the publication');
     assert.equal(await page.locator('#investigacion a').getAttribute('href'), 'https://doi.org/10.4995/raet.2017.7931');
-    await page.locator('.posts li a').first().click(); await page.waitForURL('**' + FERIA);
+    assert((await page.locator('.posts li a').first().getAttribute('href')).endsWith(LUZ), 'newest post listed first');
+    await page.locator('.posts li a[href$="' + FERIA + '"]').click(); await page.waitForURL('**' + FERIA);
     assert.match(await page.locator('.pm').innerText(), /\d+ MIN · \d+ PALABRAS/);
     const bar = () => page.locator('.readbar').evaluate(b => new DOMMatrix(getComputedStyle(b).transform).a);
     assert(await bar() < 0.2, 'reading bar starts empty');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
     assert(await bar() > 0.9, 'reading bar fills at the end');
     assert(await page.locator('.prose a[href$="/maps.html#conmapas-cotidiano"]').count() === 1, 'post links to the archive');
+    await page.goto(base + LUZ, { waitUntil: 'networkidle' });
+    assert(await page.locator('.prose table').count() >= 1 && await page.locator('.prose table').first().evaluate(t => getComputedStyle(t).overflowX === 'auto'), 'wide tables scroll inside the article');
+    assert.equal(await page.locator('.nav2 a[aria-current="page"]').innerText(), 'BITÁCORA');
     await page.goto(base + TUTORIAL, { waitUntil: 'networkidle' });
     assert(await page.locator('.prose pre').evaluateAll(a => a.length > 0 && a.every(p => p.tabIndex === 0)), 'code blocks are keyboard scrollable');
 
