@@ -33,7 +33,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   {% assign in_blog = false %}{% if page.url == '/blog.html' or page.layout == 'post' %}{% assign in_blog = true %}{% endif %}
   <nav class="nav2{% unless page.film %} show{% endunless %} mono" aria-label="Principal">
-    <a class="ju" href="{{ '/' | relative_url }}" aria-label="Jorge Ulloa Roa, inicio">JU<span> — Jorge Ulloa Roa</span></a>
+    <a class="ju" href="{{ '/' | relative_url }}" aria-label="Jorge Ulloa Roa, inicio">{% include logo.html %}<span>Jorge Ulloa Roa</span></a>
     <div class="links">
       {% if page.film %}<a href="#bio">Perfil</a><a href="#proyectos">Trabajo</a><a href="#experiencia">Trayectoria</a><a href="#cursos">Cursos</a><a href="#conmapas">ConMapas</a><a href="#tech">Herramientas</a><a href="#contacto">Contacto</a>{% else %}<a href="{{ '/' | relative_url }}">Inicio</a>{% endif %}
       <a class="ext" href="{{ '/maps.html' | relative_url }}"{% if page.url == '/maps.html' %} aria-current="page"{% endif %}>Mapas</a>
@@ -53,6 +53,7 @@
       <p class="mono wr"><span>2.972 puntos de tierra firme · Natural Earth</span><span class="wc">Cursor —</span></p>
     </div>
     <footer class="foot w mono">
+      <a class="fmark" href="{{ '/' | relative_url }}" aria-label="Jorge Ulloa Roa, inicio">{% include logo.html size=44 %}<span>Geografía, datos y territorio.</span></a>
       <span>Santiago de Chile · {% if page.film %}<button id="secret-trigger" type="button" hidden aria-label="Explorar coordenada secreta">33°27′ S 70°40′ O</button><noscript>33°27′ S 70°40′ O</noscript>{% else %}33°27′ S 70°40′ O{% endif %} · <time id="clock">—</time></span>
       <span>© {{ 'now' | date: '%Y' }} Jorge Ulloa Roa · <button id="motion-toggle" type="button" hidden>Pausar movimiento</button></span>
       <span class="fl"><a href="{{ '/maps.html' | relative_url }}">Mapas</a><a href="{{ '/code.html' | relative_url }}">Código</a><a href="{{ '/blog.html' | relative_url }}">Bitácora</a><a href="{{ '/terminal.html' | relative_url }}">Terminal</a><a href="{{ '/privacidad.html' | relative_url }}">Política de Privacidad</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>

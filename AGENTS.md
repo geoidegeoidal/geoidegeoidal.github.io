@@ -1,3 +1,9 @@
+## 2026-12-10 · Logo y verde lima en el diseño atlas
+
+- Logo «JU · Meridiano» en `_includes/logo.html` (misma geometría que favicon.svg, `currentColor`): barra de la película, navegación y pie (con «Geografía, datos y territorio.», texto del pie clásico). No redibujarlo ni cambiar su punto superior.
+- `--lime:#d6de59` (el del favicon) es el acento de interfaz: índices, escena/página activa, barras de progreso, cargo vigente, foco, selección, flechas al pasar y botón de envío al pasar (texto oscuro sobre lima). `--blue:#007afc` queda solo para datos del mapa en canvas (Chile, Santiago). No volver a usar azul para la interfaz ni colorear palabras de titulares.
+- Las suites comprueban el logo en lima en todas las páginas y la marca de índice y escena activa.
+
 ## 2026-12-06 · Diseño atlas (rama feat/atlas-redesign)
 
 - Portada, mapas, código, bitácora, artículos, 404 y privacidad usan el layout `atlas` y `assets/css/atlas.css`. La terminal conserva su layout propio. `default.html`, `style.css`, `motion.css` y los archivos `monograph.*` se eliminaron por no tener páginas que los usen. propuesta.html, página archivada del diseño anterior, se retiró el 2026-12-06 por decisión del propietario junto con `propuesta.css`, `site.js`, `motion.js` y `propuesta_check.cjs`; las notas históricas sobre ella más abajo ya no describen archivos vigentes.

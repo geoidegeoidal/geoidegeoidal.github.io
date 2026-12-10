@@ -12,6 +12,11 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     const page = await context.newPage(), problems = watch(page);
     await page.goto(base + '/', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').count(), 1, 'one h1');
+    // logo «JU · Meridiano» in the film bar, the section nav and the footer, drawn in the favicon lime
+    for (const sel of ['.bar .ju .logo', '.nav2 .ju .logo', '.fmark .logo'])
+      assert.equal(await page.locator(sel).evaluate(s => getComputedStyle(s).color), 'rgb(214, 222, 89)', sel + ' in lime');
+    assert.equal(await page.locator('.nav2 .ju').getAttribute('aria-label'), 'Jorge Ulloa Roa, inicio');
+    assert.equal(await page.locator('.steps button[aria-current]').evaluate(b => getComputedStyle(b, '::before').backgroundColor), 'rgb(214, 222, 89)', 'current scene marker');
 
     // --- film: intro fills the table, then four scenes follow the scroll ---
     await page.waitForTimeout(2300);

@@ -28,6 +28,9 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
       await page.waitForTimeout(2300);
       assert(await ink(page, '[data-world] canvas') > 1200, route + ' world map');
       assert.equal(await page.locator('.foot a[href$="/privacidad.html"]').count(), 1, route + ' privacy link');
+      assert.equal(await page.locator('.nav2 .ju .logo').evaluate(s => getComputedStyle(s).color), 'rgb(214, 222, 89)', route + ' logo in lime');
+      // pages carry the lime section mark; articles the lime reading bar; the policy its lime section numbers
+      assert.equal(await page.evaluate(() => { const i = document.querySelector('.idx'), r = document.querySelector('.readbar'); const n = document.querySelector('.priv h2 .mono'); return i ? getComputedStyle(i, '::before').borderTopColor : r ? getComputedStyle(r).backgroundColor : getComputedStyle(n).color; }), 'rgb(214, 222, 89)', route + ' lime mark');
       await axe(page, route + ' 1440');
     }
     const current = async (route, label) => { await page.goto(base + route); assert.equal(await page.locator('.nav2 a[aria-current="page"]').innerText(), label, route + ' current nav item'); };

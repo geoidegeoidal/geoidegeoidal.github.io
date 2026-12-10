@@ -111,7 +111,10 @@ Dirección vigente: **atlas oscuro**. DM Sans para títulos y cuerpo y JetBrains
 | Texto secundario | `#8B96AA` |
 | Texto | `#BBC2CE` |
 | Títulos | `#FFFFFF` |
-| Acento único | `#007AFC` |
+| Logo y acento de interfaz (el del favicon) | `#D6DE59` |
+| Datos cartográficos: Chile, Santiago | `#007AFC` |
+
+El logo «JU · Meridiano» aparece en la barra de la película, en la navegación y en el pie, en el verde lima del favicon. Ese mismo verde marca la interfaz: índices de sección, escena y página activas, barras de progreso, cargos vigentes, foco, selección de texto y los puntos del mapa mundial bajo el cursor. El azul queda reservado para los datos del mapa.
 
 Las cartografías originales conservan sus colores: el sitio no las recolorea. Todo lo que se dibuja es dato real: los puntos y costas son de Natural Earth, las ciudades están en sus coordenadas y las barras de trayectoria salen de las fechas de cada cargo.
 

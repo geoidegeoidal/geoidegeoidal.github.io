@@ -54,6 +54,7 @@
       var near = mouse ? Math.max(0, 1 - Math.hypot(x - mouse[0], y - mouse[1]) / (R * 1.6)) : 0;
       var sw = Math.max(0, 1 - Math.abs(x - scan) / 70);
       ctx.globalAlpha = Math.min(1, p.a * (.34 + .5 * near + .4 * sw));
+      ctx.fillStyle = near > .35 ? '#d6de59' : '#bbc2ce';
       ctx.fillRect(x + p.ox - sz / 2, y + p.oy - sz / 2, sz, sz);
     }
     // Santiago
