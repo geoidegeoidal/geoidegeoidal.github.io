@@ -6,11 +6,11 @@
 
 **Sitio en vivo → [julloa.space](https://julloa.space/)**
 
-![Portada del sitio: titular «Otra proyección, otra lectura» junto al globo ortográfico con Chile destacado](readme-assets/portada.jpg)
+![Portada del sitio: «Jorge Ulloa Roa» junto a Sudamérica tejida en celdas de color con el sur arriba y Chile destacado](readme-assets/portada.jpg)
 
 | Ruta | Contenido |
 | --- | --- |
-| [`/`](https://julloa.space/) | Película de proyecciones, perfil, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
+| [`/`](https://julloa.space/) | Portada con mapa tejido, perfil, cita, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
 | [`/maps.html`](https://julloa.space/maps.html) | Archivo ConMapas: cartografía editorial de autor |
 | [`/code.html`](https://julloa.space/code.html) | Catálogo de código: aplicaciones, plugins y experimentos |
 | [`/blog.html`](https://julloa.space/blog.html) | Bitácora con artículos técnicos |
@@ -66,7 +66,7 @@ node tests/run_all.cjs
 | --- | --- |
 | `check_site.py` | Enlaces, recursos y anclas locales, metadatos, un H1 por página, textos alternativos y XML |
 | `seo_check.cjs` | JSON-LD, entidades enlazadas y noindex del 404 |
-| `atlas_home_check.cjs` | Portada: película de proyecciones y sus cuatro escenas, lectura de coordenadas, secciones generadas desde `_data`, carrusel, formulario (envío correcto y fallido), pausa de movimiento, geolocalización concedida y denegada, mapa mundial, juego oculto, movimiento reducido, sin JavaScript, seis anchos y axe A/AA |
+| `atlas_home_check.cjs` | Portada: nombre y mapa tejido con el sur arriba, lectura inversa de coordenadas, cita, bandas de color, secciones generadas desde `_data`, nudos de la trayectoria, carrusel, formulario (envío correcto y fallido), pausa de movimiento, mapa mundial, juego oculto, movimiento reducido, sin JavaScript, seis anchos y axe A/AA |
 | `atlas_pages_check.cjs` | Mapas, código, bitácora, artículos, privacidad y 404: estructura, navegación, anclas, imágenes, barra de lectura, seis anchos, movimiento reducido, sin JavaScript y axe A/AA |
 | `arcade_logic.cjs` | Transición, victoria, daño, derrota y pausa del arcade de tres etapas |
 | `expedition_check.cjs` | Terminal: sistema de archivos, comandos, autocompletado, historial, errores, sin JS, axe y entrada desde la portada |
@@ -120,7 +120,7 @@ Las cartografías originales conservan sus colores: el sitio no las recolorea. T
 
 ## Movimiento cartográfico
 
-La portada abre con una película en Canvas 2D guiada por el scroll: los 2.972 puntos de `atlas.json` se leen como tabla, mapa plate carrée, globo ortográfico (arrastrable con el ratón) y Chile con el norte a la izquierda. La leyenda indica proyección, centro, fuente y la coordenada bajo el cursor. La escena final usa `detail.json` y, si no carga, continúa con `atlas.json`. Sin JavaScript se muestra `atlas.svg` y todo el contenido queda visible.
+La portada dibuja Sudamérica en Canvas 2D con el sur arriba: cada país se teje en celdas de color, Chile va en achiote y Santiago en lima. El mapa aparece fila a fila, una lanzadera lo recorre y el cursor agranda las celdas y lee su coordenada con la proyección inversa. Junto a la cita, una franja de Chile (`detail.json`, o `atlas.json` si no carga) se enciende de sur a norte con el scroll. Sin JavaScript se muestra `atlas.svg` y todo el contenido queda visible.
 
 Cada tipo de elemento tiene su entrada: las líneas se dibujan, los mapas se despliegan y las cifras suben desde su base. El pie de todas las páginas incluye un mapa mundial de puntos que responde al cursor. «Pausar movimiento» conserva la preferencia en el navegador y equivale a `prefers-reduced-motion`, que también se respeta.
 
