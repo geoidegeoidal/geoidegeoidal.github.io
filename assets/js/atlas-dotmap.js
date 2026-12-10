@@ -39,7 +39,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     var t = started ? now - started : 0, R = Math.max(70, W * .075), busy = false;
     var scan = reduce ? -999 : ((now / 9000) % 1.35 - .15) * W; // a slow west-to-east sweep
-    ctx.fillStyle = '#bbc2ce';
+    ctx.fillStyle = '#ded5c6';
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i], x = px(p.lon), y = py(p.lat);
       if (reduce) { p.ox = p.oy = 0; p.a = 1; }
@@ -54,17 +54,17 @@
       var near = mouse ? Math.max(0, 1 - Math.hypot(x - mouse[0], y - mouse[1]) / (R * 1.6)) : 0;
       var sw = Math.max(0, 1 - Math.abs(x - scan) / 70);
       ctx.globalAlpha = Math.min(1, p.a * (.34 + .5 * near + .4 * sw));
-      ctx.fillStyle = near > .35 ? '#d6de59' : '#bbc2ce';
+      ctx.fillStyle = near > .35 ? '#d6de59' : '#ded5c6';
       ctx.fillRect(x + p.ox - sz / 2, y + p.oy - sz / 2, sz, sz);
     }
     // Santiago
     var hx = px(HOME[0]), hy = py(HOME[1]), ha = reduce ? 1 : Math.min(1, Math.max(0, (t - 1100) / 600));
     if (ha > 0) {
-      ctx.globalAlpha = ha; ctx.fillStyle = '#007afc'; ctx.fillRect(hx - 2.5, hy - 2.5, 5, 5);
+      ctx.globalAlpha = ha; ctx.fillStyle = '#ee6a35'; ctx.fillRect(hx - 2.5, hy - 2.5, 5, 5);
       var pulse = reduce ? 0 : (now / 2200) % 1;
-      ctx.strokeStyle = '#007afc'; ctx.lineWidth = 1; ctx.globalAlpha = ha * (reduce ? .8 : 1 - pulse);
+      ctx.strokeStyle = '#ee6a35'; ctx.lineWidth = 1; ctx.globalAlpha = ha * (reduce ? .8 : 1 - pulse);
       var s = reduce ? 7 : 5 + pulse * 14; ctx.strokeRect(hx - s, hy - s, s * 2, s * 2);
-      ctx.globalAlpha = ha; ctx.fillStyle = '#ffffff'; ctx.font = '10px "JetBrains Mono",monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+      ctx.globalAlpha = ha; ctx.fillStyle = '#f3e9d6'; ctx.font = '10px "JetBrains Mono",monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
       try { ctx.letterSpacing = '0.7px'; } catch (e) { }
       ctx.fillText('SANTIAGO', hx - 14, hy);
     }

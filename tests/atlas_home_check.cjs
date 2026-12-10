@@ -1,5 +1,5 @@
-// Home page: projection film, data-driven sections, carousel, contact form, motion preference,
-// geolocation, world map, reduced motion, no-JS, responsive widths and accessibility.
+// Home page: woven hero, quote, data-driven sections, carousel, contact form, motion preference,
+// world map, reduced motion, no-JS, responsive widths and accessibility.
 const fs = require('node:fs'), path = require('node:path');
 const { assert, base, launch, watch, noOverflow, scrollThrough, axe, ink } = require('./helpers.cjs');
 const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../_data', f), 'utf8'));
@@ -12,43 +12,36 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     const page = await context.newPage(), problems = watch(page);
     await page.goto(base + '/', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('h1').count(), 1, 'one h1');
-    // logo «JU · Meridiano» in the film bar, the section nav and the footer, drawn in the favicon lime
-    for (const sel of ['.bar .ju .logo', '.nav2 .ju .logo', '.fmark .logo'])
+    // logo «JU · Meridiano» in the section nav and the footer, drawn in the favicon lime
+    for (const sel of ['.nav2 .ju .logo', '.fmark .logo'])
       assert.equal(await page.locator(sel).evaluate(s => getComputedStyle(s).color), 'rgb(214, 222, 89)', sel + ' in lime');
     assert.equal(await page.locator('.nav2 .ju').getAttribute('aria-label'), 'Jorge Ulloa Roa, inicio');
-    assert.equal(await page.locator('.steps button[aria-current]').evaluate(b => getComputedStyle(b, '::before').backgroundColor), 'rgb(214, 222, 89)', 'current scene marker');
+    assert(await page.locator('.nav2').isVisible(), 'section nav visible from the start');
 
-    // --- film: intro fills the table, then four scenes follow the scroll ---
+    // --- hero: name, calls to action, woven map and a real cursor readout ---
+    assert.match(await page.locator('h1').innerText(), /^Jorge\s+Ulloa Roa\.$/, 'the headline is the owner\'s name');
+    assert.equal(await page.locator('.hero .btn:not(.ghost)').getAttribute('href'), '#proyectos');
+    assert.equal(await page.locator('.hero .btn.ghost').getAttribute('href'), '#contacto');
     await page.waitForTimeout(2300);
-    assert(await ink(page, '#map') > 1500, 'table drawn on the canvas');
-    const goScene = s => page.evaluate(n => { const f = document.querySelector('.film'), st = document.querySelector('.stage'); scrollTo(0, f.offsetTop + (f.offsetHeight - st.offsetHeight) * (n / 3.35)); }, s);
-    const expected = ['Ninguna · tabla', 'Plate carrée', 'Ortográfica', 'Ortográfica · norte a la izquierda'];
-    const headings = ['Antes del mapa', 'Cada dato', 'Otra proyección,', 'Chile,'];
-    for (let s = 0; s < 4; s++) {
-      await goScene(s);
-      await page.waitForFunction(n => document.querySelector('.text section.on')?.dataset.s === String(n), s);
-      await page.waitForFunction(t => document.getElementById('lg-proj').textContent === t, expected[s]);
-      assert((await page.locator('.text section.on').innerText()).includes(headings[s]), 'scene heading ' + s);
-      assert.equal(await page.locator('.steps button[aria-current="step"]').getAttribute('data-go'), String(s));
-      assert.equal(await page.locator('.locate').isVisible(), s === 2, 'locate control only on the globe');
-      assert.equal(await page.locator('#map').evaluate(c => c.classList.contains('drag')), s === 2);
-    }
-    await page.waitForFunction(() => document.getElementById('lg-src').textContent === 'Natural Earth 1:10m');
-    await page.waitForTimeout(1600);
-    assert(await ink(page, '#map') > 2500, 'territory drawn');
-    assert.match(await page.locator('#lg-cen').innerText(), /° ?\d\d′ S · \d+°\d\d′ O/i, 'legend centre');
-
-    // cursor readout is a real inverse projection
-    await goScene(1); await page.waitForFunction(() => document.getElementById('lg-proj').textContent === 'Plate carrée');
-    await page.waitForTimeout(1500);
-    const box = await page.locator('#map').boundingBox();
-    await page.mouse.move(box.x + box.width * 0.67, box.y + box.height * 0.47);
-    await page.waitForFunction(() => /\d+°\d\d′ [NS] · \d+°\d\d′ [EO]/.test(document.getElementById('lg-cur').textContent));
+    assert(await ink(page, '#weave') > 1500, 'woven map drawn');
+    assert.match(await page.locator('#hero-res').innerText(), /^\d+ km$/i, 'cell size readout');
+    const box = await page.locator('#weave').boundingBox();
+    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.5);
+    await page.waitForFunction(() => /\d+°\d\d′ [NS] · \d+°\d\d′ [EO]/.test(document.getElementById('hero-cur').textContent));
+    // south is up: moving the cursor down the screen reads a more northern latitude
+    const lat = async y => { await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * y); await page.waitForTimeout(60); const m = (await page.locator('#hero-cur').innerText()).match(/^(\d+)°(\d\d)′ ([NS])/); return (m[3] === 'S' ? -1 : 1) * (+m[1] + m[2] / 60); };
+    assert(await lat(0.3) < await lat(0.7), 'inverse projection with the south on top');
 
     // --- sections come from _data ---
     await scrollThrough(page);
     assert.equal(await page.locator('.page [data-r]:not(.in):not(.sheet)').count(), 0, 'every reveal fired');
-    assert(await page.locator('.nav2').evaluate(n => n.classList.contains('show')), 'section nav shown after the film');
+    // --- quote and colour bands ---
+    assert.equal((await page.locator('.cita blockquote').innerText()).replace(/\s+/g, ' ').trim(), '…con una modestia servicial a contar la tierra que les sostiene…', 'quote text');
+    assert(/gabriela mistral/i.test(await page.locator('.cita figcaption').innerText()), 'quote attribution');
+    assert(await page.locator('.cita .wd').evaluateAll(a => a.every(w => getComputedStyle(w).opacity === '1')), 'every word of the quote lit');
+    assert(await ink(page, '#chile') > 150, 'strip of Chile drawn');
+    assert.equal(await page.locator('#proyectos .band').evaluate(b => getComputedStyle(b).backgroundColor), 'rgb(52, 70, 214)', 'work band');
+    assert.equal(await page.locator('#contacto .band').evaluate(b => getComputedStyle(b).backgroundColor), 'rgb(238, 106, 53)', 'contact band');
     for (const id of ['bio', 'proyectos', 'experiencia', 'cursos', 'conmapas', 'tech', 'contacto', 'storytelling-11s'])
       assert.equal(await page.locator('#' + id).count(), 1, 'anchor #' + id);
     const featured = projects.filter(p => p.featured);
@@ -60,6 +53,9 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     assert.equal(await page.locator('.jobs li').count(), jobs.length, 'trajectory rows');
     assert.equal(await page.locator('.jobs .track i.now').count(), jobs.filter(j => !j.end).length, 'current roles');
     assert(await page.locator('.jobs .track i').evaluateAll(a => a.every(i => i.getBoundingClientRect().width > 2)), 'timeline bars have width');
+    const today = new Date(), now = today.getFullYear() + today.getMonth() / 12;
+    assert.equal(await page.locator('.jobs .track b').count(), jobs.reduce((n, j) => n + Math.floor((j.end ?? now) - j.start + 0.0001), 0), 'one knot per completed year');
+    assert(await page.locator('.jobs .track b').evaluateAll(a => a.every(k => { const t = k.parentElement.getBoundingClientRect(), r = k.getBoundingClientRect(); return r.left >= t.left - 8 && r.right <= t.right + 8; })), 'knots sit on their track');
     assert.deepEqual(await page.locator('.stats dd').allInnerTexts(), ['+120', '6', '10+', '4,9/5'].map(t => t), 'course figures');
     const all = tools.flatMap(g => g.tools);
     assert.equal(await page.locator('.tg li').count(), all.length, 'tools');
@@ -124,27 +120,13 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     assert(await page.evaluate(() => !document.documentElement.classList.contains('no-motion')));
     await context.close();
 
-    // --- geolocation: granted, then denied ---
-    const geo = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['geolocation'], geolocation: { latitude: 48.85, longitude: 2.35 } });
-    const gp = await geo.newPage(), gerr = watch(gp);
-    await gp.goto(base + '/', { waitUntil: 'networkidle' });
-    const toGlobe = p => p.evaluate(() => { const f = document.querySelector('.film'), st = document.querySelector('.stage'); scrollTo(0, f.offsetTop + (f.offsetHeight - st.offsetHeight) * (2 / 3.35)); });
-    await toGlobe(gp); await gp.locator('#locate').waitFor({ state: 'visible' }); await gp.waitForTimeout(1200);
-    await gp.locator('#locate').click();
-    await gp.waitForFunction(() => document.getElementById('locate-status').textContent === 'Ubicación marcada · no se guarda');
-    assert.equal(await gp.locator('#locate').innerText(), 'ACTUALIZAR MI UBICACIÓN');
-    await gp.waitForFunction(() => { const m = document.getElementById('lg-cen').textContent.match(/^(\d+)°(\d\d)′ N/); return m && Math.abs(+m[1] + m[2] / 60 - 48.85) < 1; }, null, { timeout: 8000 });
-    assert.deepEqual(gerr, []); await geo.close();
-    const denied = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const dp = await denied.newPage(); await dp.goto(base + '/', { waitUntil: 'networkidle' });
-    await toGlobe(dp); await dp.locator('#locate').waitFor({ state: 'visible' }); await dp.locator('#locate').click();
-    await dp.waitForFunction(() => /Permiso no concedido|No pudimos obtener/.test(document.getElementById('locate-status').textContent), null, { timeout: 15000 });
-    assert(await dp.locator('#locate').isEnabled(), 'control usable again after a refusal'); await denied.close();
-
     // --- reduced motion: nothing hidden behind an animation ---
     const calm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const cp = await calm.newPage(), cerr = watch(cp);
-    await cp.goto(base + '/', { waitUntil: 'networkidle' }); await scrollThrough(cp);
+    await cp.goto(base + '/', { waitUntil: 'networkidle' }); await cp.waitForTimeout(400);
+    assert(await ink(cp, '#weave') > 1500, 'woven map drawn at once without motion');
+    assert.equal(await cp.locator('.hero h1').evaluate(h => getComputedStyle(h).animationName), 'none', 'no entrance animation');
+    await scrollThrough(cp);
     assert.equal(await cp.locator('.page [data-r]:not(.in):not(.sheet)').count(), 0);
     assert(await cp.locator('#proyectos h2 .l > span').evaluateAll(a => a.every(s => getComputedStyle(s).transform === 'none')), 'headings settled');
     assert.equal(await cp.locator('#state span:not(.lit)').count(), 0, 'statement fully lit');
@@ -153,13 +135,14 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     // --- no JavaScript: the content is all there ---
     const plain = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
     const pp = await plain.newPage(); await pp.goto(base + '/');
-    assert(await pp.locator('h1').isVisible()); assert(await pp.locator('.nojs-globe').isVisible(), 'static globe without JS');
+    assert(await pp.locator('h1').isVisible()); assert(await pp.locator('.nojs-map').isVisible(), 'static map without JS');
+    assert(await pp.locator('.cita .wd').evaluateAll(a => a.every(w => getComputedStyle(w).opacity === '1')), 'quote readable without JS');
+    assert.equal(await pp.locator('#chile').isVisible(), false, 'empty canvas hidden without JS');
     for (const sel of ['#bio h2', '#proyectos h2', '#experiencia h2', '#cursos h2', '#conmapas h2', '#tech h2', '#contacto h2'])
       assert(await pp.locator(sel).evaluate(h => { const r = h.getBoundingClientRect(); return r.height > 20 && [...h.querySelectorAll('.l > span')].every(s => getComputedStyle(s).transform === 'none'); }), sel + ' readable without JS');
     assert(await pp.locator('.page [data-r]').evaluateAll(a => a.every(e => getComputedStyle(e).opacity === '1')), 'nothing waits for a reveal');
     assert(await pp.locator('.strip').evaluate(e => e.scrollWidth > e.clientWidth), 'carousel scrolls natively');
     assert.equal(await pp.locator('.cc').isVisible(), false);
-    assert(await pp.locator('.film').evaluate(f => f.getBoundingClientRect().height <= innerHeight + 1), 'film does not reserve scroll space');
     assert.equal(await pp.locator('#contacto form').getAttribute('method'), 'post'); await plain.close();
 
     // --- widths ---
@@ -167,12 +150,13 @@ const projects = data('projects.json'), tools = data('technologies.json'), jobs 
     for (const width of [320, 375, 768, 1024, 1440, 1920]) {
       await sp.setViewportSize({ width, height: 900 }); await sp.goto(base + '/', { waitUntil: 'networkidle' });
       await noOverflow(sp, 'home ' + width);
-      const t = await sp.locator('.text section.on h1').boundingBox();
-      assert(t.x >= 0 && t.x + t.width <= width + 1, 'film headline inside the screen at ' + width);
+      const t = await sp.locator('.hero h1').boundingBox();
+      assert(t.x >= 0 && t.x + t.width <= width + 1, 'headline inside the screen at ' + width);
+      for (const b of await sp.locator('.hero .btn').all()) { const r = await b.boundingBox(); assert(r.x >= 0 && r.x + r.width <= width + 1 && r.height >= 44, 'hero button usable at ' + width); }
     }
     await sp.setViewportSize({ width: 375, height: 812 }); await sp.goto(base + '/', { waitUntil: 'networkidle' }); await scrollThrough(sp);
     await axe(sp, 'home 375'); await sizes.close();
 
-    console.log('PASS: home film, data sections, carousel, form, motion preference, geolocation, world map, reduced motion, no-JS, six widths, axe.');
+    console.log('PASS: home hero, quote, data sections, carousel, form, motion preference, world map, reduced motion, no-JS, six widths, axe.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

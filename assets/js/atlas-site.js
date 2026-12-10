@@ -8,13 +8,11 @@
   // statement lights up word by word with the scroll
   const st=document.getElementById('state'), ws=st?[...st.children]:[];
   // section nav
-  const nav=document.querySelector('.nav2'), film=document.querySelector('.film');
-  const links=film?[...nav.querySelectorAll('.links a[href^="#"]')]:[];
+  const links=[...document.querySelectorAll('.nav2 .links a[href^="#"]')];
   const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
   // reading progress on articles
   const bar=document.querySelector('.readbar'), art=document.querySelector('article');
   const onScroll=()=>{
-    if(film)nav.classList.toggle('show',film.getBoundingClientRect().bottom<60);
     if(bar&&art){const r=art.getBoundingClientRect();bar.style.transform='scaleX('+Math.min(1,Math.max(0,(innerHeight*.5-r.top)/r.height))+')'}
     if(st){const r=st.getBoundingClientRect(),p=reduce?1:Math.min(1,Math.max(0,(innerHeight*.86-r.top)/(innerHeight*.5)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))}
     let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
