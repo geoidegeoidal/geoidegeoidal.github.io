@@ -19,7 +19,7 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
       if (route !== '/404.html') assert.equal(res.status(), 200, route);
       assert.equal(await page.locator('h1').count(), 1, route + ' h1');
       assert.equal(await page.locator('html').getAttribute('lang'), 'es');
-      assert(await page.locator('.nav2').evaluate(n => n.classList.contains('show')), route + ' nav visible');
+      assert(await page.locator('.nav2').evaluate(n => { const r = n.getBoundingClientRect(); return r.top === 0 && r.height > 40; }), route + ' nav visible');
       assert.equal(await page.locator('.skip').getAttribute('href'), '#contenido');
       await scrollThrough(page);
       assert.equal(await page.locator('[data-r]:not(.in)').count(), 0, route + ' reveals fired');
@@ -28,6 +28,9 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
       await page.waitForTimeout(2300);
       assert(await ink(page, '[data-world] canvas') > 1200, route + ' world map');
       assert.equal(await page.locator('.foot a[href$="/privacidad.html"]').count(), 1, route + ' privacy link');
+      assert.equal(await page.locator('.nav2 .ju .logo').evaluate(s => getComputedStyle(s).color), 'rgb(214, 222, 89)', route + ' logo in lime');
+      // pages carry the lime section mark; articles the lime reading bar; the policy its lime section numbers
+      assert.equal(await page.evaluate(() => { const i = document.querySelector('.idx'), r = document.querySelector('.readbar'); const n = document.querySelector('.priv h2 .mono'); return i ? getComputedStyle(i, '::before').borderTopColor : r ? getComputedStyle(r).backgroundColor : getComputedStyle(n).color; }), 'rgb(214, 222, 89)', route + ' lime mark');
       await axe(page, route + ' 1440');
     }
     const current = async (route, label) => { await page.goto(base + route); assert.equal(await page.locator('.nav2 a[aria-current="page"]').innerText(), label, route + ' current nav item'); };
@@ -79,8 +82,9 @@ const routes = ['/maps.html', '/code.html', '/blog.html', '/privacidad.html', '/
     await page.goto(base + '/privacidad.html', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.priv section').count(), 9);
     const policy = await page.locator('.priv').innerText();
-    for (const t of ['Ley N° 19.628', 'Formspree', 'GitHub Pages', 'no utiliza cookies', 'Ubicarme en el globo', 'acceso, rectificación, cancelación y oposición', '15 de octubre de 2027'])
+    for (const t of ['Ley N° 19.628', 'Formspree', 'GitHub Pages', 'no utiliza cookies', 'acceso, rectificación, cancelación y oposición', '15 de octubre de 2027'])
       assert(policy.includes(t), 'privacy mentions: ' + t);
+    assert(!/ubicación del dispositivo|Ubicarme/i.test(policy), 'the policy no longer describes the retired geolocation control');
     assert((await page.locator('.priv a[href^="mailto:"]').count()) >= 2);
     assert.deepEqual(await page.evaluate(() => [document.cookie, Object.keys(localStorage).length]), ['', 0], 'no cookies and nothing stored by default');
 

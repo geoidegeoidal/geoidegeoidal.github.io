@@ -39,7 +39,7 @@ const ink = (page, selector) => page.evaluate(sel => {
   const d = g.getImageData(0, 0, w, h).data; let n = 0;
   for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
     const i = (y * w + x) * 4;
-    if (d[i + 3] > 20 && Math.abs(d[i] - 14) + Math.abs(d[i + 1] - 16) + Math.abs(d[i + 2] - 18) > 40) n++;
+    if (d[i + 3] > 20 && Math.abs(d[i] - 21) + Math.abs(d[i + 1] - 15) + Math.abs(d[i + 2] - 29) > 40) n++;
   }
   return n;
 }, selector);
