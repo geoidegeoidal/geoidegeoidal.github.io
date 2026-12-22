@@ -6,18 +6,22 @@
 
 **Sitio en vivo → [julloa.space](https://julloa.space/)**
 
-![Portada del sitio: «Jorge Ulloa Roa» junto a Sudamérica tejida en celdas de color con el sur arriba y Chile destacado](readme-assets/portada.jpg)
+![Portada: el retrato de Jorge Ulloa Roa en dos tintas, «Necesito un geógrafo» en azul y «Quiero aprender» en amarillo, junto a los cinco paneles de color](readme-assets/portada.jpg)
 
 | Ruta | Contenido |
 | --- | --- |
-| [`/`](https://julloa.space/) | Portada con mapa tejido, perfil, cita, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
-| [`/maps.html`](https://julloa.space/maps.html) | Archivo ConMapas: cartografía editorial de autor |
-| [`/code.html`](https://julloa.space/code.html) | Catálogo de código: aplicaciones, plugins y experimentos |
-| [`/blog.html`](https://julloa.space/blog.html) | Bitácora con artículos técnicos |
+| [`/`](https://julloa.space/) | Portada con los dos caminos, perfil, trayectoria, herramientas y terminal |
+| [`/trabajo/`](https://julloa.space/trabajo/) | Proyectos ordenados por la necesidad que resuelven, cada uno con su página |
+| [`/conmapas/`](https://julloa.space/conmapas/) | Cartografía de ConMapas, cada mapa con su página |
+| [`/cursos/`](https://julloa.space/cursos/) | Bootcamp, formación para equipos y Recetario Geoespacial |
+| [`/contacto/`](https://julloa.space/contacto/) | Formulario y correo |
+| [`/bitacora/`](https://julloa.space/bitacora/) | Artículos e investigación |
 | [`/terminal.html`](https://julloa.space/terminal.html) | El portafolio leído desde una terminal |
 | [`/privacidad.html`](https://julloa.space/privacidad.html) | Política de Privacidad |
 
-![Archivo ConMapas: titular «Otra forma de leer el territorio» y piezas de la serie](readme-assets/mapas.jpg)
+`/maps.html`, `/code.html` y `/blog.html` redirigen a las páginas nuevas y conservan sus anclas.
+
+![ConMapas: «25,6 mil personas siguen mis mapas» y los últimos mapas](readme-assets/mapas.jpg)
 
 ## Desarrollo local
 
@@ -60,14 +64,14 @@ bundle exec jekyll build
 node tests/run_all.cjs
 ```
 
-`node tests/run_all.cjs atlas_home` ejecuta solo las suites cuyo nombre contiene ese texto. Desde `tests/` también existen `npm test`, `npm run test:home`, `npm run test:pages` y `npm run test:terminal`.
+`node tests/run_all.cjs home` ejecuta solo las suites cuyo nombre contiene ese texto. Desde `tests/` también existen `npm test`, `npm run test:home`, `npm run test:pages` y `npm run test:terminal`.
 
 | Prueba | Cubre |
 | --- | --- |
 | `check_site.py` | Enlaces, recursos y anclas locales, metadatos, un H1 por página, textos alternativos y XML |
 | `seo_check.cjs` | JSON-LD, entidades enlazadas y noindex del 404 |
-| `atlas_home_check.cjs` | Portada: nombre y mapa tejido con el sur arriba, lectura inversa de coordenadas, cita, bandas de color, secciones generadas desde `_data`, nudos de la trayectoria, carrusel, formulario (envío correcto y fallido), pausa de movimiento, mapa mundial, juego oculto, movimiento reducido, sin JavaScript, seis anchos y axe A/AA |
-| `atlas_pages_check.cjs` | Mapas, código, bitácora, artículos, privacidad y 404: estructura, navegación, anclas, imágenes, barra de lectura, seis anchos, movimiento reducido, sin JavaScript y axe A/AA |
+| `home_check.cjs` | Portada: dos caminos, cinco paneles, trayectoria y herramientas desde `_data`, cita, juego oculto, anclas antiguas, teclado, movimiento reducido, sin JavaScript, ocho anchos y axe A/AA |
+| `pages_check.cjs` | Todas las demás páginas: estructura, color contenido, imágenes, contenido de cada proyecto y mapa, libros, formulario (envío correcto y fallido), artículos, privacidad, direcciones antiguas, sitemap, 404, siete anchos, sin JavaScript y axe A/AA |
 | `arcade_logic.cjs` | Transición, victoria, daño, derrota y pausa del arcade de tres etapas |
 | `expedition_check.cjs` | Terminal: sistema de archivos, comandos, autocompletado, historial, errores, sin JS, axe y entrada desde la portada |
 | `terminal_polish_check.cjs` | Guía contextual, edición de línea, recuperación y zoom 200% de la terminal |
@@ -82,64 +86,62 @@ Las pruebas automáticas no sustituyen la revisión en un teléfono físico ni c
 
 | Archivo | Rol |
 | --- | --- |
-| `index.html` | Portada: película de proyecciones, perfil, trabajo, trayectoria, cursos, ConMapas, herramientas y contacto |
-| `maps.html` | Archivo ConMapas: láminas con método, fuente y créditos |
-| `code.html` | Catálogo de proyectos y experimentos, con alcance, límites y documentación |
-| `blog.html`, `_posts/` | Bitácora y artículos Markdown con `layout: post` |
-| `privacidad.html` | Política de Privacidad |
+| `index.html` | Portada y panel Jorge |
+| `trabajo/`, `conmapas/` | Índice de cada panel y un archivo por proyecto o mapa (`layout: project` y `layout: map`) |
+| `cursos/`, `contacto/`, `bitacora/` | Los otros paneles y la lista de artículos |
+| `_posts/` | Artículos Markdown con `layout: post` |
+| `maps.html`, `code.html`, `blog.html` | Direcciones antiguas (`layout: moved`) |
+| `privacidad.html`, `404.html` | Política de Privacidad y página no encontrada |
 | `terminal.html` | Lectura alternativa del portafolio en una terminal |
-| `_data/projects.json` | Catálogo curado; `featured` controla la selección de portada |
+| `_data/panels.json` | Nombre, dirección y colores de los cinco paneles |
+| `_data/projects.json` | Catálogo curado, fuente de las páginas y de la terminal |
+| `_data/conmapas.json` | Seguidores, fecha de consulta y mapas |
+| `_data/books.json` | Recetario: tomos, precios y muestras |
 | `_data/technologies.json` | Niveles declarados y uso demostrado por herramienta |
 | `_data/trajectory.json` | Trayectoria profesional, fuente única de la portada y de la terminal |
 | `_config.yml` | Nombre, descripción, correo, redes y URL pública |
-| `_layouts/atlas.html` | Navegación, pie, metadatos y datos estructurados de todas las páginas salvo la terminal |
-| `assets/css/atlas.css` | Tokens, película, secciones, páginas interiores y movimiento |
-| `assets/js/atlas-film.js` | Película de proyecciones de la portada y «Ubicarme en el globo» |
-| `assets/js/atlas-site.js` | Entradas, navegación por secciones, carrusel, formulario y pausa de movimiento |
-| `assets/js/atlas-dotmap.js` | Mapa mundial de puntos del pie |
-| `assets/data/atlas.json`, `detail.json` | Natural Earth 1:110m y detalle 1:10m de Sudamérica (fuente en `assets/data/README.md`) |
+| `_layouts/panel.html` | Franjas, pie, metadatos y datos estructurados de todas las páginas salvo la terminal |
+| `assets/css/panels.css` | Tokens, franjas, portada y tipos de página |
+| `assets/js/contact.js` | Envío del formulario sin salir de la página |
 
 ## Diseño
 
-Dirección vigente: **atlas oscuro**. DM Sans para títulos y cuerpo y JetBrains Mono para datos y rótulos, ambas locales (licencias OFL en `assets/fonts/`). Sin dependencias JavaScript de producción ni peticiones a terceros al cargar.
+Dirección vigente: **paneles con dos caminos**. Archivo variable para todo el sitio y JetBrains Mono en la terminal, ambas locales (licencias OFL en `assets/fonts/`). Sin dependencias JavaScript de producción ni peticiones a terceros al cargar.
 
-| Función | Hex |
+| Panel | Hex |
 | --- | --- |
-| Fondo | `#0E1012` |
-| Panel | `#15171B` |
-| Líneas | `#333943` |
-| Texto secundario | `#8B96AA` |
-| Texto | `#BBC2CE` |
-| Títulos | `#FFFFFF` |
-| Logo y acento de interfaz (el del favicon) | `#D6DE59` |
-| Datos cartográficos: Chile, Santiago | `#007AFC` |
+| Jorge | `#F7A8BD` |
+| Trabajo | `#2742C9` |
+| ConMapas | `#E5482D` |
+| Cursos | `#FFCB2E` |
+| Contacto | `#12805C` |
+| Fondo interior | `#FDF8EF` |
+| Texto | `#17120F` |
 
-El logo «JU · Meridiano» aparece en la barra de la película, en la navegación y en el pie, en el verde lima del favicon. Ese mismo verde marca la interfaz: índices de sección, escena y página activas, barras de progreso, cargos vigentes, foco, selección de texto y los puntos del mapa mundial bajo el cursor. El azul queda reservado para los datos del mapa.
+El color identifica: dentro de cada página aparece solo en la franja, el encabezado y el botón principal. El contenido va sobre crema para que destaquen los mapas y las capturas. Hay seis tamaños de texto; la versión condensada y pesada se reserva para títulos y cifras. El logo «JU · Meridiano» está en el pie.
 
-Las cartografías originales conservan sus colores: el sitio no las recolorea. Todo lo que se dibuja es dato real: los puntos y costas son de Natural Earth, las ciudades están en sus coordenadas y las barras de trayectoria salen de las fechas de cada cargo.
+Las cartografías originales conservan sus colores: el sitio no las recolorea.
 
-## Movimiento cartográfico
+## Movimiento
 
-La portada dibuja Sudamérica en Canvas 2D con el sur arriba: cada país se teje en celdas de color, Chile va en achiote y Santiago en lima. El mapa aparece fila a fila, una lanzadera lo recorre y el cursor agranda las celdas y lee su coordenada con la proyección inversa. Junto a la cita, una franja de Chile (`detail.json`, o `atlas.json` si no carga) se enciende de sur a norte con el scroll. Sin JavaScript se muestra `atlas.svg` y todo el contenido queda visible.
-
-Cada tipo de elemento tiene su entrada: las líneas se dibujan, los mapas se despliegan y las cifras suben desde su base. El pie de todas las páginas incluye un mapa mundial de puntos que responde al cursor. «Pausar movimiento» conserva la preferencia en el navegador y equivale a `prefers-reduced-motion`, que también se respeta.
+Al cambiar de página, las franjas se deslizan hasta su nuevo lugar (transiciones entre documentos en CSS; donde el navegador no las admite, la página cambia sin animación). En la portada, la división del retrato se mueve hacia el camino señalado. `prefers-reduced-motion` desactiva ambos.
 
 ## Decisiones y límites
 
 - **Mejora progresiva**: navegación, galería y formulario operan sin JavaScript (el formulario usa POST nativo).
 - **Formulario**: conserva el endpoint Formspree existente; la recepción final del correo depende de esa cuenta. Nunca reemplazar el endpoint ni el correo sin información del propietario.
 - **Sin inventar datos**: las afirmaciones profesionales se mantienen del portafolio original. Antes de editar contenido, revisar vigencia de fechas y cifras y añadir evidencia a los resultados de proyectos.
-- **Curaduría**: 27 repositorios revisados el 6–7 de septiembre de 2026. La portada prioriza LUZ·RM, Azimut, AutoAtlas Pro y HuellaRETC; ConMapas, IEMA e IDE-MMA mantienen su espacio profesional; tres experimentos se marcan «Work in Progress». Las notas de cada proyecto delimitan lo que demuestra el código revisado y no equivalen a una auditoría de la aplicación.
+- **Curaduría**: 27 repositorios revisados el 6–7 de septiembre de 2026. Trabajo ordena los proyectos por necesidad; ConMapas, IEMA e IDE-MMA mantienen su espacio profesional; tres experimentos se marcan «Work in Progress». Las notas de cada proyecto delimitan lo que demuestra el código revisado y no equivalen a una auditoría de la aplicación.
 - **Publicación**: GitHub Pages desde `main`. `AGENTS.md` y `HANDOFF.md` son memoria de trabajo del repositorio y no se publican en el sitio, igual que `tests/` y `readme-assets/`.
 - **`Gemfile.lock`** se ignora a propósito: el lock generado en Windows no se conserva.
 
 ## Contacto
 
-- Sitio: [julloa.space/#contacto](https://julloa.space/#contacto)
+- Sitio: [julloa.space/contacto](https://julloa.space/contacto/)
 - LinkedIn: [jorge-ulloa-roa](https://www.linkedin.com/in/jorge-ulloa-roa/)
 - GitHub: [geoidegeoidal](https://github.com/geoidegeoidal)
 
-Cartografía base del globo: Natural Earth. Trabajo editorial de mapas: [ConMapas](https://www.instagram.com/conmapas/).
+Trabajo editorial de mapas: [ConMapas](https://www.instagram.com/conmapas/).
 
 
 ### Consola alternativa
