@@ -4,6 +4,8 @@ title: "¿La feria queda a quince minutos?"
 date: 2026-09-22
 description: "Isócronas peatonales a ferias libres del área metropolitana de Santiago, leídas desde Lefebvre, la geografía crítica y la neogeografía: la feria como una ciudad de los 15 minutos que nadie planificó."
 image: /assets/images/conmapas-social/ferias-santiago.webp
+image_width: 1440
+image_height: 1800
 categories: [ConMapas, GIS]
 ---
 
@@ -61,6 +63,6 @@ Un mapa de acceso no es un censo de acceso. Es espacio concebido -la ciudad que 
 
 La lámina salió en ConMapas el 30 de junio de 2026, con mi firma visible, y juntó unos 19,7 mil me gusta según el inventario de septiembre de ese año. El número no es el punto. El punto es que una pregunta de cocina se puede contestar con geografía, y que al contestarla aparece otra pregunta más grande: quién tiene derecho a la proximidad.
 
-La versión completa, con leyenda y metodología, está en el [archivo de mapas]({{ '/maps.html#conmapas-cotidiano' | relative_url }}). Si prefieres la lámina tal como circuló, está en [la publicación original](https://www.instagram.com/conmapas/p/DaOMaNpksnz/).
+La versión completa, con leyenda y metodología, está en el [archivo de mapas]({{ '/conmapas/ferias/' | relative_url }}). Si prefieres la lámina tal como circuló, está en [la publicación original](https://www.instagram.com/conmapas/p/DaOMaNpksnz/).
 
 La feria se mueve por el barrio y toca su timbre una vez por semana. Nadie la planificó y sin embargo responde a la pregunta moderna de la ciudad de los quince minutos con una respuesta vieja: cerca, a pie, el martes. El territorio habla en tiempos, no solo en distancias.

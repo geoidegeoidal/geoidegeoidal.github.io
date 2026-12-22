@@ -5,6 +5,8 @@ date: 2026-10-13 19:30:00 -0300
 permalink: /bitacora/luz-rm-cortes-energia-territorio/
 description: "Cómo construí LUZ·RM: datos públicos de cortes de energía, análisis espacial en el navegador, reportes PDF y avisos georreferenciados al canal oficial de Enel."
 image: /assets/images/projects/luz-rm.webp
+image_width: 1440
+image_height: 900
 categories: [Geografía, Desarrollo]
 ---
 
@@ -77,4 +79,4 @@ Los límites son parte del diseño: la cobertura depende de la fuente y de la zo
 
 En las actualizaciones del 13 de octubre de 2026 se verificaron 25 pruebas de Vitest, 7 de Node, compilación y recorridos de navegador para búsqueda, filtros, PDF y preparación del aviso. Las pruebas interceptan la salida a WhatsApp: no enviaron fallas ficticias a Enel.
 
-LUZ·RM forma parte de mi trabajo para convertir datos territoriales en herramientas comprensibles y utilizables. Puedes [explorar la aplicación](https://geoidegeoidal.github.io/luz-rm/), [revisar su implementación](https://github.com/geoidegeoidal/luz-rm) o [conocer otros proyectos del portafolio]({{ '/code.html' | relative_url }}).
+LUZ·RM forma parte de mi trabajo para convertir datos territoriales en herramientas comprensibles y utilizables. Puedes [explorar la aplicación](https://geoidegeoidal.github.io/luz-rm/), [revisar su implementación](https://github.com/geoidegeoidal/luz-rm) o [conocer otros proyectos del portafolio]({{ '/trabajo/' | relative_url }}).

@@ -1,0 +1,26 @@
+---
+layout: panel
+panel: trabajo
+title: Trabajo
+description: "Aplicaciones territoriales, plugins QGIS, bases de datos espaciales y análisis ambiental de Jorge Ulloa Roa. Busca la situación que se parece a la tuya."
+permalink: /trabajo/
+---
+<section class="s hd"><h1>¿Qué necesitas resolver?</h1><div class="ask"><a href="#aplicacion">Quiero una aplicación que la gente use</a><a href="#datos">Mis datos están repartidos y nadie confía en ellos</a><a href="#decidir">Necesito decidir con evidencia territorial</a><a href="#automatizar">Hacemos el mismo informe a mano cada mes</a><a href="#compartir">Queremos un mapa que se comparta</a></div></section>
+{% assign ids = 'ferias,homecenter' | split: ',' %}
+<section class="s need" id="aplicacion"><div><h2>Quiero una aplicación que la gente use</h2><p>Construyo visores y herramientas web que conectan mapa, indicadores y reportes.</p></div><div class="ev">
+{% include project-card.html id="luz-rm" class="f" %}{% include project-card.html id="retc-map" %}{% include project-card.html id="ferias-chile" %}
+</div></section>
+<section class="s need" id="datos"><div><h2>Mis datos están repartidos y nadie confía en ellos</h2><p>Los valido, los documento y los dejo en una base que otros equipos pueden consultar.</p></div><div class="ev">
+<article><h3>IDE-MMA</h3><p>Lideré la modernización de la infraestructura de datos espaciales del Ministerio del Medio Ambiente hacia un ecosistema abierto e interoperable.</p><div class="lk"><a href="https://ide.mma.gob.cl/" target="_blank" rel="noopener noreferrer">Visitar<span class="vh"> IDE-MMA</span></a></div></article>{% assign j = site.data.trajectory | first %}<article><h3>{{ j.org | escape }}</h3><p>{{ j.summary | escape }}</p></article>
+</div></section>
+<section class="s need" id="decidir"><div><h2>Necesito decidir con evidencia territorial</h2><p>Analizo distancias, coberturas y cambios, y explico qué significan.</p></div><div class="ev">
+<article class="f"><span class="num">50%</span><h3>menos distancia lineal a los locales de votación</h3><p>En SERVEL formé parte del equipo que desarrolló el primer padrón electoral georreferenciado. La mitad de los electores quedó a menos de 2 km de su local.</p></article>{% include project-card.html id="humedales_version3" %}<article><h3>IEMA 2024</h3><p>Responsable del análisis territorial y de las visualizaciones cartográficas interactivas en Foursquare Studio para el Informe del Estado del Medio Ambiente 2024.</p><div class="lk"><a href="https://iema.mma.gob.cl/" target="_blank" rel="noopener noreferrer">Visitar<span class="vh"> IEMA 2024</span></a></div></article>
+</div></section>
+<section class="s need" id="automatizar"><div><h2>Hacemos el mismo informe a mano cada mes</h2><p>Lo convierto en un proceso que se ejecuta solo, dentro de QGIS o con Python.</p></div><div class="ev">
+{% include project-card.html id="azimut" class="f" %}{% include project-card.html id="autoatlas-pro" %}{% include project-card.html id="geocallejero" %}{% include project-card.html id="gbif-human-obs-dashboard" %}{% include project-card.html id="censo_2024" text_only=true %}
+</div></section>
+<section class="s need" id="compartir"><div><h2>Queremos un mapa que se comparta</h2><p>Fundé ConMapas. {{ site.data.conmapas.followers }} personas siguen mis mapas en Instagram.</p></div><div class="ev">
+{% for id in ids %}{% assign m = site.data.conmapas.maps | where: "id", id | first %}<article class="sq"><a href="{{ m.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html src=m.detail w=m.detail_width h=m.detail_height alt="" %}</a><h3><a href="{{ m.url | relative_url }}">{{ m.title | escape }}</a></h3></article>{% endfor %}{% include project-card.html id="storytelling-11s" class="f" %}
+</div></section>
+<section class="s" id="experimentos"><h2>Experimentos en desarrollo</h2><div class="three mt"><div><h3><a href="https://github.com/geoidegeoidal/marraquetometro" target="_blank" rel="noopener noreferrer">Marraquetómetro</a></h3><p>Accesibilidad peatonal a panaderías, contada a través de una pregunta cotidiana. Python, OSMnx y análisis de redes. La escala de frescura es una metáfora de divulgación.</p></div><div><h3><a href="https://github.com/geoidegeoidal/HoloSynth" target="_blank" rel="noopener noreferrer">HoloSynth</a></h3><p>Síntesis de sonido e interacción visual en el navegador con Tone.js y React Three Fiber. Una exploración de interfaces fuera de la cartografía.</p></div><div><h3><a href="https://github.com/geoidegeoidal/mr_robot" target="_blank" rel="noopener noreferrer">MR_ROBOT</a></h3><p>Aprendizaje por refuerzo sobre la red peatonal de Santiago. Entornos de entrenamiento y visualización de recorridos para investigar navegación urbana.</p></div></div></section>
+<section class="s"><h2>¿Tu caso es otro?</h2><p class="big mt">Todo mi código está abierto en GitHub. Si no encuentras lo que buscas, conversemos.</p><a class="bt" href="{{ '/contacto/' | relative_url }}">Cuéntame qué necesitas</a><a class="bt o" href="https://github.com/{{ site.github_username }}?tab=repositories" target="_blank" rel="noopener noreferrer">Todos los repositorios</a></section>

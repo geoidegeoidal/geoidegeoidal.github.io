@@ -2,8 +2,8 @@
   "private": true,
   "scripts": {
     "test": "node run_all.cjs",
-    "test:home": "node run_all.cjs atlas_home",
-    "test:pages": "node run_all.cjs atlas_pages",
+    "test:home": "node run_all.cjs home",
+    "test:pages": "node run_all.cjs pages",
     "test:terminal": "node run_all.cjs expedition terminal"
   },
   "devDependencies": {

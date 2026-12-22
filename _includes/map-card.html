@@ -1,0 +1,1 @@
+{% assign m = site.data.conmapas.maps | where: 'id', include.id | first %}<a{% if include.class %} class="{{ include.class }}"{% endif %} href="{{ m.url | relative_url }}"><div>{% include img.html src=m.detail w=m.detail_width h=m.detail_height alt="" %}</div><b>{{ m.title | escape }}</b>{% if m.likes %}<small>{{ m.likes }} me gusta</small>{% endif %}</a>

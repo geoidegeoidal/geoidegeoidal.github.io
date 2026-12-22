@@ -1,0 +1,10 @@
+---
+layout: panel
+---
+{% assign all = site.data.conmapas.maps %}{% for q in all %}{% if q.id == page.map %}{% assign m = q %}{% assign prev = forloop.index0 | minus: 1 %}{% assign next = forloop.index | modulo: all.size %}{% endif %}{% endfor %}
+<section class="s plate"><a href="{{ m.full | relative_url }}" aria-label="Ver en grande: {{ m.title | escape }}">{% include img.html src=m.image w=m.width h=m.height alt=m.alt eager=true %}</a>
+<div><a class="back" href="{{ '/conmapas/' | relative_url }}">Todos los mapas</a><h1>{{ m.title | escape }}</h1><p class="big">{{ m.text | escape }}</p>
+{% if m.note %}<p><b>Cómo leerlo.</b> {{ m.note | escape }}</p>{% endif %}{% if m.method %}<p><b>Método.</b> {{ m.method | escape }}</p>{% endif %}
+<p>Fuente: {{ m.source | escape }}.{% if m.date %}<br>{{ m.date }}, {{ m.likes }} me gusta{% endif %}<br>Cartografía: Jorge Ulloa, ConMapas.</p>
+{% if m.link %}<a class="bt" href="{{ m.link }}" target="_blank" rel="noopener noreferrer">Ver la publicación</a>{% endif %}<a class="bt o" href="{{ m.full | relative_url }}">Ver en grande</a>{% if m.article %}<a class="bt o" href="{{ m.article | relative_url }}">Leer el artículo</a>{% endif %}</div></section>
+<nav class="next" aria-label="Otros mapas"><a href="{{ all[prev].url | relative_url }}"><span>Anterior</span><b>{{ all[prev].title | escape }}</b></a><a href="{{ all[next].url | relative_url }}"><span>Siguiente</span><b>{{ all[next].title | escape }}</b></a></nav>

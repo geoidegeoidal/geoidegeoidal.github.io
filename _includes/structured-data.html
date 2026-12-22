@@ -1,4 +1,4 @@
-{% unless page.url == '/404.html' %}
+{% unless page.url == '/404.html' %}{% assign sd_name = ttl | default: page.title %}{% assign sd_text = dsc | default: page.description | default: site.description %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,11 +25,11 @@
       "publisher": {"@id": {{ '/#jorge-ulloa' | absolute_url | jsonify }}}
     },
     {
-      "@type": "{% if page.layout == 'post' %}BlogPosting{% elsif page.url == '/' %}ProfilePage{% else %}CollectionPage{% endif %}",
+      "@type": "{% if page.layout == 'post' %}BlogPosting{% elsif page.url == '/' %}ProfilePage{% elsif page.url == '/contacto/' %}ContactPage{% elsif page.url == '/trabajo/' or page.url == '/conmapas/' or page.url == '/cursos/' or page.url == '/bitacora/' %}CollectionPage{% else %}WebPage{% endif %}",
       "@id": {{ page.url | absolute_url | append: '#webpage' | jsonify }},
       "url": {{ page.url | absolute_url | jsonify }},
-      "name": {{ page.title | jsonify }},
-      "description": {{ page.description | default: site.description | jsonify }},
+      "name": {{ sd_name | jsonify }},
+      "description": {{ sd_text | jsonify }},
       "inLanguage": "es-CL",
       "isPartOf": {"@id": {{ '/#website' | absolute_url | jsonify }}},
       "author": {"@id": {{ '/#jorge-ulloa' | absolute_url | jsonify }}}

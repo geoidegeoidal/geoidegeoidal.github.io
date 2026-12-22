@@ -1,0 +1,10 @@
+---
+layout: panel
+panel: jorge
+title: Bitácora
+description: "Reflexiones y notas de Jorge Ulloa Roa sobre geografía, código y territorio."
+permalink: /bitacora/
+---
+<section class="s hd"><h1>Bitácora</h1><p class="big mt">Reflexiones, procesos y aprendizajes en la intersección entre geografía, código y territorio.</p></section>
+<section class="s"><div class="po">{% for post in site.posts %}<a href="{{ post.url | relative_url }}">{% if post.image %}{% include img.html src=post.image w=post.image_width h=post.image_height alt="" %}{% else %}<span></span>{% endif %}<div><h2>{{ post.title | escape }}</h2><p>{% if post.description %}{{ post.description | escape }}{% else %}{{ post.excerpt | strip_html | strip | escape }}{% endif %}</p><p>{% include fecha.html date=post.date %}. {{ post.categories | join: ', ' | escape }}</p></div></a>
+{% endfor %}<a id="investigacion" href="https://doi.org/10.4995/raet.2017.7931" target="_blank" rel="noopener noreferrer"><span></span><div><h2>Recuperación de la vegetación en Torres del Paine</h2><p>¿Cómo se recupera la vegetación después de un incendio? En este trabajo con M. A. Peña analizamos 24 imágenes Landsat de 2009–2015 y comparamos índices espectrales antes y después del fuego para estudiar los cambios en la vegetación.</p><p>Peña, M. A. y Ulloa, J. (2017). Mapping the recovery of the burnt vegetation by classifying pre- and post-fire spectral indices. Revista de Teledetección, 50, 37–48.</p><p>26 de diciembre de 2017. Investigación, Teledetección</p></div></a></div></section>

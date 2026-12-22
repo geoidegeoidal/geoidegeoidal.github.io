@@ -1,4 +1,4 @@
-// Shared helpers for the atlas browser suites.
+// Shared helpers for the browser suites.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { default: AxeBuilder } = require('@axe-core/playwright');
@@ -18,13 +18,21 @@ function watch(page) {
 const noOverflow = async (page, label) =>
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'horizontal overflow: ' + label);
 
-// Scrolls the whole document so every reveal has fired and lazy images have loaded.
-async function scrollThrough(page) {
-  await page.evaluate(async () => {
-    const step = innerHeight * 0.6;
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); }
-    scrollTo(0, document.documentElement.scrollHeight); await new Promise(r => setTimeout(r, 300));
-  });
+// Lazy images load at once, so a full-page check never waits for scrolling.
+const loadImages = page => page.evaluate(async () => {
+  for (const i of document.images) i.loading = 'eager';
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  return [...document.images].filter(i => !(i.complete && i.naturalWidth)).map(i => i.src);
+});
+
+// Headings and labels whose text is wider than the box that shows it, measured with the site font loaded.
+const clipped = page => page.evaluate(async () => (await document.fonts.ready, [...document.querySelectorAll('h1,h2,h3,b,.h,.bt,.next b,.tab span')]
+  .filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').map(e => e.textContent.trim().slice(0, 40))));
+
+// Runs fn over the items with a few browser pages at a time.
+async function each(items, size, fn) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: Math.min(size, queue.length) }, async (_, worker) => { while (queue.length) await fn(queue.shift(), worker); }));
 }
 
 async function axe(page, label) {
@@ -33,15 +41,4 @@ async function axe(page, label) {
   assert.deepEqual(brief, [], 'axe ' + label);
 }
 
-// Counts canvas pixels that differ from the page background, on a coarse grid.
-const ink = (page, selector) => page.evaluate(sel => {
-  const c = document.querySelector(sel), g = c.getContext('2d'), w = c.width, h = c.height;
-  const d = g.getImageData(0, 0, w, h).data; let n = 0;
-  for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) {
-    const i = (y * w + x) * 4;
-    if (d[i + 3] > 20 && Math.abs(d[i] - 21) + Math.abs(d[i + 1] - 15) + Math.abs(d[i + 2] - 29) > 40) n++;
-  }
-  return n;
-}, selector);
-
-module.exports = { assert, base, launch, watch, noOverflow, scrollThrough, axe, ink };
+module.exports = { assert, base, launch, watch, noOverflow, loadImages, clipped, each, axe };

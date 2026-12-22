@@ -73,7 +73,7 @@ def main():
                 assert unquote(url.fragment) in pages[target].ids, f"Missing anchor {link} in {file.name}"
     for xml in ["sitemap.xml", "feed.xml"]:
         ET.parse(root / xml)
-    for name in ["index.html", "maps.html", "code.html", "blog.html", "404.html"]:
+    for name in ["index.html", "trabajo/index.html", "conmapas/index.html", "cursos/index.html", "contacto/index.html", "bitacora/index.html", "maps.html", "code.html", "blog.html", "404.html"]:
         assert (root / name) in pages, "Missing page " + name
     print(f"PASS: {len(pages)} pages; local links, assets, anchors, metadata, XML, and accessibility markup.")
 
