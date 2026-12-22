@@ -4,4 +4,4 @@ title: ConMapas
 to: /conmapas/
 sitemap: false
 ---
-{% for m in site.data.conmapas.maps %}{% if m.anchor %}{{ m.anchor | jsonify }}:{{ m.url | relative_url | jsonify }},{% endif %}{% endfor %}
+{% for m in site.data.conmapas.maps %}{% if m.anchor %}{{ m.anchor | jsonify }}:{{ m.url | relative_url | jsonify }},{% endif %}{% endfor %}"conmapas-cotidiano":{{ '/conmapas/#cotidiano' | relative_url | jsonify }}

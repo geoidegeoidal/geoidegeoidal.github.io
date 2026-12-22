@@ -61,6 +61,7 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
     for (const p of projects) {
       await page.goto(base + p.url); const t = await text('main'), links = await hrefs('main a');
       for (const k of ['short', 'summary', 'detail', 'problem', 'contribution', 'note', 'status']) assert(t.includes(squash(p[k])), p.id + ' ' + k);
+      if (p.captured) assert(t.includes('Captura del ' + p.captured), p.id + ' capture date');
       for (const s of p.stack.split(' · ')) assert(t.includes(s), p.id + ' stack ' + s);
       for (const u of [p.repo, p.demo, p.article && base + p.article].filter(Boolean)) assert(links.includes(u), p.id + ' ' + u);
     }
@@ -72,6 +73,7 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
       await page.goto(base + m.url); const t = await text('main'), links = await hrefs('main a');
       for (const k of ['title', 'text', 'note', 'method', 'source', 'date', 'likes']) if (m[k]) assert(t.includes(squash(m[k])), m.id + ' ' + k);
       for (const u of [m.link, base + m.full, m.article && base + m.article].filter(Boolean)) assert(links.includes(u), m.id + ' ' + u);
+      assert(t.includes('Cartografía: ' + m.credit + '.'), m.id + ' credit as signed on the plate');
       assert.equal((await page.request.get(base + m.full)).status(), 200, m.id + ' full size');
     }
     // previous and next walk through the whole collection
@@ -121,8 +123,9 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
     assert(!/coordenadas|pausar el movimiento/i.test(policy), 'nothing about retired features');
 
     // --- old addresses, with and without JavaScript ---
-    const moved = [['/maps.html', '/conmapas/'], ['/maps.html#conmapas-cotidiano', '/conmapas/'], ['/code.html', '/trabajo/'], ['/code.html#experimentos', '/trabajo/#experimentos'], ['/code.html#constructor', '/trabajo/'], ['/blog.html', '/bitacora/'], ['/blog.html#investigacion', '/bitacora/#investigacion'], ...maps.filter(m => m.anchor).map(m => ['/maps.html#' + m.anchor, m.url]), ...projects.map(p => ['/code.html#' + p.id, p.url])];
-    assert.equal(maps.filter(m => m.anchor).length, 5, 'anchors of the former archive');
+    const moved = [['/maps.html', '/conmapas/'], ['/maps.html#conmapas-cotidiano', '/conmapas/#cotidiano'], ['/code.html', '/trabajo/'], ['/code.html#experimentos', '/trabajo/#experimentos'], ['/code.html#constructor', '/trabajo/'], ['/blog.html', '/bitacora/'], ['/blog.html#investigacion', '/bitacora/#investigacion'], 
+      // written out on purpose: these were published, so a renamed id in _data must fail here
+      ['/maps.html#conmapas-ferias', '/conmapas/ferias/'], ['/maps.html#conmapas-micheladas', '/conmapas/micheladas/'], ['/maps.html#conmapas-ipec', '/conmapas/ipec/'], ['/maps.html#memoria-territorial', '/conmapas/dictadura/'], ['/maps.html#san-cristobal', '/conmapas/san-cristobal/'], ['/code.html#storytelling-11s', '/trabajo/once-de-septiembre/'], ['/code.html#luz-rm', '/trabajo/luz-rm/'], ['/code.html#azimut', '/trabajo/azimut/'], ['/code.html#autoatlas-pro', '/trabajo/autoatlas-pro/'], ['/code.html#retc-map', '/trabajo/huella-retc/'], ['/code.html#ferias-chile', '/trabajo/ferias-chile/'], ['/code.html#geocallejero', '/trabajo/geocallejero/'], ['/code.html#censo_2024', '/trabajo/censo-2024/'], ['/code.html#humedales_version3', '/trabajo/humedales-sinader/'], ['/code.html#gbif-human-obs-dashboard', '/trabajo/biodiversidad-chile/']];
     await each(moved, 4, async ([from, to]) => { const p = await context.newPage(); await p.goto(base + from); await p.waitForURL(base + to); await p.close(); });
     const plain = await browser.newContext({ javaScriptEnabled: false }), pp = await plain.newPage();
     for (const [from, to] of [['/maps.html', '/conmapas/'], ['/code.html', '/trabajo/'], ['/blog.html', '/bitacora/']]) { await pp.goto(base + from); await pp.waitForURL(base + to); }

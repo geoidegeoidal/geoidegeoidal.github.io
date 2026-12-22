@@ -47,7 +47,9 @@ const tools = data('technologies.json'), jobs = data('trajectory.json'), panels 
     assert.deepEqual(await loadImages(page), [], 'images loaded');
 
     // --- hidden arcade ---
-    await page.locator('#secret-trigger').click(); await page.locator('#snake-dialog[open]').waitFor(); await page.keyboard.press('Escape');
+    await page.locator('#secret-trigger').click(); await page.locator('#snake-dialog[open]').waitFor();
+    const arcade = await page.locator('#snake-dialog').boundingBox(); assert(Math.abs(arcade.x + arcade.width / 2 - 720) < 12 && Math.abs(arcade.y + arcade.height / 2 - 450) < 12, 'arcade dialog centred');
+    await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.getElementById('snake-dialog').open);
     assert.deepEqual(await page.evaluate(() => [document.cookie, localStorage.length, sessionStorage.length]), ['', 0, 0], 'nothing stored');
     await axe(page, 'home 1440'); assert.deepEqual(problems, [], 'no script or network errors');
@@ -62,6 +64,7 @@ const tools = data('technologies.json'), jobs = data('trajectory.json'), panels 
       const p = await context.newPage(); await p.goto(base + '/#' + hash); await p.waitForURL(base + target); await p.close();
     }
     for (const id of ['bio', 'experiencia', 'tech']) assert.equal(await page.locator('#' + id).count(), 1, 'anchor #' + id);
+    const live = await context.newPage(); await live.goto(base + '/'); await live.evaluate(() => { location.hash = 'cursos'; }); await live.waitForURL(base + '/cursos/'); await live.close();
     const odd = await context.newPage(); await odd.goto(base + '/#constructor'); assert.equal(new URL(odd.url()).pathname, '/', 'unknown anchors stay'); await context.close();
 
     // --- reduced motion and no JavaScript ---
@@ -70,6 +73,13 @@ const tools = data('technologies.json'), jobs = data('trajectory.json'), panels 
     const plain = await browser.newContext({ javaScriptEnabled: false }), pp = await plain.newPage(); await pp.goto(base + '/');
     assert(await pp.locator('.half').first().isVisible() && await pp.locator('#tech').isVisible());
     await pp.locator('.half.a .lab').click(); assert.equal(new URL(pp.url()).pathname, '/trabajo/', 'cover works without JS'); await plain.close();
+
+    // --- phones lying down: both answers in sight ---
+    for (const [width, height] of [[844, 390], [667, 375], [932, 430]]) {
+      const c = await browser.newContext({ viewport: { width, height } }), p = await c.newPage(); await p.goto(base + '/');
+      assert(await p.locator('.lab').evaluateAll(a => a.every(l => l.getBoundingClientRect().bottom <= innerHeight + 1)), 'answers in sight at ' + width + 'x' + height);
+      const h1 = await p.locator('h1').boundingBox(), lab = await p.locator('.lab').first().boundingBox(); assert(h1.y + h1.height <= lab.y, 'name above the answers at ' + width); await c.close();
+    }
 
     // --- widths ---
     await each([320, 375, 650, 768, 861, 1024, 1440, 1920], 4, async width => {

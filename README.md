@@ -19,7 +19,7 @@
 | [`/terminal.html`](https://julloa.space/terminal.html) | El portafolio leído desde una terminal |
 | [`/privacidad.html`](https://julloa.space/privacidad.html) | Política de Privacidad |
 
-`/maps.html`, `/code.html` y `/blog.html` redirigen a las páginas nuevas y conservan sus anclas.
+`/maps.html`, `/code.html` y `/blog.html` redirigen a las páginas nuevas. Con JavaScript, cada ancla antigua lleva a su página; sin él, `/maps.html#…` abre el panel completo y las anclas retiradas de la portada se quedan en ella.
 
 ![ConMapas: «25,6 mil personas siguen mis mapas» y los últimos mapas](readme-assets/mapas.jpg)
 
