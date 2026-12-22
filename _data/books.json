@@ -1,0 +1,37 @@
+{
+  "url": "https://julloa.space/recetario/",
+  "price": "$15.000",
+  "price_usd": "US$16",
+  "pack": "$35.000",
+  "pack_usd": "US$38",
+  "recipes": 109,
+  "volumes": [
+    {
+      "n": 1,
+      "title": "Análisis vectorial",
+      "text": "Abrir, limpiar, medir y cruzar capas de puntos, líneas y polígonos, hasta el mapa de un informe.",
+      "recipes": 40,
+      "pages": 289,
+      "sample": "https://julloa.space/recetario/muestras/muestra-tomo1.pdf",
+      "image": "/assets/images/books/tomo1.webp"
+    },
+    {
+      "n": 2,
+      "title": "Raster y teledetección",
+      "text": "Imágenes satelitales y relieve: pendientes, vegetación, agua, áreas quemadas y cobertura del suelo.",
+      "recipes": 36,
+      "pages": 318,
+      "sample": "https://julloa.space/recetario/muestras/muestra-tomo2.pdf",
+      "image": "/assets/images/books/tomo2.webp"
+    },
+    {
+      "n": 3,
+      "title": "Redes, estadística espacial y proyectos",
+      "text": "Tiempos de viaje a pie, concentraciones, mapas continuos y proyectos completos.",
+      "recipes": 33,
+      "pages": 274,
+      "sample": "https://julloa.space/recetario/muestras/muestra-tomo3.pdf",
+      "image": "/assets/images/books/tomo3.webp"
+    }
+  ]
+}
