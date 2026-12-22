@@ -1,0 +1,42 @@
+[
+  {
+    "id": "jorge",
+    "name": "Jorge",
+    "url": "/",
+    "color": "#f7a8bd",
+    "text": "#17120f",
+    "hover": "#b3200c"
+  },
+  {
+    "id": "trabajo",
+    "name": "Trabajo",
+    "url": "/trabajo/",
+    "color": "#2742c9",
+    "text": "#fff6e6",
+    "hover": "#ffcb2e"
+  },
+  {
+    "id": "conmapas",
+    "name": "ConMapas",
+    "url": "/conmapas/",
+    "color": "#e5482d",
+    "text": "#17120f",
+    "hover": "#fff6e6"
+  },
+  {
+    "id": "cursos",
+    "name": "Cursos",
+    "url": "/cursos/",
+    "color": "#ffcb2e",
+    "text": "#17120f",
+    "hover": "#b3200c"
+  },
+  {
+    "id": "contacto",
+    "name": "Contacto",
+    "url": "/contacto/",
+    "color": "#12805c",
+    "text": "#fff6e6",
+    "hover": "#ffcb2e"
+  }
+]

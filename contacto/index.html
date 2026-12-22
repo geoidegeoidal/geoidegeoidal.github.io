@@ -1,0 +1,14 @@
+---
+layout: panel
+panel: contacto
+title: Contacto
+description: "¿Datos por explorar, un mapa por construir o un equipo por formar? Escríbele a Jorge Ulloa Roa."
+permalink: /contacto/
+---
+<section class="s hd"><h1>Cuéntame qué necesitas</h1><p class="big mt">¿Datos por explorar, un mapa por construir o un equipo por formar?</p><a class="ml" href="mailto:{{ site.email }}">{{ site.email }}</a></section>
+<section class="s"><form id="contact-form" action="https://formspree.io/f/meoykkbn" method="post">
+<label for="name">Nombre<input id="name" name="name" autocomplete="name" maxlength="120" required></label>
+<label for="email">Correo electrónico<input id="email" type="email" name="_replyto" autocomplete="email" maxlength="254" required></label>
+<label class="w" for="message">Tu proyecto, curso o idea<textarea id="message" name="message" rows="5" minlength="10" maxlength="5000" required></textarea></label>
+<p class="w">Al enviar este formulario autorizas el tratamiento de tus datos para responder tu consulta, conforme a la <a href="{{ '/privacidad.html' | relative_url }}">Política de Privacidad</a>.</p>
+<button type="submit">Enviar mensaje</button><p id="form-status" class="status" role="status" aria-live="polite"></p></form></section>

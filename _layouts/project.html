@@ -1,0 +1,10 @@
+---
+layout: panel
+---
+{% assign all = site.data.projects %}{% for q in all %}{% if q.id == page.project %}{% assign p = q %}{% assign prev = forloop.index0 | minus: 1 %}{% assign next = forloop.index | modulo: all.size %}{% endif %}{% endfor %}
+<section class="s"><a class="back" href="{{ '/trabajo/' | relative_url }}">Todo el trabajo</a><h1>{{ p.short | escape }}</h1><p class="big mt">{{ p.summary | escape }}</p>
+{% if p.demo %}<a class="bt" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">{% if p.id == 'storytelling-11s' %}Abrir el relato{% else %}Abrir la aplicación{% endif %}</a>{% endif %}<a class="bt{% if p.demo %} o{% endif %}" href="{{ p.repo }}" target="_blank" rel="noopener noreferrer">Ver el código</a>{% if p.article %}<a class="bt o" href="{{ p.article | relative_url }}">Leer el artículo</a>{% endif %}</section>
+{% if p.image %}<div class="s shotw">{% include img.html class="shot" src=p.image w=p.width h=p.height alt=p.alt eager=true %}{% if p.captured %}<p class="sm cap">Captura del {{ p.captured }}. Los datos de la aplicación pueden haber cambiado.</p>{% endif %}</div>{% endif %}
+<section class="s"><div class="three"><div><h2>El problema</h2><p>{{ p.problem | escape }}</p></div><div><h2>Lo que hice</h2><p>{{ p.contribution | escape }}</p></div><div><h2>Sus límites</h2><p>{{ p.note | escape }}</p></div></div>
+<p class="mt" style="max-width:46em">{{ p.detail | escape }}</p><p class="mt"><b>{{ p.stack | replace: ' · ', ', ' | escape }}</b><br>{{ p.category | replace: ' · ', ', ' | escape }}. {{ p.status | escape }}, {{ p.year }}</p></section>
+<nav class="next" aria-label="Otros trabajos"><a href="{{ all[prev].url | relative_url }}"><span>Anterior</span><b>{{ all[prev].short | escape }}</b></a><a href="{{ all[next].url | relative_url }}"><span>Siguiente</span><b>{{ all[next].short | escape }}</b></a></nav>

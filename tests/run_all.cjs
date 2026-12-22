@@ -20,8 +20,8 @@ const suites = [
   ['python', ['tests/check_site.py', '_site']],
   ['node', ['tests/seo_check.cjs']],
   ['node', ['tests/arcade_logic.cjs']],
-  ['node', ['tests/atlas_home_check.cjs']],
-  ['node', ['tests/atlas_pages_check.cjs']],
+  ['node', ['tests/home_check.cjs']],
+  ['node', ['tests/pages_check.cjs']],
   ['node', ['tests/expedition_check.cjs']],
   ['node', ['tests/terminal_polish_check.cjs']],
   ['node', ['tests/terminal_personality_check.cjs']],
@@ -39,15 +39,16 @@ const run = (cmd, args, env) => new Promise(resolve => {
 
 server.listen(0, '127.0.0.1', async () => {
   const url = 'http://127.0.0.1:' + server.address().port, results = [];
-  for (const [cmd, args] of suites) {
-    const name = path.basename(args[0]);
-    if (only.length && !only.some(o => name.includes(o))) continue;
+  // the suites only read the site, so a few run at the same time
+  const queue = suites.filter(([, args]) => !only.length || only.some(o => path.basename(args[0]).includes(o)));
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) {
+    const [cmd, args] = queue.shift(), name = path.basename(args[0]);
     const t = Date.now();
     const r = await run(cmd, args, { ...process.env, TEST_SITE_URL: url });
     results.push([name, r.ok]);
     console.log((r.ok ? 'ok   ' : 'FAIL ') + name + ' (' + ((Date.now() - t) / 1000).toFixed(1) + 's)');
     if (r.out) console.log(r.out.split(/\r?\n/).slice(r.ok ? -1 : -25).map(l => '     ' + l).join('\n'));
-  }
+  } }));
   server.close();
   const failed = results.filter(r => !r[1]);
   console.log('\n' + (results.length - failed.length) + '/' + results.length + ' suites passed');

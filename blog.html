@@ -1,26 +1,7 @@
 ---
-layout: atlas
-title: Bitácora de datos
-description: "Reflexiones y notas de Jorge Ulloa Roa sobre geografía, código y territorio."
+layout: moved
+title: Bitácora
+to: /bitacora/
+sitemap: false
 ---
-<div class="page">
-  <header class="ph w">
-    <p class="mono idx">Bitácora de datos</p>
-    <h1 class="rv" data-r><span class="l"><span>Notas desde</span></span><span class="l"><span>el territorio digital.</span></span></h1>
-    <p class="sd">Reflexiones, procesos y aprendizajes en la intersección entre geografía, código y territorio.</p>
-    <dl class="facts mono"><dt>Entradas</dt><dd>{{ site.posts | size }}</dd><dt>Publicación</dt><dd>1 artículo científico</dd></dl>
-  </header>
-  <div class="w">
-    <ol class="posts">{% for post in site.posts %}
-      <li data-r><a href="{{ post.url | relative_url }}">
-        <p class="mono when"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time><span>{{ post.categories | join: ' · ' | escape }}</span></p>
-        <div class="bd"><h2>{{ post.title | escape }}</h2><p class="ex">{% if post.description %}{{ post.description | escape }}{% else %}{{ post.excerpt | strip_html | truncatewords: 40 }}{% endif %}</p></div>
-        <span class="go mono">Leer artículo <i aria-hidden="true">→</i></span></a></li>{% endfor %}
-      <li data-r id="investigacion"><a href="https://doi.org/10.4995/raet.2017.7931" target="_blank" rel="noopener noreferrer">
-        <p class="mono when"><span>26.12.2017</span><span>Investigación · Teledetección</span></p>
-        <div class="bd"><h2>Recuperación de la vegetación en Torres del Paine</h2><p class="ex">¿Cómo se recupera la vegetación después de un incendio? En este trabajo con M. A. Peña analizamos 24 imágenes Landsat de 2009–2015 y comparamos índices espectrales antes y después del fuego para estudiar los cambios en la vegetación.</p><p class="cite">Peña, M. A. y Ulloa, J. (2017). Mapping the recovery of the burnt vegetation by classifying pre- and post-fire spectral indices. Revista de Teledetección, 50, 37–48.</p></div>
-        <span class="go mono">Leer en la revista <i aria-hidden="true">↗</i></span></a></li>
-    </ol>
-    <div style="height:72px"></div>
-  </div>
-</div>
+"investigacion":{{ '/bitacora/#investigacion' | relative_url | jsonify }}

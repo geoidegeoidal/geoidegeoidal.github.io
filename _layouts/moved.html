@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | Jorge Ulloa Roa</title>
+  <meta name="description" content="Esta página cambió de dirección.">
+  <link rel="canonical" href="{{ page.to | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }} | Jorge Ulloa Roa">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ page.to | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/images/og.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(function(m,h){location.replace(Object.prototype.hasOwnProperty.call(m,h)?m[h]:{{ page.to | relative_url | jsonify }})})({ {{ content | strip }} },location.hash.slice(1))</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}"></noscript>
+  <link rel="stylesheet" href="{{ '/assets/css/panels.css' | relative_url }}">
+</head>
+<body><main class="s"><h1>{{ page.title | escape }}</h1><p class="big mt">Esta página cambió de dirección. <a href="{{ page.to | relative_url }}">Ir a la página nueva</a></p></main></body>
+</html>

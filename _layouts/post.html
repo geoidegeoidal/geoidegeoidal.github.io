@@ -1,17 +1,6 @@
 ---
-layout: atlas
+layout: panel
 ---
-{% assign words = content | number_of_words %}{% assign mins = words | divided_by: 220 %}{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-<div class="page">
-  <div class="post w">
-    <aside class="pm mono">
-      <dl><dt>Publicado</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></dd><dt>Temas</dt><dd>{{ page.categories | join: ' · ' | escape }}</dd><dt>Lectura</dt><dd>{{ mins }} min · {{ words }} palabras</dd></dl>
-      <a class="go mono" href="{{ '/blog.html' | relative_url }}">Volver a la bitácora <i aria-hidden="true">→</i></a>
-    </aside>
-    <article>
-      <h1>{{ page.title | escape }}</h1>
-      {% if page.description %}<p class="dek">{{ page.description | escape }}</p>{% endif %}
-      <div class="prose">{{ content | replace: '<pre', '<pre tabindex="0"' }}</div>
-    </article>
-  </div>
-</div>
+{% assign mins = content | number_of_words | divided_by: 220 %}{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+<section class="s"><a class="back" href="{{ '/bitacora/' | relative_url }}">Bitácora</a><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="big mt">{{ page.description | escape }}</p>{% endif %}<p class="mt"><b>{% include fecha.html date=page.date %}</b><br>{{ page.categories | join: ', ' | escape }}. {{ mins }} min de lectura.</p></section>
+<article class="s art">{{ content | replace: '<pre', '<pre tabindex="0"' | replace: '<table>', '<div class="tw" tabindex="0" role="region" aria-label="Tabla"><table>' | replace: '</table>', '</table></div>' }}</article>

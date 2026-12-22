@@ -1,3 +1,7 @@
-# Captura de proyecto
+# Capturas de proyectos
 
-`luz-rm.webp` deriva de [assets/final_initial.png](https://github.com/geoidegeoidal/luz-rm/blob/main/assets/final_initial.png), captura publicada por geoidegeoidal en LUZ·RM. Redimensionada a 1360 px y convertida a WebP, sin alterar el contenido. Conserva las atribuciones cartográficas visibles. Es una captura del repositorio, no una vista en tiempo real.
+Capturas de las aplicaciones publicadas por geoidegeoidal, tomadas el 2026-12-22 a 1440 × 900 px y convertidas a WebP sin alterar su contenido. `censo-2024.webp` es una lámina del propio proyecto. No son vistas en tiempo real y conservan las atribuciones cartográficas visibles.
+
+`ferias-chile.webp` muestra 1.764 ferias, el total anterior a la depuración de duplicados; renovarla cuando se publique el dato corregido.
+
+AutoAtlas Pro, GeoCallejero CL y Biodiversidad en Chile no tienen captura todavía.

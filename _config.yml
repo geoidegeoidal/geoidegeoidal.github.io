@@ -11,6 +11,12 @@ highlighter: rouge
 theme: null
 plugins:
   - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      panel: jorge
 exclude:
   - AGENTS.md
   - HANDOFF.md
