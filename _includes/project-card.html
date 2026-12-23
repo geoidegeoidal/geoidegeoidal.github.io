@@ -1,5 +1,5 @@
-{% assign p = site.data.projects | where: 'id', include.id | first %}<article{% if include.class %} class="{{ include.class }}"{% endif %}>
-  {% if p.image and include.text_only != true %}<a href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html src=p.image w=p.width h=p.height alt="" %}</a>{% endif %}
-  <h3><a href="{{ p.url | relative_url }}">{{ p.short | escape }}</a></h3><p>{{ p.summary | escape }}</p>
-  {% if p.demo %}<div class="lk"><a href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">Abrir<span class="vh"> {{ p.short | escape }}</span></a></div>{% endif %}
+{% assign p = site.data.projects | where: 'id', include.id | first %}<article class="row{% unless p.image %} no{% endunless %}">
+  {% if p.image %}<a class="ph" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html src=p.image w=p.width h=p.height alt="" %}</a>{% endif %}
+  <div><h3><a href="{{ p.url | relative_url }}">{{ p.short | escape }}</a></h3><p>{{ p.summary | escape }}</p>
+  <div class="lk"><a href="{{ p.url | relative_url }}">Ver cómo lo hice<span class="vh">: {{ p.short | escape }}</span></a>{% if p.demo %}<a href="{{ p.demo }}" target="_blank" rel="noopener noreferrer">Abrir<span class="vh"> {{ p.short | escape }}</span></a>{% endif %}</div></div>
 </article>

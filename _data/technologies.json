@@ -7,13 +7,13 @@
         "name": "Python",
         "level": "Avanzado",
         "use": "Procesos ETL y automatización territorial.",
-        "link": "/#experiencia"
+        "link": "/sobre-mi/#experiencia"
       },
       {
         "name": "PostgreSQL / PostGIS",
         "level": "Avanzado",
         "use": "Consultas espaciales, validación y asignación territorial.",
-        "link": "/#experiencia"
+        "link": "/sobre-mi/#experiencia"
       },
       {
         "name": "R",
@@ -43,13 +43,13 @@
         "name": "QGIS / ArcGIS",
         "level": "Avanzado",
         "use": "Análisis espacial y producción cartográfica.",
-        "link": "/#experiencia"
+        "link": "/sobre-mi/#experiencia"
       },
       {
         "name": "Power BI",
         "level": "Avanzado",
         "use": "Indicadores y visualización de información.",
-        "link": "/#experiencia"
+        "link": "/sobre-mi/#experiencia"
       },
       {
         "name": "Foursquare Studio",
@@ -139,7 +139,7 @@
         "name": "Gestión de proyectos",
         "level": "Avanzado",
         "use": "Coordinación técnica y equipos multidisciplinarios.",
-        "link": "/#experiencia"
+        "link": "/sobre-mi/#experiencia"
       }
     ]
   }

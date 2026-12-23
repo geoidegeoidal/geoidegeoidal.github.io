@@ -1,6 +1,6 @@
 ---
-layout: panel
+layout: base
 ---
 {% assign mins = content | number_of_words | divided_by: 220 %}{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-<section class="s"><a class="back" href="{{ '/bitacora/' | relative_url }}">Bitácora</a><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="big mt">{{ page.description | escape }}</p>{% endif %}<p class="mt"><b>{% include fecha.html date=page.date %}</b><br>{{ page.categories | join: ', ' | escape }}. {{ mins }} min de lectura.</p></section>
+<section class="s hd"><a class="back" href="{{ '/bitacora/' | relative_url }}">Bitácora</a><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="big">{{ page.description | escape }}</p>{% endif %}<p class="big"><b>{% include fecha.html date=page.date %}</b><br>{{ page.categories | join: ', ' | escape }}. {{ mins }} min de lectura.</p></section>
 <article class="s art">{{ content | replace: '<pre', '<pre tabindex="0"' | replace: '<table>', '<div class="tw" tabindex="0" role="region" aria-label="Tabla"><table>' | replace: '</table>', '</table></div>' }}</article>

@@ -1,8 +1,8 @@
 ---
-layout: panel
+layout: base
 ---
 {% assign all = site.data.conmapas.maps %}{% for q in all %}{% if q.id == page.map %}{% assign m = q %}{% assign prev = forloop.index0 | minus: 1 %}{% assign next = forloop.index | modulo: all.size %}{% endif %}{% endfor %}
-<section class="s plate"><a href="{{ m.full | relative_url }}" aria-label="Ver en grande: {{ m.title | escape }}">{% include img.html src=m.image w=m.width h=m.height alt=m.alt eager=true %}</a>
+<section class="s hd plate"><a href="{{ m.full | relative_url }}" aria-label="Ver en grande: {{ m.title | escape }}">{% include img.html src=m.image w=m.width h=m.height alt=m.alt eager=true %}</a>
 <div><a class="back" href="{{ '/conmapas/' | relative_url }}">Todos los mapas</a><h1>{{ m.title | escape }}</h1><p class="big">{{ m.text | escape }}</p>
 {% if m.note %}<p><b>Cómo leerlo.</b> {{ m.note | escape }}</p>{% endif %}{% if m.method %}<p><b>Método.</b> {{ m.method | escape }}</p>{% endif %}
 <p>Fuente: {{ m.source | escape }}.{% if m.date %}<br>{{ m.date }}, {{ m.likes }} me gusta{% endif %}<br>Cartografía: {{ m.credit | escape }}.</p>

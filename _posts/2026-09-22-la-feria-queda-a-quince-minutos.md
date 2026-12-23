@@ -6,6 +6,7 @@ description: "Isócronas peatonales a ferias libres del área metropolitana de S
 image: /assets/images/conmapas-social/ferias-santiago.webp
 image_width: 1440
 image_height: 1800
+short: "La feria como una ciudad de los 15 minutos que nadie planificó."
 categories: [ConMapas, GIS]
 ---
 

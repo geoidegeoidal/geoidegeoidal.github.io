@@ -1,0 +1,17 @@
+---
+layout: base
+section: jorge
+title: Sobre mí
+description: "Jorge Ulloa Roa, geógrafo en Santiago de Chile: más de 8 años entre el análisis espacial, la tecnología y la gestión de información pública."
+permalink: /sobre-mi/
+---
+<section class="s hd" id="bio"><h1>Soy Jorge Ulloa, geógrafo</h1><p class="big">Vivo en Santiago de Chile. Llevo más de 8 años trabajando entre el análisis espacial, la tecnología y la gestión de información pública.</p></section>
+<section class="s" aria-label="Perfil"><div class="tx"><p>Organizo bases de datos, automatizo análisis con Python y PostGIS y traduzco resultados en mapas comprensibles. He aplicado ese trabajo a información ambiental, acceso a locales de votación y datos de educación artística y cultural.</p><p>En ConMapas exploro otra parte de la geografía: lo cotidiano, las desigualdades y las preguntas que un mapa puede abrir. Me interesa que los datos sirvan para entender el territorio y tomar decisiones con sentido público.</p></div></section>
+<section class="s" id="experiencia"><h2>Trayectoria</h2>{% for j in site.data.trajectory %}
+<article class="job"><h3>{{ j.org | escape }}</h3><p><b>{{ j.role | escape }}</b></p><p>{{ j.when }}{% if j.badge and j.badge != 'Actual' %}, {{ j.badge | downcase | escape }}{% endif %}</p><p>{{ j.summary | escape }}</p></article>{% endfor %}</section>
+<section class="s" id="formacion"><h2>Formación e investigación</h2><div class="tx"><p class="big">Geógrafo por la Universidad Alberto Hurtado (2013–2017).</p><p>Coautor con M. A. Peña de una investigación sobre la recuperación de vegetación tras el incendio de Torres del Paine, publicada en <cite>Revista de Teledetección</cite> en 2017.</p></div><a class="bt" href="https://doi.org/10.4995/raet.2017.7931" target="_blank" rel="noopener noreferrer">Leer la publicación</a><a class="bt o" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener noreferrer">Ver perfil en LinkedIn</a></section>
+<section class="s tl" id="tech"><h2>Con qué trabajo</h2>{% for g in site.data.technologies %}
+<h3>{{ g.name | escape }}</h3><p>{{ g.description | escape }}</p><ul>{% for t in g.tools %}{% assign c = t.link | slice: 0 %}<li>{% if t.link and t.link != '' %}<a href="{% if c == '/' %}{{ t.link | relative_url }}{% else %}{{ t.link }}{% endif %}">{{ t.name | escape }}</a>{% else %}<b>{{ t.name | escape }}</b>{% endif %}<small>{{ t.level | escape }}. {{ t.use | escape }}</small></li>{% endfor %}</ul>{% endfor %}
+<p class="big">Los niveles son declarados, no una certificación. Las herramientas con uso demostrado se identifican por su aplicación, sin asignarles un nivel no declarado.</p></section>
+<section class="s" id="terminal"><h2>¿Y si nos conocemos de otra forma?</h2><p class="big">Si tú tampoco ves las cosas como todo el mundo, te invito a conocer mi trabajo desde una terminal. Explora proyectos, trayectoria y formación a tu ritmo, con comandos y pistas para empezar.</p><a class="bt" href="{{ '/terminal.html' | relative_url }}">Abrir la terminal</a></section>
+<section class="s" aria-label="Cita de Gabriela Mistral"><figure><blockquote class="quote">…con una modestia servicial a contar la tierra que les sostiene…</blockquote><figcaption><b>Gabriela Mistral.</b> «Contadores de patrias», prólogo a <cite>Chile o una loca geografía</cite>, de Benjamín Subercaseaux. La Nación, Buenos Aires, 27 de abril de 1941.</figcaption></figure></section>

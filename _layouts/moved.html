@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>(function(m,h){location.replace(Object.prototype.hasOwnProperty.call(m,h)?m[h]:{{ page.to | relative_url | jsonify }})})({ {{ content | strip }} },location.hash.slice(1))</script>
   <noscript><meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}"></noscript>
-  <link rel="stylesheet" href="{{ '/assets/css/panels.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
-<body><main class="s"><h1>{{ page.title | escape }}</h1><p class="big mt">Esta página cambió de dirección. <a href="{{ page.to | relative_url }}">Ir a la página nueva</a></p></main></body>
+<body class="in"><main class="s"><h1>{{ page.title | escape }}</h1><p class="big">Esta página cambió de dirección. <a href="{{ page.to | relative_url }}">Ir a la página nueva</a></p></main></body>
 </html>
