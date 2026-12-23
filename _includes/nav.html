@@ -1,0 +1,1 @@
+{% if page.url == '/' %}{% for t in site.data.nav.home %}<a href="{{ t[1] }}">{{ t[0] }}</a>{% endfor %}{% else %}{% for t in site.data.nav.pages %}<a href="{{ t.url | relative_url }}"{% if page.url == t.url %} aria-current="page"{% elsif page.section == t.id %} aria-current="true"{% endif %}>{{ t.name }}</a>{% endfor %}{% endif %}

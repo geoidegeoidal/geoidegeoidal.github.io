@@ -1,3 +1,21 @@
+## 2026-12-23 · Del dato al territorio (rama feat/del-dato-al-territorio)
+
+- Reemplaza a «paneles» por decisión del propietario: eligió la propuesta 1 de diez («Aplausos»), pidió sumar bootcamp, herramientas y GitHub, y autorizó pasarla al sitio en una rama («Sí, pásala»). Las notas de paneles más abajo siguen vigentes en datos, direcciones antiguas y formulario; no en franjas, colores ni tipografía.
+- Lo que el propietario rechazó: letra condensada y pesada, mucho texto a la vez, secciones que no se distinguen, párrafos lado a lado, que todo sea un mapa. Regla: una columna de lectura, texto a la izquierda, un color por sección. `pages_check.cjs` comprueba que no haya párrafos lado a lado.
+- Portada (`index.html`): etapas `.st` con `data-s` de 0 a 6 y secciones `#obra`, `#experiencia`, `#herramientas`, `#codigo`, `#mapas`, `#bootcamp`, `#libros`, `#notas`, `#hola`. El texto completo del propietario (perfil, trayectoria, formación, herramientas con nivel, terminal y cita) está en `/sobre-mi/`.
+- Contenido de la portada: `_data/home.json`. Un trabajo nuevo necesita `id` de `projects.json` con `demo`, `repo` e `image`. Una herramienta necesita `text` con el uso real, y `image` o `words` con `ink`; `advanced` debe coincidir con `technologies.json`. Los `jobs` van en el orden de `trajectory.json`. `github.repos` debe ser igual a la suma de `languages`; revisado el día de `checked`.
+- Menú y colores de sección: `_data/nav.json`. Cada página declara `section:` con el `id`.
+- Sin fechas ni precios del bootcamp en la portada: cambian por cohorte.
+- `assets/data/territorio.json`: Censo 2024 (INE) y ferias (ODEPA), 34 comunas, EPSG:32719, simplificado a 45 m, recortado en -70,475 y -33,305. Un punto son 500 personas al azar dentro de la comuna. Si cambian los datos, revisar las frases y las imágenes fijas `assets/images/home/etapa-*.webp`. La población suma 6.260.194: se escribe «6,3 millones».
+- Tarjetas `.card`: caben en la pantalla sobre 800 px; en teléfono pueden ser más altas y `--t` (home.js) las fija cuando se ve su final. No volver a `top:0` fijo: tapaba el texto y los botones. El margen de 60vh entre tarjetas es el tiempo de lectura; sin él, la siguiente tapa el texto casi de inmediato.
+- Teléfono vertical: dibujo arriba, texto abajo; el tamaño del dibujo sale del texto más alto. El texto que sube se desvanece y el retrato final sube junto con su texto. Acostado usa las dos mitades de la pantalla ancha.
+- «20,8 millones de registros» sale del README de `gbif-human-obs-dashboard` (reino Animalia, GBIF). Conservar «no peligrosos» en HuellaRETC y «distancia lineal» en SERVEL.
+- `home_motion_check.cjs` compara cada etapa con su imagen fija a 1440x1000: si cambia el dibujo, hay que rehacer `etapa-*.webp` a ese tamaño.
+- Anclas de la portada anterior (`bio`, `tech`, `terminal`, `proyectos`, `cursos`, `conmapas`, `contacto`, `storytelling-11s`): script en `_layouts/base.html`. No borrarlo.
+- Favicon: fondo violeta, JU blanco y punto amarillo, misma geometría del logo. Son tres archivos: `favicon.svg`, `apple-touch-icon.png` y `/favicon.ico`.
+- GSAP 3.15.1 local en `assets/lib` (licencia gratuita de GSAP). Los puntos usan WebGL 2 sin biblioteca. Al medir la portada en pruebas, esperar `data-g` en `html`.
+- Validación: `bundle exec jekyll build` y `node tests/run_all.cjs` (diez suites).
+
 ## 2026-12-22 · Diseño paneles (rama feat/paneles)
 
 - Reemplaza a «telar» y su estructura por decisión del propietario («no me convence el diseño ni su estructura»; aprobó fusionar las propuestas 3 y 5). Las notas de atlas y telar más abajo describen archivos que ya no existen; siguen vigentes sus reglas sobre datos, terminal, cita, logo y formulario.

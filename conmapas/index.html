@@ -1,11 +1,11 @@
 ---
-layout: panel
-panel: conmapas
+layout: base
+section: conmapas
 title: ConMapas
 description: "Archivo cartográfico de ConMapas y Jorge Ulloa Roa: vida cotidiana, memoria territorial, relieve y accesibilidad en Chile."
 permalink: /conmapas/
 ---
-{% assign cm = site.data.conmapas %}<section class="s hd"><h1>{{ cm.followers }} personas siguen mis mapas</h1><p class="big mt">Fundé ConMapas para explorar formas de representar el territorio y acercar la geografía a nuevas audiencias. Son más de 5 años mapeando lo cotidiano: la feria, el río, los bomberos, el ex.</p><a class="bt" href="https://instagram.com/conmapas" target="_blank" rel="noopener noreferrer">Seguir a ConMapas en Instagram</a></section>
+{% assign cm = site.data.conmapas %}<section class="s hd"><h1>{{ cm.followers }} personas siguen mis mapas</h1><p class="big">Fundé ConMapas para explorar formas de representar el territorio y acercar la geografía a nuevas audiencias. Son más de 5 años mapeando lo cotidiano: la feria, el río, los bomberos, el ex.</p><a class="bt" href="https://instagram.com/conmapas" target="_blank" rel="noopener noreferrer">Seguir a ConMapas en Instagram</a></section>
 <section class="s"><h2>Los últimos</h2><div class="mp">{% include map-card.html id="bronces" class="w6" %}{% include map-card.html id="sinhijos" class="w6" %}{% include map-card.html id="ex" %}{% include map-card.html id="zarapito" %}{% include map-card.html id="bomberos" %}</div></section>
-<section class="s" id="cotidiano"><h2>Los que más conversación abrieron</h2><div class="mp">{% include map-card.html id="ferias" class="w6" %}{% include map-card.html id="micheladas" class="w6" %}{% include map-card.html id="ipec" class="w6" %}{% include map-card.html id="homecenter" class="w6" %}</div><p class="mt" style="max-width:44em">Me gusta en Instagram al {{ cm.checked }}; pueden seguir cambiando. Las imágenes conservan sus firmas, leyendas y colores originales.</p></section>
+<section class="s" id="cotidiano"><h2>Los que más conversación abrieron</h2><div class="mp">{% include map-card.html id="ferias" class="w6" %}{% include map-card.html id="micheladas" class="w6" %}{% include map-card.html id="ipec" class="w6" %}{% include map-card.html id="homecenter" class="w6" %}</div><p class="big">Me gusta en Instagram al {{ cm.checked }}; pueden seguir cambiando. Las imágenes conservan sus firmas, leyendas y colores originales.</p></section>
 <section class="s"><h2>Memoria, relieve y vivienda</h2><div class="mp">{% assign p = site.data.projects | where: "id", "storytelling-11s" | first %}<a class="w6" href="{{ p.url | relative_url }}"><div>{% include img.html src=p.image w=p.width h=p.height alt="" %}</div><b>11 de septiembre de 1973, hora a hora</b></a>{% include map-card.html id="dictadura" class="w6" %}{% include map-card.html id="cerro" class="w6" %}{% assign p = site.data.projects | where: "id", "censo_2024" | first %}<a class="w6" href="{{ p.url | relative_url }}"><div>{% include img.html src=p.image w=p.width h=p.height alt="" %}</div><b>Censo 2024: vivienda y desigualdad</b></a></div></section>

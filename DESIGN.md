@@ -65,18 +65,20 @@ components:
 # Design System: Portafolio clásico y terminal
 
 ## Overview
-El portafolio clásico es la entrada principal; usa logo JU, Archivo, cartografías originales y cinco paneles de color (ver «Paneles»). La única alternativa es una terminal de lectura en grafito con JetBrains Mono. El RPG fue retirado por decisión expresa del propietario el 2026-10-11; sus materiales históricos no definen la interfaz vigente.
+El portafolio clásico es la entrada principal; usa logo JU, Bricolage Grotesque, cartografías originales y un color por sección (ver «Del dato al territorio»). La única alternativa es una terminal de lectura en grafito con JetBrains Mono. El RPG fue retirado por decisión expresa del propietario el 2026-10-11; sus materiales históricos no definen la interfaz vigente.
 
 ## Colors and typography
-La consola conserva fondo #171a1c, texto #e5e2d7, metadatos #acb5b3, menta #a7d8b8 para comandos, azul #9fc8ef para rutas y ámbar #ecc58b para foco. JetBrains Mono local: entrada 16px/1.65, resultados 13px/1.85, títulos 18px/500 y etiquetas 12px. Licencia OFL en assets/fonts/jetbrains-OFL.txt. El resto del sitio usa Archivo variable.
+La consola conserva fondo #171a1c, texto #e5e2d7, metadatos #acb5b3, menta #a7d8b8 para comandos, azul #9fc8ef para rutas y ámbar #ecc58b para foco. JetBrains Mono local: entrada 16px/1.65, resultados 13px/1.85, títulos 18px/500 y etiquetas 12px. Licencia OFL en assets/fonts/jetbrains-OFL.txt. El resto del sitio usa Bricolage Grotesque variable.
 
-## Paneles
-Franjas fijas de color con borde escalonado: Jorge #f7a8bd, Trabajo #2742c9, ConMapas #e5482d, Cursos #ffcb2e, Contacto #12805c. La abierta va seguida de su contenido. Portada con franjas anchas y retrato en dos tintas; interiores con franjas angostas. En móvil pasan a una barra superior de 52px.
+## Del dato al territorio
+Portada: 12.522 puntos forman el retrato y, al bajar, un dato suelto, barras por comuna, un mapa, una decisión y una cifra. Luego un bloque de color por sección: seis trabajos en tarjetas que se cubren, trayectoria, herramientas, código, mapas de lado, bootcamp con un visor que se arma, libros y notas. Menú arriba al inicio y botón «Menú» al bajar.
 
-El color identifica y no decora: dentro de una página aparece solo en franja, encabezado (`.hd`) y botón principal. Fondo #fdf8ef, texto #17120f. Seis tamaños (`--t1` a `--t6`); Archivo 900 condensada para h1, h2 y cifras, 640 para h3, 430 a 18,5px para el texto. Los mapas van sobre crema, nunca sobre rojo. Sin sombras, esquinas redondeadas ni rótulos en mayúsculas.
+Color: tinta #2a1250, crema #fbf6e9, Trabajo #f7dc1b, ConMapas #440f5f, Cursos #14716b, Bitácora #bfe6cb, Sobre mí #c9d6ee, Escríbeme #4fbf63. En interiores solo el encabezado `.hd` lleva color.
+
+Lectura en una columna: el texto va a la izquierda y la imagen a la derecha; nunca dos párrafos lado a lado. Títulos en Bricolage 800 con interletra cerrada, sin mayúsculas sostenidas ni rótulos numerados. Una tarjeta más alta que la pantalla se fija solo cuando se ve su final.
 
 ## Layout and navigation
-La invitación a la terminal va en el panel Jorge, después de las herramientas, con una única acción Abrir la terminal. Cabecera de consola: retorno al portafolio y título de sesión.
+La invitación a la terminal va en `/sobre-mi/`, después de las herramientas, y en el pie de todas las páginas, con una única acción Abrir la terminal. Cabecera de consola: retorno al portafolio y título de sesión.
 
 La terminal usa banco máximo de 1180px, padding horizontal 28px y salida con scroll clamp(310px,45svh,540px). A 800px o menos usa 14px laterales, salida 34svh con mínimo 240px (230px bajo 370px). El prompt conserva la entrada nativa de 16px para evitar zoom de foco en móvil. La bienvenida es un README breve: firma ASCII JU junto al saludo y la voz «Territorio, código y curiosidad». Texto y prompt disponibles desde el inicio; no hay procesos ni conexión simulados. La ventana usa borde simple, sin sombra. El índice nativo permite leer sin comandos. Foco visible, teclado, objetivos táctiles y reduced-motion permanecen vigentes.
 

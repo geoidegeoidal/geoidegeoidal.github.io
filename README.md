@@ -1,16 +1,17 @@
 # Portafolio de Jorge Ulloa Roa
 
-> Geografía para leer el mundo: análisis espacial, herramientas a medida, docencia y cartografía editorial.
+> Del dato al territorio: aplicaciones, análisis espacial, docencia y mapas para decidir.
 
 [![pages-build-deployment](https://github.com/geoidegeoidal/geoidegeoidal.github.io/actions/workflows/dynamic/pages/pages-build-deployment/badge.svg)](https://github.com/geoidegeoidal/geoidegeoidal.github.io/actions/workflows/dynamic/pages/pages-build-deployment)
 
 **Sitio en vivo → [julloa.space](https://julloa.space/)**
 
-![Portada: el retrato de Jorge Ulloa Roa en dos tintas, «Necesito un geógrafo» en azul y «Quiero aprender» en amarillo, junto a los cinco paneles de color](readme-assets/portada.jpg)
+![Portada: «Hola, soy Jorge» junto a su retrato dibujado con 12.522 puntos de color](readme-assets/portada.jpg)
 
 | Ruta | Contenido |
 | --- | --- |
-| [`/`](https://julloa.space/) | Portada con los dos caminos, perfil, trayectoria, herramientas y terminal |
+| [`/`](https://julloa.space/) | Portada: del dato al territorio en seis pasos, trabajo, experiencia, herramientas, código, mapas, bootcamp, libros y notas |
+| [`/sobre-mi/`](https://julloa.space/sobre-mi/) | Perfil, trayectoria completa, formación, herramientas con su nivel y terminal |
 | [`/trabajo/`](https://julloa.space/trabajo/) | Proyectos ordenados por la necesidad que resuelven, cada uno con su página |
 | [`/conmapas/`](https://julloa.space/conmapas/) | Cartografía de ConMapas, cada mapa con su página |
 | [`/cursos/`](https://julloa.space/cursos/) | Bootcamp, formación para equipos y Recetario Geoespacial |
@@ -19,7 +20,7 @@
 | [`/terminal.html`](https://julloa.space/terminal.html) | El portafolio leído desde una terminal |
 | [`/privacidad.html`](https://julloa.space/privacidad.html) | Política de Privacidad |
 
-`/maps.html`, `/code.html` y `/blog.html` redirigen a las páginas nuevas. Con JavaScript, cada ancla antigua lleva a su página; sin él, `/maps.html#…` abre el panel completo y las anclas retiradas de la portada se quedan en ella.
+`/maps.html`, `/code.html` y `/blog.html` redirigen a las páginas nuevas. Con JavaScript, cada ancla antigua lleva a su página; sin él, `/maps.html#…` abre la página completa y las anclas retiradas de la portada se quedan en ella.
 
 ![ConMapas: «25,6 mil personas siguen mis mapas» y los últimos mapas](readme-assets/mapas.jpg)
 
@@ -70,8 +71,9 @@ node tests/run_all.cjs
 | --- | --- |
 | `check_site.py` | Enlaces, recursos y anclas locales, metadatos, un H1 por página, textos alternativos y XML |
 | `seo_check.cjs` | JSON-LD, entidades enlazadas y noindex del 404 |
-| `home_check.cjs` | Portada: dos caminos, cinco paneles, trayectoria y herramientas desde `_data`, cita, juego oculto, anclas antiguas, teclado, movimiento reducido, sin JavaScript, ocho anchos y axe A/AA |
-| `pages_check.cjs` | Todas las demás páginas: estructura, color contenido, imágenes, contenido de cada proyecto y mapa, libros, formulario (envío correcto y fallido), artículos, privacidad, direcciones antiguas, sitemap, 404, siete anchos, sin JavaScript y axe A/AA |
+| `home_check.cjs` | Contenido de la portada desde `_data`: trabajos, trayectoria, veinte herramientas, código, mapas, visor del bootcamp, libros, notas, juego oculto, teclado y axe A/AA |
+| `home_motion_check.cjs` | Comportamiento de la portada: etapas de los puntos y sus cifras, menú, anclas antiguas, imágenes fijas sin WebGL ni datos, sin JavaScript, movimiento reducido y diez pantallas |
+| `pages_check.cjs` | Todas las demás páginas: estructura, color contenido, un texto por fila, imágenes, perfil completo, contenido de cada proyecto y mapa, libros, formulario (envío correcto y fallido), artículos, privacidad, direcciones antiguas, sitemap, 404, siete anchos, sin JavaScript y axe A/AA |
 | `arcade_logic.cjs` | Transición, victoria, daño, derrota y pausa del arcade de tres etapas |
 | `expedition_check.cjs` | Terminal: sistema de archivos, comandos, autocompletado, historial, errores, sin JS, axe y entrada desde la portada |
 | `terminal_polish_check.cjs` | Guía contextual, edición de línea, recuperación y zoom 200% de la terminal |
@@ -86,45 +88,58 @@ Las pruebas automáticas no sustituyen la revisión en un teléfono físico ni c
 
 | Archivo | Rol |
 | --- | --- |
-| `index.html` | Portada y panel Jorge |
-| `trabajo/`, `conmapas/` | Índice de cada panel y un archivo por proyecto o mapa (`layout: project` y `layout: map`) |
-| `cursos/`, `contacto/`, `bitacora/` | Los otros paneles y la lista de artículos |
+| `index.html` | Portada |
+| `sobre-mi/` | Perfil, trayectoria, formación y herramientas |
+| `trabajo/`, `conmapas/` | Índice de cada sección y un archivo por proyecto o mapa (`layout: project` y `layout: map`) |
+| `cursos/`, `contacto/`, `bitacora/` | Las otras secciones y la lista de artículos |
 | `_posts/` | Artículos Markdown con `layout: post` |
 | `maps.html`, `code.html`, `blog.html` | Direcciones antiguas (`layout: moved`) |
 | `privacidad.html`, `404.html` | Política de Privacidad y página no encontrada |
 | `terminal.html` | Lectura alternativa del portafolio en una terminal |
-| `_data/panels.json` | Nombre, dirección y colores de los cinco paneles |
+| `_data/nav.json` | Menú de la portada y nombre, dirección y color de cada sección |
+| `_data/home.json` | Portada: trabajos, cargos resumidos, mapas, repositorios de GitHub y herramientas |
 | `_data/projects.json` | Catálogo curado, fuente de las páginas y de la terminal |
 | `_data/conmapas.json` | Seguidores, fecha de consulta y mapas |
 | `_data/books.json` | Recetario: tomos, precios y muestras |
 | `_data/technologies.json` | Niveles declarados y uso demostrado por herramienta |
-| `_data/trajectory.json` | Trayectoria profesional, fuente única de la portada y de la terminal |
+| `_data/trajectory.json` | Trayectoria profesional, fuente única de «Sobre mí» y de la terminal |
 | `_config.yml` | Nombre, descripción, correo, redes y URL pública |
-| `_layouts/panel.html` | Franjas, pie, metadatos y datos estructurados de todas las páginas salvo la terminal |
-| `assets/css/panels.css` | Tokens, franjas, portada y tipos de página |
+| `_layouts/base.html` | Navegación, pie, metadatos y datos estructurados de todas las páginas salvo la terminal |
+| `assets/css/site.css`, `assets/css/home.css` | Tokens y tipos de página; portada |
+| `assets/js/dots.js`, `assets/js/home.js` | Motor de puntos en WebGL 2; etapas, herramientas y visor de la portada |
+| `assets/js/menu.js` | Menú |
+| `assets/data/territorio.json` | Puntos del retrato y del mapa, comunas y ferias (ver «Datos de la portada») |
+| `assets/lib/` | GSAP y ScrollTrigger 3.15.1 |
 | `assets/js/contact.js` | Envío del formulario sin salir de la página |
 
 ## Diseño
 
-Dirección vigente: **paneles con dos caminos**. Archivo variable para todo el sitio y JetBrains Mono en la terminal, ambas locales (licencias OFL en `assets/fonts/`). Sin dependencias JavaScript de producción ni peticiones a terceros al cargar.
+Dirección vigente: **del dato al territorio**. La portada parte con el retrato hecho de puntos; al bajar, los mismos puntos son un dato suelto, se ordenan por comuna, vuelven a su lugar en el mapa y sirven para decidir. Después, cada sección es un bloque de color y una pregunta.
 
-| Panel | Hex |
+Bricolage Grotesque variable para todo el sitio y JetBrains Mono en la terminal, ambas locales (licencias OFL en `assets/fonts/`). Sin peticiones a terceros al cargar.
+
+| Uso | Hex |
 | --- | --- |
-| Jorge | `#F7A8BD` |
-| Trabajo | `#2742C9` |
-| ConMapas | `#E5482D` |
-| Cursos | `#FFCB2E` |
-| Contacto | `#12805C` |
-| Fondo interior | `#FDF8EF` |
-| Texto | `#17120F` |
+| Texto y pie | `#2A1250` |
+| Fondo | `#FBF6E9` |
+| Trabajo | `#F7DC1B` |
+| ConMapas | `#440F5F` |
+| Cursos | `#14716B` |
+| Bitácora | `#BFE6CB` |
+| Sobre mí | `#C9D6EE` |
+| Escríbeme | `#4FBF63` |
 
-El color identifica: dentro de cada página aparece solo en la franja, el encabezado y el botón principal. El contenido va sobre crema para que destaquen los mapas y las capturas. Hay seis tamaños de texto; la versión condensada y pesada se reserva para títulos y cifras. El logo «JU · Meridiano» está en el pie.
+Los colores salen de las rampas que usan los mapas de ConMapas. En las páginas interiores el color va solo en el encabezado y el resto es crema. Se lee en una columna: el texto va siempre a la izquierda y nunca hay dos párrafos lado a lado.
 
 Las cartografías originales conservan sus colores: el sitio no las recolorea.
 
 ## Movimiento
 
-Al cambiar de página, las franjas se deslizan hasta su nuevo lugar (transiciones entre documentos en CSS; donde el navegador no las admite, la página cambia sin animación). En la portada, la división del retrato se mueve hacia el camino señalado. `prefers-reduced-motion` desactiva ambos.
+En la portada los puntos cambian de forma según el avance de la lectura, las tarjetas de trabajo se cubren una a otra y los mapas pasan de lado. `prefers-reduced-motion` deja los cambios sin transición y los mapas con desplazamiento manual. Sin WebGL 2, sin datos o sin JavaScript, cada etapa muestra una imagen fija (`assets/images/home/`).
+
+## Datos de la portada
+
+`assets/data/territorio.json` reúne 34 comunas del Gran Santiago: población del Censo 2024 (INE) y 394 ferias libres (ODEPA). Cada punto equivale a 500 personas y se reparte al azar dentro de su comuna: no representa domicilios. Los límites están simplificados a 45 m y recortados al oriente y al norte para mostrar la zona urbana. En amarillo, las comunas con menos de 4,2 ferias por cada 100 mil personas.
 
 ## Decisiones y límites
 

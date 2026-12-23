@@ -16,7 +16,7 @@ defaults:
       path: ""
       type: posts
     values:
-      panel: jorge
+      section: bitacora
 exclude:
   - AGENTS.md
   - HANDOFF.md

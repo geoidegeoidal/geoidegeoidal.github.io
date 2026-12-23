@@ -1,0 +1,331 @@
+{
+ "servel": "En SERVEL armamos en equipo el primer padrón electoral en el mapa. La distancia lineal para ir a votar bajó un 50%.",
+ "works": [
+  {
+   "id": "luz-rm",
+   "question": "¿Dónde se cortó la luz?",
+   "text": "Junté los cortes publicados, saqué los repetidos y los puse en un mapa con reportes por comuna.",
+   "bg": "#dfe7f3",
+   "ink": "#2b4a8d"
+  },
+  {
+   "id": "retc-map",
+   "question": "¿Quién genera los residuos industriales?",
+   "text": "Uní doce años de declaraciones de residuos no peligrosos, de 2014 a 2025, para comparar empresas, años y cercanía.",
+   "bg": "#e2f1ea",
+   "ink": "#14716b"
+  },
+  {
+   "id": "ferias-chile",
+   "question": "¿Qué día se pone la feria?",
+   "text": "Pasé las planillas de ODEPA a un mapa donde buscas por comuna y por día.",
+   "bg": "#fdf0b3",
+   "ink": "#2a1250"
+  },
+  {
+   "id": "storytelling-11s",
+   "question": "¿Cómo fue el golpe, hora a hora?",
+   "text": "Once mapas con relato y audio, desde Valparaíso hasta Santiago.",
+   "bg": "#eadff0",
+   "ink": "#440f5f"
+  },
+  {
+   "id": "humedales_version3",
+   "question": "¿Qué hay cerca de un humedal?",
+   "text": "Crucé humedales urbanos con establecimientos que declaran residuos.",
+   "bg": "#d9ece9",
+   "ink": "#14716b"
+  },
+  {
+   "id": "azimut",
+   "question": "¿Dónde queda esta dirección?",
+   "text": "Subes una lista de direcciones chilenas y te devuelve los puntos en el mapa.",
+   "bg": "#dfe7f3",
+   "ink": "#2b4a8d"
+  }
+ ],
+ "jobs": [
+  {
+   "org": "Ministerio de las Culturas, las Artes y el Patrimonio",
+   "name": "Ministerio de las Culturas",
+   "role": "Consultor SIG y datos territoriales",
+   "when": "2026 a hoy",
+   "text": "Reúno los datos de educación artística en una sola base geoespacial.",
+   "ink": "#4fbf63"
+  },
+  {
+   "org": "Ministerio del Medio Ambiente",
+   "name": "Ministerio del Medio Ambiente",
+   "role": "Departamento de Información Ambiental",
+   "when": "2024 a hoy",
+   "text": "Indicadores ambientales, automatización y tableros en Python y SQL.",
+   "ink": "#1c8f88"
+  },
+  {
+   "org": "SERVEL",
+   "name": "SERVEL",
+   "role": "Analista senior SIG",
+   "when": "2022 a 2023",
+   "text": "El primer padrón electoral georreferenciado, hecho en equipo.",
+   "ink": "#440f5f"
+  },
+  {
+   "org": "NATCAP",
+   "name": "NATCAP",
+   "role": "Geógrafo, ordenamiento territorial",
+   "when": "2021 a 2022",
+   "text": "Capital natural y zonificación ambiental.",
+   "ink": "#3b5a9b"
+  },
+  {
+   "org": "CSW",
+   "name": "CSW",
+   "role": "Analista SIG, evaluación ambiental",
+   "when": "2021 a 2022",
+   "text": "Bases espaciales e informes para evaluación de impacto ambiental.",
+   "ink": "#1c8f88"
+  },
+  {
+   "org": "EYE3",
+   "name": "EYE3",
+   "role": "Analista de datos espaciales",
+   "when": "2018 a 2020",
+   "text": "Soluciones para minería (BHP y Codelco) y reportes automáticos 24/7.",
+   "ink": "#440f5f"
+  }
+ ],
+ "maps": [
+  "ferias",
+  "micheladas",
+  "ipec",
+  "homecenter",
+  "ex",
+  "sinhijos",
+  "zarapito",
+  "bomberos"
+ ],
+ "github": {
+  "checked": "23 de diciembre de 2026",
+  "repos": 36,
+  "languages": [
+   [
+    "HTML y CSS",
+    10,
+    "#2a1250"
+   ],
+   [
+    "JavaScript",
+    8,
+    "#f7dc1b"
+   ],
+   [
+    "Python",
+    6,
+    "#3b5a9b"
+   ],
+   [
+    "TypeScript",
+    5,
+    "#ffffff"
+   ],
+   [
+    "Otros",
+    7,
+    "#1b7a4c"
+   ]
+  ],
+  "picks": [
+   [
+    "autoatlas-pro",
+    "AutoAtlas Pro",
+    "Un plugin de QGIS que arma informes con mapas en serie. Python."
+   ],
+   [
+    "marraquetometro",
+    "El Marraquetómetro",
+    "¿Cuántos minutos aguanta crujiente la marraqueta camino a tu casa? Python y MapLibre."
+   ],
+   [
+    "geocallejero",
+    "GeoCallejero",
+    "Un plugin que ubica direcciones chilenas en QGIS. Python."
+   ],
+   [
+    "mr_robot",
+    "Mr. Robot",
+    "Un experimento: una IA aprende a caminar por las calles de Santiago. Python y D3."
+   ],
+   [
+    "HoloSynth",
+    "HoloSynth",
+    "Un sintetizador que tocas moviendo las manos frente a la cámara. TypeScript."
+   ]
+  ]
+ },
+ "tools": [
+  {
+   "name": "Para ordenar datos",
+   "tools": [
+    {
+     "name": "Python",
+     "advanced": true,
+     "text": "Automatizo procesos y preparo datos, como los del Censo 2024.",
+     "image": "/assets/images/projects/censo-2024.webp",
+     "url": "/trabajo/censo-2024/"
+    },
+    {
+     "name": "PostgreSQL y PostGIS",
+     "advanced": true,
+     "text": "Con esto consulté y validé los datos del padrón electoral en SERVEL.",
+     "words": "SERVEL",
+     "ink": "#440f5f"
+    },
+    {
+     "name": "GeoPandas",
+     "advanced": false,
+     "text": "Procesa los datos del Censo 2024 para llevarlos al mapa.",
+     "image": "/assets/images/projects/censo-2024.webp",
+     "url": "/trabajo/censo-2024/"
+    },
+    {
+     "name": "DuckDB",
+     "advanced": false,
+     "text": "Consulta 20,8 millones de registros de animales en Chile.",
+     "words": "20,8\nmillones",
+     "ink": "#14716b",
+     "url": "/trabajo/biodiversidad-chile/"
+    },
+    {
+     "name": "R",
+     "advanced": false,
+     "text": "Lo uso para análisis de datos.",
+     "words": "R",
+     "ink": "#3b5a9b"
+    }
+   ]
+  },
+  {
+   "name": "Para analizar el territorio",
+   "tools": [
+    {
+     "name": "QGIS",
+     "advanced": true,
+     "text": "Análisis espacial y producción de mapas. También le programo plugins.",
+     "words": "QGIS",
+     "ink": "#14716b",
+     "url": "/trabajo/geocallejero/"
+    },
+    {
+     "name": "ArcGIS",
+     "advanced": true,
+     "text": "Análisis espacial y cartografía para instituciones.",
+     "words": "ArcGIS",
+     "ink": "#3b5a9b"
+    },
+    {
+     "name": "Power BI",
+     "advanced": true,
+     "text": "Tableros con indicadores para que otros decidan.",
+     "words": "Power BI",
+     "ink": "#440f5f"
+    },
+    {
+     "name": "PyQGIS",
+     "advanced": false,
+     "text": "Hice AutoAtlas Pro, un plugin que arma informes con mapas en serie.",
+     "words": "AutoAtlas\nPro",
+     "ink": "#14716b",
+     "url": "/trabajo/autoatlas-pro/"
+    }
+   ]
+  },
+  {
+   "name": "Para publicar en la web",
+   "tools": [
+    {
+     "name": "HTML y CSS",
+     "advanced": true,
+     "text": "La historia del 11 de septiembre, contada hora a hora.",
+     "image": "/assets/images/projects/once-de-septiembre.webp",
+     "url": "/trabajo/once-de-septiembre/"
+    },
+    {
+     "name": "MapLibre",
+     "advanced": false,
+     "text": "El mapa de LUZ·RM, HuellaRETC, Ferias Chile y Humedales.",
+     "image": "/assets/images/projects/luz-rm.webp",
+     "url": "/trabajo/luz-rm/"
+    },
+    {
+     "name": "JavaScript",
+     "advanced": false,
+     "text": "Ferias Chile: buscas por comuna y por día.",
+     "image": "/assets/images/projects/ferias-chile.webp",
+     "url": "/trabajo/ferias-chile/"
+    },
+    {
+     "name": "TypeScript",
+     "advanced": false,
+     "text": "LUZ·RM y Azimut están escritos con esto.",
+     "image": "/assets/images/projects/luz-rm.webp",
+     "url": "/trabajo/luz-rm/"
+    },
+    {
+     "name": "React",
+     "advanced": false,
+     "text": "HuellaRETC y Azimut.",
+     "image": "/assets/images/projects/huella-retc.webp",
+     "url": "/trabajo/huella-retc/"
+    },
+    {
+     "name": "Turf.js",
+     "advanced": false,
+     "text": "Calcula distancias y cruces dentro del navegador.",
+     "image": "/assets/images/projects/humedales-sinader.webp",
+     "url": "/trabajo/humedales-sinader/"
+    },
+    {
+     "name": "D3",
+     "advanced": false,
+     "text": "Está en Ferias Chile y en Mr. Robot.",
+     "image": "/assets/images/projects/ferias-chile.webp",
+     "url": "/trabajo/ferias-chile/"
+    },
+    {
+     "name": "Leaflet",
+     "advanced": false,
+     "text": "Lo enseño en el bootcamp para partir con mapas web.",
+     "image": "/assets/images/bootcamp.webp",
+     "url": "/cursos/#bootcamp"
+    }
+   ]
+  },
+  {
+   "name": "Para trabajar en equipo",
+   "tools": [
+    {
+     "name": "Git y GitHub",
+     "advanced": true,
+     "text": "Todo mi código queda versionado y abierto.",
+     "words": "36\nrepositorios",
+     "ink": "#2a1250",
+     "url": "https://github.com/geoidegeoidal"
+    },
+    {
+     "name": "Gestión de proyectos",
+     "advanced": true,
+     "text": "Coordino equipos de distintas disciplinas.",
+     "words": "Equipos",
+     "ink": "#14716b"
+    },
+    {
+     "name": "IA con especificaciones",
+     "advanced": false,
+     "text": "Defino qué construir antes de programarlo. Es lo que enseño en el bootcamp.",
+     "image": "/assets/images/bootcamp.webp",
+     "url": "/cursos/#bootcamp"
+    }
+   ]
+  }
+ ]
+}

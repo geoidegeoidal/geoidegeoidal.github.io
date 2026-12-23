@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 
 const root = path.resolve(__dirname, '../_site');
 if (!fs.existsSync(path.join(root, 'index.html'))) { console.error('Build the site first: bundle exec jekyll build'); process.exit(1); }
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.xml': 'application/xml', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 
 const server = http.createServer((req, res) => {
   let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -21,6 +21,7 @@ const suites = [
   ['node', ['tests/seo_check.cjs']],
   ['node', ['tests/arcade_logic.cjs']],
   ['node', ['tests/home_check.cjs']],
+  ['node', ['tests/home_motion_check.cjs']],
   ['node', ['tests/pages_check.cjs']],
   ['node', ['tests/expedition_check.cjs']],
   ['node', ['tests/terminal_polish_check.cjs']],

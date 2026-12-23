@@ -1,13 +1,13 @@
-// Every page behind the cover: work, projects, maps, courses, contact, blog, articles, privacy, 404 and the old addresses.
+// Every page behind the home: profile, work, projects, maps, courses, contact, blog, articles, privacy, 404 and the old addresses.
 const fs = require('node:fs'), path = require('node:path');
 const { assert, base, launch, watch, noOverflow, loadImages, clipped, each, axe } = require('./helpers.cjs');
 const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../_data', f), 'utf8'));
-const projects = data('projects.json'), conmapas = data('conmapas.json'), books = data('books.json'), panels = data('panels.json'), maps = conmapas.maps;
+const projects = data('projects.json'), conmapas = data('conmapas.json'), books = data('books.json'), pages = data('nav.json').pages, tools = data('technologies.json'), jobs = data('trajectory.json'), maps = conmapas.maps;
 const posts = fs.readdirSync(path.join(__dirname, '../_posts')).filter(f => f.endsWith('.md'));
 const FERIA = '/conmapas/gis/2026/09/22/la-feria-queda-a-quince-minutos.html', TUTORIAL = '/python/gis/2025/01/02/mi-primer-analisis.html', LUZ = '/bitacora/luz-rm-cortes-energia-territorio/';
 const articles = [FERIA, TUTORIAL, LUZ];
-const panelOf = r => panels.find(p => p.url !== '/' && r.startsWith(p.url) && r !== FERIA) || panels[0];
-const routes = ['/trabajo/', '/conmapas/', '/cursos/', '/contacto/', '/bitacora/', '/privacidad.html', '/404.html', ...articles, ...projects.map(p => p.url), ...maps.map(m => m.url)];
+const sectionOf = r => articles.includes(r) ? pages.find(p => p.id === 'bitacora') : pages.find(p => r.startsWith(p.url)) || pages.find(p => p.id === 'jorge');
+const routes = ['/trabajo/', '/conmapas/', '/cursos/', '/contacto/', '/bitacora/', '/sobre-mi/', '/privacidad.html', '/404.html', ...articles, ...projects.map(p => p.url), ...maps.map(m => m.url)];
 const rgb = h => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
 const squash = s => s.replace(/\s+/g, ' ').trim();
 
@@ -19,18 +19,20 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
 
     // --- structure, colour, images, links and accessibility on every page ---
     await each(routes, 4, async route => {
-      const page = await context.newPage(), problems = watch(page), res = await page.goto(base + route, { waitUntil: 'load' }), panel = panelOf(route);
+      const page = await context.newPage(), problems = watch(page), res = await page.goto(base + route, { waitUntil: 'load' }), section = sectionOf(route);
       assert.equal(res.status(), 200, route);
       assert.equal(await page.locator('h1').count(), 1, route + ' h1');
-      assert.equal(await page.locator('.tab').count(), 5, route + ' panels');
-      assert.deepEqual(await page.locator('.tab[aria-current]').evaluateAll(a => a.map(t => [t.innerText, t.getAttribute('aria-current')])), [[panel.name, route === panel.url ? 'page' : 'true']], route + ' open panel');
+      assert.deepEqual(await page.locator('.top nav a').evaluateAll(a => a.map(l => [l.innerText, new URL(l.href).pathname])), pages.map(p => [p.name, p.url]), route + ' navigation');
+      assert.deepEqual(await page.locator('.top nav [aria-current]').evaluateAll(a => a.map(t => [t.innerText, t.getAttribute('aria-current')])), [[section.name, route === section.url ? 'page' : 'true']], route + ' open section');
       assert.equal(await page.locator('.skip').getAttribute('href'), '#contenido');
       assert.deepEqual(await loadImages(page), [], route + ' images');
-      // calm interiors: colour only in the heading, cream everywhere else
-      const paint = await page.evaluate(() => ({ main: getComputedStyle(document.querySelector('main')).backgroundColor, head: [...document.querySelectorAll('.hd')].map(e => getComputedStyle(e).backgroundColor), rest: [...document.querySelectorAll('main > section:not(.hd), main > article, main > .s:not(.hd)')].map(e => getComputedStyle(e).backgroundColor) }));
-      assert.equal(paint.main, 'rgb(253, 248, 239)', route + ' cream background');
-      assert(paint.head.length <= 1 && paint.head.every(c => c === rgb(panel.color)), route + ' heading in the panel colour');
-      assert(paint.rest.every(c => c === 'rgba(0, 0, 0, 0)'), route + ' sections without a background of their own');
+      // calm pages: one heading in the colour of its section, cream everywhere else, and one column of text
+      const paint = await page.evaluate(() => ({ main: getComputedStyle(document.body).backgroundColor, head: [...document.querySelectorAll('.hd')].map(e => getComputedStyle(e).backgroundColor), rest: [...document.querySelectorAll('main > section:not(.hd), main > article, main > .s:not(.hd)')].map(e => getComputedStyle(e).backgroundColor) }));
+      assert.equal(paint.main, 'rgb(251, 246, 233)', route + ' cream background');
+      assert(paint.head.length === 1 && paint.head[0] === rgb(section.color), route + ' heading in the section colour');
+      assert(paint.rest.every(c => c === paint.main), route + ' sections without a colour of their own');
+      const beside = await page.evaluate(() => { const p = [...document.querySelectorAll('main p')].filter(e => e.innerText.length > 40).map(e => [e.getBoundingClientRect(), e.innerText.slice(0, 40)]); return p.flatMap(([a, t], i) => p.slice(i + 1).filter(([b]) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4).map(([, u]) => t + ' | ' + u)); });
+      assert.deepEqual(beside, [], route + ' no paragraphs side by side');
       assert(await page.locator('a[target="_blank"]').evaluateAll(a => a.every(l => /noopener/.test(l.rel))), route + ' external links');
       assert.equal(await page.locator('.foot a[href$="/privacidad.html"]').count(), 1, route + ' privacy link');
       assert.deepEqual(await page.evaluate(() => [document.cookie, localStorage.length, sessionStorage.length]), ['', 0, 0], route + ' stores nothing');
@@ -55,7 +57,7 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
     // --- work: five needs, every project reachable, nothing lost on its page ---
     await page.goto(base + '/trabajo/');
     assert.equal(await page.locator('.need').count(), 5);
-    assert(await page.locator('.ask a').evaluateAll(a => a.length === 5 && a.every(l => document.querySelector(l.hash))), 'needs lead to their section');
+    assert(await page.locator('.hd .rp a').evaluateAll(a => a.length === 5 && a.every(l => document.querySelector(l.hash))), 'needs lead to their section');
     const work = await hrefs('main a'); for (const p of projects) assert(work.includes(base + p.url), 'work links to ' + p.id);
     for (const u of ['https://iema.mma.gob.cl/', 'https://ide.mma.gob.cl/', 'https://github.com/geoidegeoidal/marraquetometro', 'https://github.com/geoidegeoidal/HoloSynth', 'https://github.com/geoidegeoidal/mr_robot']) assert(work.includes(u), u);
     for (const p of projects) {
@@ -86,14 +88,28 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
     await page.goto(base + '/cursos/');
     assert.deepEqual(await page.locator('.fg dd').allInnerTexts(), ['+120', '6', '10+', '4,9'], 'course figures');
     assert(await page.locator('.fg dd').evaluateAll(a => a.every(d => parseFloat(getComputedStyle(d).fontSize) > 70 && d.getBoundingClientRect().bottom <= d.previousElementSibling.getBoundingClientRect().top + 1)), 'figures are large and sit above their label');
-    assert.equal(await page.locator('.bk article').count(), books.volumes.length);
+    assert.equal(await page.locator('#recetario article').count(), books.volumes.length);
     assert.equal(books.volumes.reduce((n, b) => n + b.recipes, 0), books.recipes, 'recipes add up');
     const shop = await text('#recetario'), buy = await hrefs('#recetario a');
     for (const b of books.volumes) { assert(shop.includes(b.title) && shop.includes(b.recipes + ' recetas, ' + b.pages + ' páginas')); assert(buy.includes(b.sample)); }
     for (const t of [books.price, books.price_usd, books.pack, books.pack_usd]) assert(shop.includes(t), t);
     assert.equal(buy.filter(u => u === books.url + '#comprar').length, 4, 'three volumes and the pack can be bought');
     assert((await hrefs('#bootcamp a')).includes('https://geoidegeoidal.github.io/spatial-ia-web/'));
-    for (const id of ['bootcamp', 'recetario']) { await page.locator('.two a[href="#' + id + '"]').click(); await page.waitForFunction(i => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 80, id); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
+    for (const id of ['bootcamp', 'recetario']) { await page.locator('.hd a[href="#' + id + '"]').click(); await page.waitForFunction(i => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 80, id); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); }
+
+    // --- profile: the owner's full copy ---
+    await page.goto(base + '/sobre-mi/'); const about = await text('main');
+    for (const j of jobs) for (const k of ['org', 'role', 'summary', 'when']) assert(about.includes(squash(j[k])), 'trajectory: ' + j[k]);
+    for (const t of tools.flatMap(g => g.tools)) assert(about.includes(t.name) && about.includes(t.level + '. ' + t.use), 'tool: ' + t.name);
+    assert.equal(await page.locator('.tl li').count(), tools.flatMap(g => g.tools).length);
+    for (const t of ['más de 8 años', 'acceso a locales de votación', 'En ConMapas exploro otra parte de la geografía', 'Si tú tampoco ves las cosas como todo el mundo', 'M. A. Peña', 'no una certificación']) assert(about.includes(t), 'owner copy: ' + t);
+    assert.equal(await page.locator('blockquote').innerText(), '…con una modestia servicial a contar la tierra que les sostiene…'); assert.match(await page.locator('figcaption').innerText(), /Gabriela Mistral.*27 de abril de 1941/);
+    assert((await hrefs('main a')).includes('https://doi.org/10.4995/raet.2017.7931')); for (const id of ['bio', 'experiencia', 'tech', 'terminal']) assert.equal(await page.locator('#' + id).count(), 1, '#' + id);
+
+    // --- menu on a phone, and icons ---
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 } }), ph = await phone.newPage(); await ph.goto(base + '/trabajo/'); await ph.locator('.tm').click(); assert.equal(await ph.locator('.mn a:visible').count(), pages.length + 1); await ph.keyboard.press('Escape'); assert.equal(await ph.locator('.mn[open]').count(), 0); await ph.locator('.tm').click(); await ph.locator('.mn a', { hasText: 'Cursos' }).click(); await ph.waitForURL(base + '/cursos/'); await phone.close();
+    for (const [r, kind] of [['/', 'home'], ['/trabajo/', 'page'], ['/terminal.html', 'terminal']]) { await page.goto(base + r); const icons = await hrefs('head link[rel*=icon]'); assert.equal(icons.length, 3, kind + ' icons'); for (const i of icons) assert.equal((await page.request.get(i)).status(), 200, i); }
+    await page.goto(base + '/cursos/');
 
     // --- contact form: success and failure against a stubbed endpoint ---
     await page.goto(base + '/contacto/');
@@ -129,7 +145,7 @@ const squash = s => s.replace(/\s+/g, ' ').trim();
     await each(moved, 4, async ([from, to]) => { const p = await context.newPage(); await p.goto(base + from); await p.waitForURL(base + to); await p.close(); });
     const plain = await browser.newContext({ javaScriptEnabled: false }), pp = await plain.newPage();
     for (const [from, to] of [['/maps.html', '/conmapas/'], ['/code.html', '/trabajo/'], ['/blog.html', '/bitacora/']]) { await pp.goto(base + from); await pp.waitForURL(base + to); }
-    for (const route of ['/trabajo/', '/cursos/', '/contacto/', maps[0].url]) { await pp.goto(base + route); assert(await pp.locator('h1').isVisible() && await pp.locator('.tab').first().isVisible(), route + ' without JS'); }
+    for (const route of ['/trabajo/', '/cursos/', '/contacto/', maps[0].url]) { await pp.goto(base + route); assert(await pp.locator('h1').isVisible() && await pp.locator('.top nav a').first().isVisible(), route + ' without JS'); }
     await plain.close();
     const sitemap = await (await page.request.get(base + '/sitemap.xml')).text();
     for (const r of routes.filter(r => r !== '/404.html')) assert(sitemap.includes(r + '</loc>'), 'sitemap: ' + r);

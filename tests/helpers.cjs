@@ -26,7 +26,7 @@ const loadImages = page => page.evaluate(async () => {
 });
 
 // Headings and labels whose text is wider than the box that shows it, measured with the site font loaded.
-const clipped = page => page.evaluate(async () => (await document.fonts.ready, [...document.querySelectorAll('h1,h2,h3,b,.h,.bt,.next b,.tab span')]
+const clipped = page => page.evaluate(async () => (await document.fonts.ready, [...document.querySelectorAll('h1,h2,h3,b,.h,.bt,.go,.next b,.top a,.ps button')]
   .filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').map(e => e.textContent.trim().slice(0, 40))));
 
 // Runs fn over the items with a few browser pages at a time.

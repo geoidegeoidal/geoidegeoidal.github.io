@@ -1,0 +1,80 @@
+{
+ "home": [
+  [
+   "Trabajo",
+   "#obra"
+  ],
+  [
+   "Experiencia",
+   "#experiencia"
+  ],
+  [
+   "Herramientas",
+   "#herramientas"
+  ],
+  [
+   "Código",
+   "#codigo"
+  ],
+  [
+   "ConMapas",
+   "#mapas"
+  ],
+  [
+   "Bootcamp",
+   "#bootcamp"
+  ],
+  [
+   "Libros",
+   "#libros"
+  ],
+  [
+   "Escríbeme",
+   "#hola"
+  ]
+ ],
+ "pages": [
+  {
+   "id": "trabajo",
+   "name": "Trabajo",
+   "url": "/trabajo/",
+   "color": "#f7dc1b",
+   "text": "#2a1250"
+  },
+  {
+   "id": "conmapas",
+   "name": "ConMapas",
+   "url": "/conmapas/",
+   "color": "#440f5f",
+   "text": "#ffffff"
+  },
+  {
+   "id": "cursos",
+   "name": "Cursos",
+   "url": "/cursos/",
+   "color": "#14716b",
+   "text": "#ffffff"
+  },
+  {
+   "id": "bitacora",
+   "name": "Bitácora",
+   "url": "/bitacora/",
+   "color": "#bfe6cb",
+   "text": "#2a1250"
+  },
+  {
+   "id": "jorge",
+   "name": "Sobre mí",
+   "url": "/sobre-mi/",
+   "color": "#c9d6ee",
+   "text": "#2a1250"
+  },
+  {
+   "id": "contacto",
+   "name": "Escríbeme",
+   "url": "/contacto/",
+   "color": "#4fbf63",
+   "text": "#2a1250"
+  }
+ ]
+}

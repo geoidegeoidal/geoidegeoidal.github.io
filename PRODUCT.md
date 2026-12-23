@@ -18,7 +18,7 @@ Geografía, desarrollo web territorial, información pública y docencia en una 
 Jekyll en GitHub Pages; catálogo curado en `_data/projects.json`; mantener rutas, perfil, autoría, límites y enlaces actuales. La terminal es la única vista alternativa al portafolio clásico. Consola local con comandos acotados, sin shell ni IA remota. No inventar CV descargable, clientes, cifras, demos ni niveles profesionales.
 
 ## Brand Commitments
-Nombre y logo JU, cartografías originales, Archivo y los cinco paneles de color aprobados el 2026-12-22. El propietario retiró el RPG el 2026-10-11 por considerarlo tosco y poco funcional. Conservar solo la consola como alternativa voluntaria.
+Nombre y logo JU, cartografías originales y la dirección «Del dato al territorio», elegida por el propietario entre diez propuestas el 2026-12-23. El propietario retiró el RPG el 2026-10-11 por considerarlo tosco y poco funcional. Conservar solo la consola como alternativa voluntaria.
 
 ## Evidence on Hand
 Perfil y trayectoria en index; mapas y libros en `_data/conmapas.json` y `_data/books.json`; catálogo en `_data/projects.json`; competencias en `_data/technologies.json`; fotografías y cartografías en assets; decisiones históricas en AGENTS y HANDOFF.

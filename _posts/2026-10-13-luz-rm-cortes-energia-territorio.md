@@ -7,6 +7,7 @@ description: "Cómo construí LUZ·RM: datos públicos de cortes de energía, an
 image: /assets/images/projects/luz-rm.webp
 image_width: 1440
 image_height: 900
+short: "Cómo pasé de un listado de cortes a un mapa que se puede leer."
 categories: [Geografía, Desarrollo]
 ---
 
