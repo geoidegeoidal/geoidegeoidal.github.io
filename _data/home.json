@@ -1,5 +1,5 @@
 {
- "servel": "En SERVEL armamos en equipo el primer padrón electoral en el mapa. La distancia para ir a votar bajó un 50%.",
+ "servel": "En SERVEL armamos en equipo el primer padrón electoral en el mapa. La distancia lineal para ir a votar bajó un 50%.",
  "works": [
   {
    "id": "luz-rm",
@@ -11,7 +11,7 @@
   {
    "id": "retc-map",
    "question": "¿Quién genera los residuos industriales?",
-   "text": "Uní doce años de declaraciones, de 2014 a 2025, para comparar empresas, años y cercanía.",
+   "text": "Uní doce años de declaraciones de residuos no peligrosos, de 2014 a 2025, para comparar empresas, años y cercanía.",
    "bg": "#e2f1ea",
    "ink": "#14716b"
   },
@@ -148,7 +148,7 @@
    [
     "geocallejero",
     "GeoCallejero",
-    "Un plugin experimental que ubica direcciones chilenas en QGIS. Python."
+    "Un plugin que ubica direcciones chilenas en QGIS. Python."
    ],
    [
     "mr_robot",

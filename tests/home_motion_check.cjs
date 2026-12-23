@@ -12,12 +12,20 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
       // --- the data says what the page says ---
       (async () => {
         const people = land.c.reduce((n, c) => n + c.p, 0); assert.equal(land.c.length, 34); assert.equal((people / 1e6).toFixed(1), '6.3', '6,3 million people'); assert(Math.abs(land.n * 500 - people) < 500 * 34, 'one dot is 500 people');
-        const { c, p, problems } = await open(browser);
+        const { c, p, problems } = await open(browser, { viewport: { width: 1440, height: 1000 } });
+        // each stage must look like its own still image, taken at this size, and not like another one
+        const likeness = (shot, stills) => p.evaluate(async ([shot, stills]) => {
+          const grid = async src => { const i = new Image(); i.src = src; await i.decode(); const k = Object.assign(document.createElement('canvas'), { width: 40, height: 40 }), g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, 40, 40); return g.getImageData(0, 0, 40, 40).data; };
+          const a = await grid(shot), out = []; for (const s of stills) { const b = await grid(s); let d = 0; for (let j = 0; j < a.length; j++) d += Math.abs(a[j] - b[j]); out.push(d / (a.length * .75)); } return out;
+        }, [shot, stills]);
+        const stills = [0, 1, 2, 3, 4, 5].map(i => base + `/assets/images/home/etapa-${i}.webp`), side = 1440 * .56;
         for (const i of [0, 1, 2, 3, 4, 5]) {
           await stage(p, i); await p.waitForFunction(i => document.documentElement.dataset.g === '' + i, i);
           if (i === 2) { await p.waitForFunction(() => document.querySelectorAll('#ov .bar.on').length === 34); assert.deepEqual(await p.locator('#ov .bar').allTextContents(), land.c.map(c => c.n)); }
           if (i === 4) { await p.waitForFunction(() => document.querySelectorAll('#ov .mk.on').length === 2); for (const [k, n] of ['San Bernardo', 'La Granja'].entries()) { const d = land.c.find(c => c.n === n); assert.equal(await p.locator('#ov .mk').nth(k).textContent(), `${n}: ${d.f} ferias${Math.round(d.p / 1000)} mil personas`); } }
-          await p.waitForTimeout(900); const shot = await p.screenshot({ clip: { x: 640, y: 40, width: 780, height: 820 } }); assert(shot.length > 60000, 'dots drawn in stage ' + i + ': ' + shot.length);
+          await p.waitForTimeout(1500); const extra = i === 2 ? 20 : 0, shot = await p.screenshot({ clip: { x: 1440 - side - 21.6 - extra, y: i ? (1000 - side) / 2 : 1000 - side, width: side + extra, height: side } });
+          const far = await likeness('data:image/png;base64,' + shot.toString('base64'), stills); assert(far[i] === Math.min(...far) && far[i] < 6, `stage ${i} looks like its drawing: ` + far.map(f => f.toFixed(1)));
+          if (i === 4) assert(await p.evaluate(names => names.every((n, k) => { const m = document.querySelectorAll('#ov .mk')[k].getBoundingClientRect(), r = document.querySelectorAll('#ov path')[n].getBoundingClientRect(), x = m.left + m.width / 2; return x > r.left && x < r.right && m.bottom > r.top && m.bottom < r.bottom; }), ['San Bernardo', 'La Granja'].map(n => land.c.findIndex(c => c.n === n))), 'labels point at their commune');
         }
         await p.evaluate(() => document.querySelector('#herramientas').scrollIntoView()); await p.waitForFunction(() => document.querySelector('#cv').style.visibility === 'hidden'); // nothing is drawn under solid blocks
         await stage(p, 6); await p.waitForFunction(() => document.documentElement.dataset.g === '6' && document.querySelector('#cv').style.visibility === '');
@@ -33,7 +41,7 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
       }),
 
       // --- anchors of the former home ---
-      each([['bio', '/sobre-mi/'], ['tech', '/sobre-mi/#tech'], ['proyectos', '/trabajo/'], ['cursos', '/cursos/'], ['conmapas', '/conmapas/'], ['contacto', '/contacto/'], ['storytelling-11s', '/trabajo/once-de-septiembre/']], 2, async ([hash, target]) => {
+      each([['bio', '/sobre-mi/'], ['tech', '/sobre-mi/#tech'], ['terminal', '/sobre-mi/#terminal'], ['proyectos', '/trabajo/'], ['cursos', '/cursos/'], ['conmapas', '/conmapas/'], ['contacto', '/contacto/'], ['storytelling-11s', '/trabajo/once-de-septiembre/']], 2, async ([hash, target]) => {
         const p = await browser.newPage(); await p.goto(base + '/#' + hash); await p.waitForURL(base + target); await p.close();
       }),
       (async () => { const { c, p } = await open(browser); assert.equal(await p.locator('#experiencia').count(), 1); await p.evaluate(() => { location.hash = 'constructor'; }); await p.waitForTimeout(200); assert.equal(new URL(p.url()).pathname, '/', 'unknown anchors stay'); await p.evaluate(() => { location.hash = 'cursos'; }); await p.waitForURL(base + '/cursos/'); await c.close(); })(),
@@ -64,6 +72,31 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
         await p.waitForFunction(() => +getComputedStyle(document.querySelector('[data-s="2"]>div')).opacity < .1); await c.close();
       })(),
 
+      // --- phone: at rest and while leaving, no readable text of a stage sits on the drawing ---
+      ...[[390, 844], [360, 640], [375, 553]].map(async ([width, height]) => {
+        const { c, p } = await open(browser, { viewport: { width, height } });
+        const over = await p.evaluate(async () => {
+          const out = [], frame = () => new Promise(requestAnimationFrame), st = [...document.querySelectorAll('.st')];
+          for (const s of st) for (let y = s.offsetTop; y < s.offsetTop + s.offsetHeight && y <= document.documentElement.scrollHeight - innerHeight; y += innerHeight / 12) {
+            scrollTo({ top: y, behavior: 'instant' }); await frame(); await frame();
+            const d = s.firstElementChild, map = document.querySelector('#ov svg').getBoundingClientRect(), text = d.firstElementChild.getBoundingClientRect().top;
+            if (+getComputedStyle(d).opacity > .55 && text < map.bottom - innerHeight * .07) out.push([s.dataset.s, Math.round(y - s.offsetTop), Math.round(text), Math.round(map.bottom)]);
+          }
+          return out;
+        });
+        assert.deepEqual(over, [], 'text over the drawing at ' + width + 'x' + height); await c.close();
+      }),
+      // --- turning the phone keeps the reader in the same part ---
+      (async () => {
+        const { c, p } = await open(browser, { viewport: { width: 390, height: 844 } }), here = () => p.evaluate(() => { const e = [...document.querySelectorAll('main>section,main>#obra')].find(e => e.getBoundingClientRect().bottom > 1); return e.id || e.dataset.s; });
+        for (const s of ['[data-s="4"]', '#codigo']) { await p.evaluate(s => { const e = document.querySelector(s); scrollTo({ top: e.offsetTop + e.offsetHeight * .3, behavior: 'instant' }); }, s); await p.waitForTimeout(300); const was = await here(); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(700); assert.equal(await here(), was, 'lying down'); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(700); assert.equal(await here(), was, 'upright again'); }
+        await c.close();
+      })(),
+      // --- without GSAP the dots and the maps still work ---
+      (async () => {
+        const { c, p } = await open(browser, {}, p => p.route('**/gsap.min.js', r => r.abort())); await stage(p, 3); await p.waitForFunction(() => document.documentElement.dataset.g === '3');
+        assert(await p.locator('#mapas ol').evaluate(o => o.scrollWidth > o.clientWidth && getComputedStyle(o).overflowX === 'auto') && await p.locator('#mapas').evaluate(e => e.offsetHeight <= innerHeight * 1.05), 'maps scroll by hand'); await c.close();
+      })(),
       // --- the portrait stays below the navigation on short screens ---
       (async () => {
         const { c, p } = await open(browser, { viewport: { width: 1366, height: 650 }, reducedMotion: 'reduce' }), box = await p.locator('.top nav').boundingBox();
@@ -83,14 +116,14 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
         const { c, p } = await open(browser, { viewport: { width, height } }), at = width + 'x' + height; await noOverflow(p, 'home ' + at); assert.deepEqual(await clipped(p), [], 'clipped text at ' + at);
         const h1 = await p.locator('h1').boundingBox(), line = await p.locator('h1+p').boundingBox(), top = await p.locator('.me').boundingBox(); assert(h1.y >= top.y + top.height - 6 && line.y + line.height <= height + 1 && h1.x + h1.width <= width + 1, 'greeting in sight at ' + at + ' ' + JSON.stringify([h1, line]));
         const cards = await p.locator('.card').evaluateAll(a => a.map(c => [c.querySelector('nav').getBoundingClientRect().bottom - c.getBoundingClientRect().top, c.offsetHeight])); assert(cards.every(([nav, h]) => nav <= h + 1), 'buttons inside their card at ' + at); if (width > 800 && height > 600) assert(cards.every(([, h]) => h <= height + 1), 'cards fit the screen at ' + at + ' ' + cards.map(c => c[1]));
-        // scrolling like a reader, every card shows its text and buttons before the next one covers it
-        const hidden = await p.evaluate(async () => {
-          const works = document.querySelector('#obra'), cards = [...document.querySelectorAll('.card')], seen = new Set(), frame = () => new Promise(requestAnimationFrame), end = works.offsetTop + works.offsetHeight;
-          const shows = a => { const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); };
-          for (let y = works.offsetTop - innerHeight; y < end; y += innerHeight / 10) { scrollTo({ top: y, behavior: 'instant' }); await frame(); cards.forEach((c, i) => { if ([...c.querySelectorAll('nav a')].every(shows)) seen.add(i); }); }
-          return cards.map((c, i) => i).filter(i => !seen.has(i));
+        // scrolling like a reader, the text and buttons of every card stay whole for a good while before the next one covers them
+        const whole = await p.evaluate(async () => {
+          const works = document.querySelector('#obra'), cards = [...document.querySelectorAll('.card')], seen = cards.map(() => 0), frame = () => new Promise(requestAnimationFrame), end = works.offsetTop + works.offsetHeight, jump = innerHeight / 20;
+          const free = (c, e) => { const r = e.getBoundingClientRect(); return [[r.left + 2, r.top + 2], [r.right - 2, r.bottom - 2]].every(([x, y]) => { const h = document.elementFromPoint(x, y); return h && c.contains(h); }); };
+          for (let y = works.offsetTop - innerHeight; y < end; y += jump) { scrollTo({ top: y, behavior: 'instant' }); await frame(); cards.forEach((c, i) => { if (free(c, c.querySelector('.d'))) seen[i] += 1; }); }
+          return seen.map(n => n / 20);
         });
-        assert.deepEqual(hidden, [], 'cards whose buttons are never seen at ' + at); await c.close();
+        assert(whole.every(n => n >= .5), 'screens of scroll with the text of each card whole at ' + at + ': ' + whole); await c.close();
       })
     ]);
     console.log('PASS: seven stages, 16 menu jumps, old anchors, still images, no-JS, reduced motion, strip of maps, ten screens.');

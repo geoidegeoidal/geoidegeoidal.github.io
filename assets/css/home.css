@@ -16,9 +16,9 @@ html[data-g='3'] body{background:#d8efe2}html[data-g='4'] body{background:var(--
 html:not(.js) .st,.still .st{min-height:100vh}html:not(.js) :is(#cv,#ov,.hin,.tc),.still :is(#cv,#ov){display:none}img.still{position:absolute;right:var(--x);top:0;height:100%;width:50vw;object-fit:contain}
 .still[data-g] body{background:var(--p);color:var(--k)}
 
-/* Works: one card per screen, each covers the previous one. home.js sets --t so a card taller than the screen sticks only once its end is in sight */
+/* Works: one card per screen, each covers the previous one. home.js sets --t so a card taller than the screen sticks only once its end is in sight. The margin is the time it stays whole before the next one arrives */
 .w{position:relative;z-index:3;color:var(--k)}
-.js .card{position:sticky;top:var(--t,0)}
+.js .card{position:sticky;top:var(--t,0)}.js .card:not(:last-child){margin-bottom:60vh}
 .card{height:max(100vh,560px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:26px;padding:clamp(26px,5vh,54px) var(--x) clamp(30px,5vh,54px);overflow:hidden}
 .card h2{font-size:clamp(38px,5.6vw,96px);line-height:.96;max-width:12em}.card .im{overflow:hidden;border-radius:14px;min-height:0;box-shadow:0 18px 60px #1a083a40}.card img{width:100%;height:100%;object-fit:cover;object-position:0 0;will-change:transform}
 .card .d{display:flex;gap:18px 60px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:clamp(19px,1.6vw,24px);line-height:1.36}.card .d p{max-width:32em}.card p a{font-weight:700;white-space:nowrap}.card nav{display:flex;gap:10px;flex-wrap:wrap}
@@ -41,6 +41,7 @@ html:not(.js) .st,.still .st{min-height:100vh}html:not(.js) :is(#cv,#ov,.hin,.tc
 .hz ol{display:flex;gap:28px;padding:0 var(--x);width:max-content;will-change:transform}.hz li{width:min(74vw,46vh);flex:none}.hz li>a:first-child:not(.bt){text-decoration:none}.hz li img{width:100%;height:56vh;object-fit:cover;object-position:50% 0;border-radius:12px}.hz li b{display:block;margin-top:14px;font-size:20px;line-height:1.2;font-weight:700}.hz a:hover b{text-decoration:underline}.hz li span{font-size:17px}
 .hz .fin{align-self:center;width:min(74vw,440px)}.fin p{font-size:clamp(30px,3.4vw,54px);font-weight:750;letter-spacing:-.035em;line-height:1.05}.hz .bt:not(.o){background:var(--y);color:var(--k)}.hz .bt:hover{background:#fff;color:var(--k)}
 @media(prefers-reduced-motion:no-preference){.js .hz{height:420vh}.js .hz>div{position:sticky;top:0}}
+.js.flat .hz{height:auto}.js.flat .hz>div{position:static}.flat .hz ol{width:auto;overflow-x:auto}
 @media(prefers-reduced-motion:reduce){.hz ol{width:auto;overflow-x:auto}}html:not(.js) .hz ol{width:auto;overflow-x:auto}
 
 /* Bootcamp: the viewer builds itself while you read the three sessions */
@@ -59,9 +60,14 @@ html:not(.js) .st,.still .st{min-height:100vh}html:not(.js) :is(#cv,#ov,.hin,.tc
 /* Books */
 .bk a{width:min(30%,300px);text-decoration:none;font-weight:700;font-size:19px;line-height:1.2}.bk img{width:100%;margin-bottom:16px;border-radius:6px;box-shadow:0 20px 40px #1a083a3b;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.bk a:hover img{transform:translateY(-14px) rotate(-2deg)}.bk a span{display:block;font-weight:400;font-size:18px;margin-top:4px}
 
+/* Upright phones: drawing above, text below. Lying down they keep the two halves of the wide screen */
+@media(max-width:800px) and (orientation:portrait){
+ .hin{display:none}.st.last{min-height:100svh}.st>div{width:auto;height:100svh;justify-content:flex-end;padding-bottom:88px}.st h2{font-size:36px}.st p{margin-top:12px;font-size:19px}.st small{margin-top:10px;font-size:14px}img.still{left:var(--x);right:var(--x);width:calc(100% - 2*var(--x));height:52vh;top:60px}html:not(.js) img.still{top:158px;height:38vh}
+}
+@media(max-height:480px){.hin{display:none}.st h2{font-size:32px}.st p{margin-top:10px;font-size:17px}.st small{margin-top:8px;font-size:13px}}
 @media(max-width:800px){
- .hin{display:none}.st>div{width:auto;justify-content:flex-end;padding-bottom:88px}.st h2{font-size:36px}.st p{margin-top:12px;font-size:19px}.st small{margin-top:10px;font-size:14px}img.still{left:var(--x);right:var(--x);width:calc(100% - 2*var(--x));height:52vh;top:60px}.mk{font-size:14px}
- .card{height:auto;min-height:100vh;grid-template-rows:auto auto auto;align-content:center}.card .im{aspect-ratio:4/3}.go{padding:13px 22px}
+ .mk{font-size:14px}
+ .card{height:auto;min-height:100vh;grid-template-rows:auto auto auto;align-content:center;padding-bottom:86px}.card .im{aspect-ratio:4/3;max-height:64vh}.go{padding:13px 22px}
  .tg{grid-template-columns:minmax(0,1fr);gap:30px}.tc{order:-1;top:12px;z-index:4;display:grid;grid-template-columns:104px 1fr;border-radius:16px}.tc .v{height:100%;min-height:128px;font-size:26px}.tc div+div{padding:13px 16px;min-height:128px}.tc b{font-size:20px}.tc p{font-size:16px;margin-top:4px;line-height:1.3}.tc a{margin-top:4px;font-size:16px}.ps button{padding:10px 16px}
  .bg{display:flex;flex-direction:column;gap:0;margin-top:20px}.fr{order:-1;height:55vh;height:55svh;z-index:2;background:#14716b;margin:0 calc(var(--x)*-1);padding:14px var(--x) 8px;align-items:stretch}.wi{height:auto;border-radius:14px}.ub{padding:8px 12px}.ub span{font-size:14px;padding:4px 12px;min-height:29px}.bs>div{min-height:58vh;justify-content:flex-start;padding-top:22px}.bs>div:last-child{min-height:46vh}.bs p{margin-top:10px}.sp{gap:8px;padding:16px}.sp li{padding:3px 0;font-size:17px}.sp li i{width:24px;height:24px;font-size:14px}
  .ch{left:10px;top:10px;gap:5px}.ch button{font-size:14px;padding:6px 11px}.ct2{left:12px;bottom:10px;font-size:42px}.ct2 small{font-size:14px;margin-top:4px}.mv svg{inset:3% 1% 3% 27%;width:72%}.pp{grid-template-columns:repeat(15,1fr);margin-top:30px}.bk{gap:12px}.bk a{width:31%;font-size:15px}.bk a span{font-size:14px}
