@@ -27,15 +27,24 @@ async function stages(D) {
   const upright = matchMedia('(max-width:800px) and (orientation:portrait)'), blocks = $$('.st>div');
   const tall = b => { const r = [...b.children].filter(e => e.offsetHeight).map(e => e.getBoundingClientRect()); return r.at(-1).bottom - r[0].top; };
   let phone;
+  // one column of names while the letters stay at 9 px or more, two if not
+  function small(W, H) {
+    const pen = document.createElement('canvas').getContext('2d'), top = phone ? 16 : 74, high = (phone ? blocks[0].clientHeight - 108 - tall(blocks[2]) : H - 12) - top, x = phone ? 12 : W * .5, all = D.c.length;
+    const cols = high / all < 9.8 ? 2 : 1, n = Math.ceil(all / cols), row = high / n, size = Math.min(13, row * .92); pen.font = `600 ${size}px Bricolage`;
+    const names = [...Array(cols)].map((_, k) => Math.max(...D.c.slice(k * n, k * n + n).map(c => pen.measureText(c.n).width)) + 8), most = names.map((_, k) => start[k * n][1]), sum = a => a.reduce((s, v) => s + v, 0);
+    const u = (W - 12 - x - sum(names) - 14 * (cols - 1)) / sum(most), lines = Math.max(4, Math.round(Math.sqrt(row * .76 / u)));
+    return { n, row, top, size, lines, pitch: .76 / lines, pad: .12, sx: u * lines, left: names.map((w, k) => x + w + (k ? names[0] + most[0] * u + 14 : 0)) };
+  }
   function build() {
     E.size();
     const W = cv.clientWidth, H = innerHeight; phone = upright.matches;
     const fs = phone ? Math.max(200, Math.min(W * .96, blocks[0].clientHeight - 154 - Math.max(...blocks.map(tall)))) : Math.min(W * .56, H * .98, H - 64), fx = phone ? (W - fs) / 2 : W - fs - W * .015, fy = phone ? 46 : H - fs, sz = fs / 1000, hy = phone ? fy : (H - fs) / 2;
     const face = stage(i => { const t = D.tone[i] / 255; return [fx + D.face[i * 2] / 65535 * fs, fy + D.face[i * 2 + 1] / 65535 * fs + (phone ? 0 : 4), D.step * fs * mix(1.28, .5, Math.pow(t, 1.1)), ramp(V, Math.pow(t, .82) * 1.02)]; });
     const loose = stage(i => { const r = k => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }; return [(phone ? 0 : W * .45) + r(1) * (phone ? W : W * .55), r(2) * (phone ? fy + fs : H), (1.6 + r(3) * 2.6) * (phone ? .8 : 1), ink]; });
-    // bars: one row per commune, four dots thick
-    const row = fs * .94 / D.c.length, thin = row < 12, left = thin ? 6 : fs * .2, sx = (fs * .98 - left) / Math.ceil(start[0][1] / 4);
-    const bars = stage(i => { const q = D.com[i], j = i - start[q][0]; return [fx + left + (j >> 2) * sx, hy + fs * .03 + q * row + (j & 3) * row * .19 + row * .2, Math.min(sx * .98, row * .2), ramp(V, q / 54)]; });
+    // bars: one row per commune, every one with its name; on a small screen they use all the room the text leaves
+    const rows = D.c.length, wide = { n: rows, row: fs * .94 / rows, top: hy + fs * .03, size: 12, lines: 4, pitch: .19, pad: .2, left: [fx + fs * .2] }; wide.sx = fs * .78 / Math.ceil(start[0][1] / 4);
+    const B = wide.row < 12 ? small(W, H) : wide, seat = q => [B.left[q / B.n | 0], B.top + q % B.n * B.row];
+    const bars = stage(i => { const q = D.com[i], j = i - start[q][0], [x, y] = seat(q); return [x + (j / B.lines | 0) * B.sx, y + (j % B.lines) * B.row * B.pitch + B.row * B.pad, Math.min(B.sx * .98, B.row * B.pitch * 1.05), ramp(V, q / 54)]; });
     const ms = fs * .96, mx = fx + fs * .03, my = hy + fs * .02, pos = i => [mx + D.map[i * 2] / 65535 * ms, my + D.map[i * 2 + 1] / 65535 * ms];
     const map = stage(i => [...pos(i), 4.3 * sz, V[2]]);
     // communes with fewer than 4.2 street markets per 100,000 people
@@ -48,13 +57,7 @@ async function stages(D) {
     // labels over the dots
     ov.replaceChildren();
     const label = (cls, on, css, html) => { const e = document.createElement('span'); e.className = cls; e.dataset.o = on; e.style.cssText = css; e.innerHTML = html; ov.append(e); };
-    // on a small screen the rows are too thin for 34 names: the longest bar is named above it and one in eight at its end
-    D.c.forEach((c, i) => {
-      const y = hy + fs * .03 + i * row + row * .42;
-      if (!thin) label('bar', 2, `left:${fx + left}px;top:${y}px`, c.n);
-      else if (!i) label('bar p', 2, `left:${fx + left}px;top:${y - 14}px`, c.n);
-      else if ((i % 8 === 0 && i < D.c.length - 4) || i === D.c.length - 1) label('bar p', 2, `left:${fx + left + Math.ceil(start[i][1] / 4) * sx + 8}px;top:${y}px`, c.n);
-    });
+    D.c.forEach((c, i) => { const [x, y] = seat(i); label('bar', 2, `left:${x}px;top:${y + B.row * (B === wide ? .42 : .5)}px;font-size:${B.size}px`, c.n); });
     ov.insertAdjacentHTML('beforeend', `<svg data-o="3,4" viewBox="0 0 1 1" style="left:${mx}px;top:${my}px;width:${ms}px;height:${ms}px">${D.c.map(c => `<path d="${c.d}"/>`).join('')}</svg>`);
     for (const name of ['San Bernardo', 'La Granja']) {
       const k = D.c.findIndex(c => c.n === name); let x = 0, y = 0;
