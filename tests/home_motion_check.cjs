@@ -63,11 +63,20 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
         const strip = p.locator('#mapas ol'); assert(await strip.evaluate(o => o.scrollWidth > o.clientWidth && getComputedStyle(o).overflowX === 'auto' && getComputedStyle(o).transform === 'none'));
         assert(await p.locator('.s>h2,.ln,.bk a').evaluateAll(a => a.every(e => getComputedStyle(e).opacity === '1')), 'nothing waits to appear'); const first = await p.locator('#tc b').innerText(); await p.locator('#herramientas').scrollIntoViewIfNeeded(); await p.waitForTimeout(2600); assert.equal(await p.locator('#tc b').innerText(), first, 'tools do not rotate'); assert.deepEqual(problems, []); await c.close();
       })(),
-      // --- phone: names of the bars inside the screen, and no text left over the dots ---
+      // --- small screens: the 34 communes are named, legible, inside the screen and clear of each other, the text and the menu ---
+      ...[[390, 844], [390, 664], [360, 640], [375, 553], [320, 568], [844, 390], [667, 375]].map(async ([width, height]) => {
+        const { c, p } = await open(browser, { viewport: { width, height } }); await stage(p, 2); await p.waitForFunction(n => document.querySelectorAll('#ov .bar.on').length === n, land.c.length);
+        const got = await p.evaluate(() => {
+          const box = e => { const r = e.getBoundingClientRect(); return [r.left + parseFloat(getComputedStyle(e).paddingLeft), r.top, r.right - parseFloat(getComputedStyle(e).paddingRight), r.bottom]; }, hit = (a, b) => a[0] < b[2] - .5 && b[0] < a[2] - .5 && a[1] < b[3] - .5 && b[1] < a[3] - .5;
+          const bars = [...document.querySelectorAll('#ov .bar')], b = bars.map(box), rest = [...document.querySelector('[data-s="2"]>div').children, ...[...document.querySelectorAll('header button')].filter(e => e.offsetHeight)].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+          return { names: bars.map(e => e.textContent), size: Math.min(...bars.map(e => parseFloat(getComputedStyle(e).fontSize))), out: b.filter(r => r[0] < 0 || r[1] < 0 || r[2] > innerWidth || r[3] > innerHeight).length, over: b.filter((r, i) => b.some((q, k) => k > i && hit(r, q)) || rest.some(q => hit(r, q))).length, rest: rest.length };
+        });
+        assert.deepEqual(got.names, land.c.map(c => c.n), 'every commune at ' + width + 'x' + height); assert(got.size >= 9 && !got.out && !got.over && got.rest === 4, width + 'x' + height + ' ' + JSON.stringify({ ...got, names: 0 })); await c.close();
+      }),
+
+      // --- phone: no text left over the dots ---
       (async () => {
         const { c, p } = await open(browser, { viewport: { width: 390, height: 780 } }); await stage(p, 2); await p.waitForFunction(() => document.querySelectorAll('#ov .bar.on').length > 3);
-        const names = await p.locator('#ov .bar').evaluateAll(a => a.map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.right]; }));
-        assert(names.every(([, l, r]) => l >= 0 && r <= 390), 'bar names in sight ' + JSON.stringify(names)); assert.equal(names[0][0], land.c[0].n);
         await p.evaluate(() => { const s = document.querySelector('[data-s="2"]'); scrollTo(0, s.offsetTop + s.offsetHeight - innerHeight * .6); });
         await p.waitForFunction(() => +getComputedStyle(document.querySelector('[data-s="2"]>div')).opacity < .1); await c.close();
       })(),
@@ -75,7 +84,7 @@ const stage = (p, i) => p.evaluate(i => { const s = document.querySelector(`[dat
       // --- phone: at rest and while leaving, no readable text of a stage sits on the drawing ---
       ...[[390, 844], [360, 640], [375, 553]].map(async ([width, height]) => {
         const { c, p } = await open(browser, { viewport: { width, height } });
-        const over = await p.evaluate(async () => {
+        await p.waitForSelector('#ov svg', { state: 'attached' }); const over = await p.evaluate(async () => {
           const out = [], frame = () => new Promise(requestAnimationFrame), st = [...document.querySelectorAll('.st')];
           for (const s of st) for (let y = s.offsetTop; y < s.offsetTop + s.offsetHeight && y <= document.documentElement.scrollHeight - innerHeight; y += innerHeight / 12) {
             scrollTo({ top: y, behavior: 'instant' }); await frame(); await frame();
